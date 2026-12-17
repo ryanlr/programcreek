@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A simple Swing GUI example for Observer Design Pattern · Program Creek Museum</title>
-<meta name="description" content="Exhibit 0002 from the Program Creek coding blog (Jan 2009).">
+<meta name="description" content="Exhibit 0001 from the Program Creek coding blog (Jan 2009).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <body>
 <header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-patterns">Design Patterns in Stories</a></div></header>
 <article>
-<div class="placard"><b>Exhibit 0002</b><span>Jan 2009</span><span>Design Patterns Stories</span></div>
+<div class="placard"><b>Exhibit 0001</b><span>Jan 2009</span><span>Design Patterns Stories</span></div>
 <h1>A simple Swing GUI example for Observer Design Pattern</h1>
 <p class="note">Originally published on programcreek.com in January 2009. It drew 130 reader comments, which are not kept here.</p>
 <div class="body">
@@ -107,7 +107,7 @@ JButton btn = new JButton("click");</code></pre>
 <pre><code class="language-java">frame.getContentPane().add(comp,BorderLayout.CENTER);
 frame.getContentPane().add(btn, BorderLayout.SOUTH);</code></pre>
 <p>Attach a listener to the button component. Interacting with a Component causes an Event to occur. To associate a user action with a component, attach a listener to it.</p>
-<p>Here addActionListener method is the subject's register observer method. For a complete example of Observer design pattern, go to <a href="an-java-example-of-observer-pattern.html">Observer </a>example.</p>
+<p>Here addActionListener method is the subject's register observer method. For a complete example of Observer design pattern, go to <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/01/an-java-example-of-observer-pattern/">Observer </a>example.</p>
 <pre><code class="language-java">btn.addActionListener(new ActionListener(){
        public void actionPerformed(ActionEvent ae){
              comp.setText("Button has been clicked");
@@ -123,7 +123,7 @@ frame.setSize(width, height);
 frame.setVisible(true);</code></pre>
 </div>
 </article>
-<nav class="pn"><div></div><a class="next" href="an-java-example-of-observer-pattern.html"><span>Next in Design Patterns in Stories →</span>Java Design Pattern: Observer</a></nav>
+<nav class="pn"><div></div><a class="next" href="a-java-example-of-strategy-design-pattern.html"><span>Next in Design Patterns in Stories →</span>Java Design Pattern: Strategy</a></nav>
 <footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
 </body>
 </html>

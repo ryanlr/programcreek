@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Eclipse Plugin Works - Analysis of a Simple Menu · Program Creek Museum</title>
-<meta name="description" content="Exhibit 0119 from the Program Creek coding blog (Sep 2011).">
+<meta name="description" content="Exhibit 0018 from the Program Creek coding blog (Sep 2011).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
@@ -62,11 +62,11 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <body>
 <header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-cs">Computer Science &amp; Research</a></div></header>
 <article>
-<div class="placard"><b>Exhibit 0119</b><span>Sep 2011</span><span>Architecture &amp; Design</span></div>
+<div class="placard"><b>Exhibit 0018</b><span>Sep 2011</span><span>Architecture &amp; Design</span></div>
 <h1>How Eclipse Plugin Works - Analysis of a Simple Menu</h1>
 <p class="note">Originally published on programcreek.com in September 2011.</p>
 <div class="body">
-<p>By using the Eclipse plugin wizard, it takes no time to get a working sample plugin. <a href="eclipse-plugin-development-add-a-menu.html" title="Eclipse Plugin Development – Add a Menu">Here</a> is one I did for getting a menu. <br>
+<p>By using the Eclipse plugin wizard, it takes no time to get a working sample plugin. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/07/eclipse-plugin-development-add-a-menu/" title="Eclipse Plugin Development – Add a Menu">Here</a> is one I did for getting a menu. <br>
 <img src="../img/2011/09/plugin.png" alt="" loading="lazy" onerror="lost(this)"></p>
 <p>How an eclipse plugin works can be illustrated in this simple example.</p>
 <p><strong>Activator</strong> class is the start point of the plugin. Activator class is  loaded initially and if you look into the hierarchy of the Activator class, it extends the AbstractUIPlugin, which tells the Eclipse Run-time that this Plugin is someway related to the Eclipse Platform UI.</p>
@@ -167,7 +167,7 @@ public class Activator extends AbstractUIPlugin {
 <p>Here is the code implenting an action. It's hierarchy is as following:</p>
 <p><img src="../img/2011/09/eclipseplugincallback-600x392.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
 <p>IWorkbenchWindowActionDelegate is the one implemented here, but other kind of action may implement other interface, e.g. IObjectActionDelegate.</p>
-<p>Notice that run() is the callback method which will be called by its proxy. Callback is a concept in <strong><a href="an-java-example-of-observer-pattern.html" title="Java Design Pattern: Observer">observer design pattern</a></strong>.</p>
+<p>Notice that run() is the callback method which will be called by its proxy. Callback is a concept in <strong><a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/01/an-java-example-of-observer-pattern/" title="Java Design Pattern: Observer">observer design pattern</a></strong>.</p>
 <pre><code class="language-java">package simplemenu.actions;
 
 import org.eclipse.jface.action.IAction;
@@ -234,7 +234,7 @@ public class SampleAction implements IWorkbenchWindowActionDelegate {
 }</code></pre>
 </div>
 </article>
-<nav class="pn"><a class="prev" href="what-research-have-people-done-on-java-frameworks.html"><span>← Previous in Computer Science &amp; Research</span>Software Engineering Research - Frameworks (1)</a><a class="next" href="adapters-in-eclipse.html"><span>Next in Computer Science &amp; Research →</span>Decipher Eclipse Architecture: IAdaptable - Part 2 - Simple Example</a></nav>
+<nav class="pn"><a class="prev" href="how-compiler-works.html"><span>← Previous in Computer Science &amp; Research</span>How Compiler Works?</a><a class="next" href="decipher-eclipse-architecture-iadaptable-part-1-brief-introduction.html"><span>Next in Computer Science &amp; Research →</span>Decipher Eclipse Architecture: IAdaptable - Part 1 - Brief Introduction</a></nav>
 <footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
 </body>
 </html>

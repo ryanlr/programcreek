@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HashMap vs. TreeMap vs. Hashtable vs. LinkedHashMap · Program Creek Museum</title>
-<meta name="description" content="Exhibit 0298 from the Program Creek coding blog (Mar 2013).">
+<meta name="description" content="Exhibit 0054 from the Program Creek coding blog (Mar 2013).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <body>
 <header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
 <article>
-<div class="placard"><b>Exhibit 0298</b><span>Mar 2013</span><span>Collections, Versus</span></div>
+<div class="placard"><b>Exhibit 0054</b><span>Mar 2013</span><span>Collections, Versus</span></div>
 <h1>HashMap vs. TreeMap vs. Hashtable vs. LinkedHashMap</h1>
 <p class="note">Originally published on programcreek.com in March 2013. It drew 23 reader comments, which are not kept here.</p>
 <div class="body">
@@ -150,7 +150,7 @@ red dog - 10
 white dog - 20
 black dog - 15</code></pre>
 <p>The reason is that HashMap doesn't allow two identical elements. By default, the hashCode() and equals() methods implemented in the Object class are used. The default hashCode() method gives distinct integers for distinct objects, and the equals() method only returns true when  two references refer to the same object. Check out <a href="java-equals-and-hashcode-contract.html">the hashCode() and equals() contract</a> if this is not obvious to you.</p>
-<p>Check out the <a href="frequently-used-methods-of-java-hashmap.html" title="Frequently Used Methods of Java HashMap">most frequently used methods for HashMap</a>, such as iteration, print, etc.</p>
+<p>Check out the <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/04/frequently-used-methods-of-java-hashmap/" title="Frequently Used Methods of Java HashMap">most frequently used methods for HashMap</a>, such as iteration, print, etc.</p>
 <p><strong>3. TreeMap</strong></p>
 <p>A TreeMap is sorted by keys. Let's first take a look at the following example to understand the "sorted by keys" idea.</p>
 <pre><code class="language-java">class Dog {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Efficient Counter in Java · Program Creek Museum</title>
-<meta name="description" content="Exhibit 0337 from the Program Creek coding blog (Oct 2013).">
+<meta name="description" content="Exhibit 0073 from the Program Creek coding blog (Oct 2013).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
@@ -62,12 +62,12 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <body>
 <header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
 <article>
-<div class="placard"><b>Exhibit 0337</b><span>Oct 2013</span><span>Java, Collections</span></div>
+<div class="placard"><b>Exhibit 0073</b><span>Oct 2013</span><span>Java, Collections</span></div>
 <h1>Efficient Counter in Java</h1>
 <p class="note">Originally published on programcreek.com in October 2013. It drew 14 reader comments, which are not kept here.</p>
 <div class="body">
 <p>You may often need a counter to understand the frequency of something (e.g., words) from a database or text file. A counter can be easily implemented by using a HashMap in Java. This article compares different approaches to implement a counter. Finally, an efficient one will be concluded.</p>
-<p>UPDATE: Check out <a href="java-8-counter.html">Java 8 counter</a>, writing a counter is just 2 simple lines now.</p>
+<p>UPDATE: Check out <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/01/java-8-counter/">Java 8 counter</a>, writing a counter is just 2 simple lines now.</p>
 <p><strong>1. The <em>Naive</em> Counter</strong></p>
 <p>Naively, it can be implemented as the following:</p>
 <pre><code class="language-java">String s = "one two three two three three";
@@ -203,7 +203,7 @@ for (int i = 0; i &lt; 1000000; i++)
 endTime = System.nanoTime();
 duration = endTime - startTime;
 System.out.println("Efficient Approach:  " + duration);</code></pre>
-<p>When you use a counter, you probably also need a function to sort the map by value. You can check out <a href="frequently-used-methods-of-java-hashmap.html" title="Frequently Used Methods of Java HashMap">the frequently used method of HashMap</a>.</p>
+<p>When you use a counter, you probably also need a function to sort the map by value. You can check out <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/04/frequently-used-methods-of-java-hashmap/" title="Frequently Used Methods of Java HashMap">the frequently used method of HashMap</a>.</p>
 <p><strong>5. Solutions from Keith</strong></p>
 <p>Added a couple tests:<br>
 1) Refactored "better approach" to just call get instead of containsKey. Usually, the elements you want are in the HashMap so that reduces from two searches to one.<br>
@@ -264,7 +264,7 @@ for (int i = 0; i &lt; NUM_ITERATIONS; i++) {
 2. <a href="http://docs.oracle.com/javase/6/docs/api/java/util/HashMap.html#put(K, V)">HashMap.put()</a></p>
 </div>
 </article>
-<nav class="pn"><a class="prev" href="the-introduction-of-memory-leak-what-why-and-how.html"><span>← Previous in Java, Simply</span>The Introduction of Java Memory Leaks</a><a class="next" href="get-current-time-by-using-java-util-calendargetinstance.html"><span>Next in Java, Simply →</span>Get Current Time By Using java.util.Calendar#getInstance()</a></nav>
+<nav class="pn"><a class="prev" href="the-introduction-of-memory-leak-what-why-and-how.html"><span>← Previous in Java, Simply</span>The Introduction of Java Memory Leaks</a><a class="next" href="what-exactly-is-null-in-java.html"><span>Next in Java, Simply →</span>What exactly is null in Java?</a></nav>
 <footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
 </body>
 </html>

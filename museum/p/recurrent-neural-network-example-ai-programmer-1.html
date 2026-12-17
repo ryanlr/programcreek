@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build an AI Programmer using Recurrent Neural Network (1) · Program Creek Museum</title>
-<meta name="description" content="Exhibit 0694 from the Program Creek coding blog (Jul 2017).">
+<meta name="description" content="Exhibit 0100 from the Program Creek coding blog (Jul 2017).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
@@ -62,15 +62,15 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <body>
 <header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-ai">The AI Programmer</a></div></header>
 <article>
-<div class="placard"><b>Exhibit 0694</b><span>Jul 2017</span><span>Deep Learning</span></div>
+<div class="placard"><b>Exhibit 0100</b><span>Jul 2017</span><span>Deep Learning</span></div>
 <h1>Build an AI Programmer using Recurrent Neural Network (1)</h1>
 <p class="note">Originally published on programcreek.com in July 2017. It drew 5 reader comments, which are not kept here.</p>
 <div class="body">
 <p>Recurrent Neural Networks (RNNs) are gaining a lot of attention in recent years because it has shown great promise in many natural language processing tasks. Despite their popularity, there are a limited number of tutorials which explain how to implement a simple and interesting application using the state-of-art tools. In this series, we will use a recurrent neural network to train an AI programmer, which can write Java code like a real programmer (hopefully). The following will be covered:</p>
 <p>1. Building a simple AI programmer (this post) <br>
-2. <a href="build-an-ai-programmer-using-recurrent-neural-network-2.html">Improving the AI programmer - Using tokens</a><br>
-3. <a href="build-an-ai-programmer-using-recurrent-neural-network-3.html">Improving the AI programmer - Using different network structures</a></p>
-<p>This post shows the steps to construct an LSTM neural network and use it to generate Java code. If you follow the post, running the code is just one click away. (But as the first step, you will need to set up the development environment for deep learning. You can follow this post (<a href="set-up-development-environment-for-deep-learning.html">http://www.programcreek.com/2017/01/set-up-development-environment-for-deep-learning/</a>) which shows the best and simplest way to set up the working environment.</p>
+2. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2017/07/build-an-ai-programmer-using-recurrent-neural-network-2/">Improving the AI programmer - Using tokens</a><br>
+3. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2017/07/build-an-ai-programmer-using-recurrent-neural-network-3/">Improving the AI programmer - Using different network structures</a></p>
+<p>This post shows the steps to construct an LSTM neural network and use it to generate Java code. If you follow the post, running the code is just one click away. (But as the first step, you will need to set up the development environment for deep learning. You can follow this post (<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2017/01/set-up-development-environment-for-deep-learning/">http://www.programcreek.com/2017/01/set-up-development-environment-for-deep-learning/</a>) which shows the best and simplest way to set up the working environment.</p>
 <p>The goal of this series is providing an entry point for deep learning. Building a deep learning model is like painting an oil painting. You can keep improving the model as soon as you start and get your first model working.</p>
 <p><strong>1. Getting the training raw data</strong></p>
 <p>I'm using the source code of JDK as the training data. It is available <a href="https://github.com/frohoff/jdk8u-jdk">here</a>. We are building a sequence-to-sequence prediction model and the input sequence is character sequence.  Each .java file is scanned and aggregated into one file called "jdk-chars.txt". In addition, comments are ignored, because we want the AI programmer to learn how to code. Comments make the data noisy. (check out <a href="https://stackoverflow.com/questions/24323383/remove-all-comments-in-java-files">this post</a> to see how to remove comments.) For your convenience, the aggregated file is included in the GitHub repository of this project. You can find the link at the end of this post.</p>
@@ -205,7 +205,7 @@ private byte[] is(-notren} fig ist[(i = 0)
 molInd);
 if (end &lt; = mame") inie = torindLotingenFiols.INFGNTR_FIELD_(ne</code></pre>
 <p>The code generated does not make much sense, not even compile. But we can still see that LSTM captures some words and syntax. For example, "void fam();". You can also take a look at the code generated in the earlier iterations. They make less sense.</p>
-<p>If you tune the parameters (such as NUM_INPUT_CHARS and STEP) and train longer, you may get better results. Feel free to try. I was running out of time and wanted to publish this post. More importantly, I know a better way to do this job which is shown in <a href="build-an-ai-programmer-using-recurrent-neural-network-2.html">the next post</a>.</p>
+<p>If you tune the parameters (such as NUM_INPUT_CHARS and STEP) and train longer, you may get better results. Feel free to try. I was running out of time and wanted to publish this post. More importantly, I know a better way to do this job which is shown in <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2017/07/build-an-ai-programmer-using-recurrent-neural-network-2/">the next post</a>.</p>
 <p><strong>8. What's Next?</strong></p>
 <p>In this post, I used characters sequences as input to train the model and the model predicts a character sequence. Other than turning the parameters of the basic LSTM neural network, we can also use tokens instead of characters and use different network structures. We will explore those in the next posts.</p>
 <p><strong>Source Code</strong></p>
@@ -213,7 +213,7 @@ if (end &lt; = mame") inie = torindLotingenFiols.INFGNTR_FIELD_(ne</code></pre>
 2) The code is modified based on the Keras example lstm_text_generation.py which is available here <a href="https://github.com/fchollet/keras/tree/master/examples">https://github.com/fchollet/keras/tree/master/examples</a>.</p>
 </div>
 </article>
-<nav class="pn"><a class="prev" href="how-to-select-the-right-tool-for-deep-learning.html"><span>← Previous in The AI Programmer</span>How to select the right tool for deep learning?</a><a class="next" href="build-an-ai-programmer-using-recurrent-neural-network-2.html"><span>Next in The AI Programmer →</span>Build an AI Programmer using Recurrent Neural Network (2)</a></nav>
+<nav class="pn"><a class="prev" href="neural-network-backpropagation-derivation.html"><span>← Previous in The AI Programmer</span>Neural Network Backpropagation Derivation</a></nav>
 <footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
 </body>
 </html>

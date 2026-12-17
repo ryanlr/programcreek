@@ -5,4 +5,4 @@ Home page and museum for **programcreek.com**: coding tutorials written between 
 - Site: https://ryanlr.github.io/programcreek/
 - Museum: https://ryanlr.github.io/programcreek/museum/
 
-The museum's 717 articles are generated from the original blog database. Stubs, off-topic notes and posts that readers reported as wrong were left out. Images are the originals; a few classic diagrams were redrawn as SVG, and their originals are kept beside them.
+The museum shows 100 articles hand-picked from the original blog's 814 posts, chosen for lasting ideas, clear diagrams, reader interest and correctness. Images are the originals; a few classic diagrams were redrawn as SVG, and their originals are kept beside them.
