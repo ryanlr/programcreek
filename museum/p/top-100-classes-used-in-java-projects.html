@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 100 Classes Used in Java Projects · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0544 from the Program Creek coding blog (Sep 2014).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0544</b><span>Sep 2014</span><span>Java</span></div>
+<h1>Top 100 Classes Used in Java Projects</h1>
+<p class="note">Originally published on programcreek.com in September 2014. It drew 6 reader comments, which are not kept here.</p>
+<div class="body">
+<p>A large portion of Java software development is using APIs from various libraries. From 10,000 open source Java projects, I extracted the frequency of API classes. The classes are either from Java standard library or from third-party libraries. Each class is counted once for each project. The list below shows the top 100.</p>
+<p><strong>1. Top 100 Java Classes</strong></p>
+<p>The number in parenthesis is the frequency, and it scales from 1 - 10,000. For example, "java.util.ArrayList (6958)" means out of 10,000 projects, 5958 of them use <code>java.util.ArrayList</code>. You can go to the full list <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/?action=index" target="_blank"><i>here</i></a>.</p>
+<ol>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.ArrayList">java.util.ArrayList </a>(6958)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.IOException">java.io.IOException </a>(6866)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.List">java.util.List </a>(6784)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.HashMap">java.util.HashMap </a>(5590)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Map">java.util.Map </a>(5413)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.File">java.io.File </a>(5097)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.InputStream">java.io.InputStream </a>(4234)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Set">java.util.Set </a>(3915)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Arrays">java.util.Arrays </a>(3884)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Iterator">java.util.Iterator </a>(3856)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Collections">java.util.Collections </a>(3643)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Date">java.util.Date </a>(3461)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.HashSet">java.util.HashSet </a>(3278)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.BufferedReader">java.io.BufferedReader </a>(3257)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Collection">java.util.Collection </a>(3192)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.net.URL">java.net.URL </a>(3168)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileInputStream">java.io.FileInputStream </a>(3044)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.InputStreamReader">java.io.InputStreamReader </a>(3023)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.junit.Test">org.junit.Test </a>(3008)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileOutputStream">java.io.FileOutputStream </a>(2843)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileNotFoundException">java.io.FileNotFoundException </a>(2669)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.OutputStream">java.io.OutputStream </a>(2563)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.regex.Pattern">java.util.regex.Pattern </a>(2469)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.Serializable">java.io.Serializable </a>(2437)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.LinkedList">java.util.LinkedList </a>(2372)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.text.SimpleDateFormat">java.text.SimpleDateFormat </a>(2245)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Properties">java.util.Properties </a>(2190)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Random">java.util.Random </a>(2171)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.lang.reflect.Method">java.lang.reflect.Method </a>(2141)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.ByteArrayOutputStream">java.io.ByteArrayOutputStream </a>(2112)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.regex.Matcher">java.util.regex.Matcher </a>(2012)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.os.Bundle">android.os.Bundle </a>(2007)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.logging.Logger">java.util.logging.Logger </a>(1999)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.UnsupportedEncodingException">java.io.UnsupportedEncodingException </a>(1968)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.junit.Before">org.junit.Before </a>(1920)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Comparator">java.util.Comparator </a>(1896)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.ByteArrayInputStream">java.io.ByteArrayInputStream </a>(1868)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.PrintWriter">java.io.PrintWriter </a>(1862)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Calendar">java.util.Calendar </a>(1854)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.app.Activity">android.app.Activity </a>(1843)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.net.MalformedURLException">java.net.MalformedURLException </a>(1828)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.content.Context">android.content.Context </a>(1780)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.view.View">android.view.View </a>(1731)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Locale">java.util.Locale </a>(1719)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Enumeration">java.util.Enumeration </a>(1709)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Map.Entry">java.util.Map.Entry </a>(1705)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileWriter">java.io.FileWriter </a>(1677)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileReader">java.io.FileReader </a>(1651)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.util.Log">android.util.Log </a>(1614)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.content.Intent">android.content.Intent </a>(1601)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.lang.reflect.InvocationTargetException">java.lang.reflect.InvocationTargetException </a>(1594)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.logging.Level">java.util.logging.Level </a>(1557)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.lang.reflect.Field">java.lang.reflect.Field </a>(1499)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.StringWriter">java.io.StringWriter </a>(1499)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.widget.TextView">android.widget.TextView </a>(1442)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.LinkedHashMap">java.util.LinkedHashMap </a>(1409)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.Reader">java.io.Reader </a>(1390)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.net.URI">java.net.URI </a>(1377)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.Writer">java.io.Writer </a>(1339)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.text.ParseException">java.text.ParseException </a>(1318)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=junit.framework.TestCase">junit.framework.TestCase </a>(1318)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.OutputStreamWriter">java.io.OutputStreamWriter </a>(1295)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.StringReader">java.io.StringReader </a>(1279)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.BufferedWriter">java.io.BufferedWriter </a>(1265)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Vector">java.util.Vector </a>(1254)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.StringTokenizer">java.util.StringTokenizer </a>(1251)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.text.DateFormat">java.text.DateFormat </a>(1246)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.concurrent.TimeUnit">java.util.concurrent.TimeUnit </a>(1237)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.BufferedInputStream">java.io.BufferedInputStream </a>(1235)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.TreeMap">java.util.TreeMap </a>(1227)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.xml.sax.SAXException">org.xml.sax.SAXException </a>(1218)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=javax.servlet.http.HttpServletRequest">javax.servlet.http.HttpServletRequest </a>(1175)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.PrintStream">java.io.PrintStream </a>(1168)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.TreeSet">java.util.TreeSet </a>(1160)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.widget.Toast">android.widget.Toast </a>(1157)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.Hashtable">java.util.Hashtable </a>(1154)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.lang.reflect.Constructor">java.lang.reflect.Constructor </a>(1139)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.net.URLEncoder">java.net.URLEncoder </a>(1134)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.security.NoSuchAlgorithmException">java.security.NoSuchAlgorithmException </a>(1134)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.w3c.dom.Document">org.w3c.dom.Document </a>(1130)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.widget.Button">android.widget.Button </a>(1129)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.junit.After">org.junit.After </a>(1128)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=javax.servlet.http.HttpServletResponse">javax.servlet.http.HttpServletResponse </a>(1109)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.awt.Color">java.awt.Color </a>(1099)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.net.URISyntaxException">java.net.URISyntaxException </a>(1085)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=javax.servlet.ServletException">javax.servlet.ServletException </a>(1081)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=javax.xml.parsers.DocumentBuilderFactory">javax.xml.parsers.DocumentBuilderFactory </a>(1076)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.lang.annotation.Retention">java.lang.annotation.Retention </a>(1075)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.security.MessageDigest">java.security.MessageDigest </a>(1072)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.concurrent.Executors">java.util.concurrent.Executors </a>(1062)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.net.UnknownHostException">java.net.UnknownHostException </a>(1057)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.slf4j.Logger">org.slf4j.Logger </a>(1054)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.sql.SQLException">java.sql.SQLException </a>(1043)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.slf4j.LoggerFactory">org.slf4j.LoggerFactory </a>(1042)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.UUID">java.util.UUID </a>(1040)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.net.InetAddress">java.net.InetAddress </a>(1026)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=junit.framework.Assert">junit.framework.Assert </a>(1011)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=android.view.ViewGroup">android.view.ViewGroup </a>(1005)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.util.concurrent.ConcurrentHashMap">java.util.concurrent.ConcurrentHashMap </a>(1001)</li>
+<li><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.awt.event.ActionEvent">java.awt.event.ActionEvent </a>(995)</li>
+</ol>
+<p><strong style="line-height: 1.5em;">2. Potential Usage of the Frequency List</strong></p>
+<p>It is not surprising that 85 are from Java standard library, since it is a part of the language. Among the 85, most of them are from util, lang and io.</p>
+<p>This list may serve the following usage.</p>
+<ol>
+<li>The frequency of usage of a class reflects its popularity and importance. For beginning Java developers, learning the most useful API first might be a good strategy.</li>
+<li>The majority of developers all over the world reflect the trend of Java development. In this top 100, we can see that Android is very popular.</li>
+<li>When two classes have the same/similar functionalities, the classes with the higher frequency means that the class is preferred. The classes may be preferred for different reasons, such as usability, documentation, time complexity, energy consumption, etc.</li>
+</ol>
+<p><strong>3. Distribution of the Whole List</strong></p>
+<p>As shown in the chart below, the distribution of the whole list has a very tall head and very long tail. So we should be interested in the top ones.</p>
+<p><img src="../img/2014/09/popular-java-classes.jpg" alt="popular-java-classes" loading="lazy" onerror="lost(this)"></p>
+<p>The survey is based on explicit imports in class files, foo.* is ignored, so you will not find a lot of classes in java.lang, such as String, Math, StringBuilder, etc., since it is not necessary to explicitly import them.</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="leetcode-lexicographical-numbers-java.html"><span>← Previous in Java, Simply</span>LeetCode - Lexicographical Numbers (Java)</a><a class="next" href="default-methods-in-java-8-and-multiple-inheritance.html"><span>Next in Java, Simply →</span>Default Methods in Java 8 and Multiple Inheritance</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

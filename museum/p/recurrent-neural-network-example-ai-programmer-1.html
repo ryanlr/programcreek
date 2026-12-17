@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an AI Programmer using Recurrent Neural Network (1) · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0694 from the Program Creek coding blog (Jul 2017).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-ai">The AI Programmer</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0694</b><span>Jul 2017</span><span>Deep Learning</span></div>
+<h1>Build an AI Programmer using Recurrent Neural Network (1)</h1>
+<p class="note">Originally published on programcreek.com in July 2017. It drew 5 reader comments, which are not kept here.</p>
+<div class="body">
+<p>Recurrent Neural Networks (RNNs) are gaining a lot of attention in recent years because it has shown great promise in many natural language processing tasks. Despite their popularity, there are a limited number of tutorials which explain how to implement a simple and interesting application using the state-of-art tools. In this series, we will use a recurrent neural network to train an AI programmer, which can write Java code like a real programmer (hopefully). The following will be covered:</p>
+<p>1. Building a simple AI programmer (this post) <br>
+2. <a href="build-an-ai-programmer-using-recurrent-neural-network-2.html">Improving the AI programmer - Using tokens</a><br>
+3. <a href="build-an-ai-programmer-using-recurrent-neural-network-3.html">Improving the AI programmer - Using different network structures</a></p>
+<p>This post shows the steps to construct an LSTM neural network and use it to generate Java code. If you follow the post, running the code is just one click away. (But as the first step, you will need to set up the development environment for deep learning. You can follow this post (<a href="set-up-development-environment-for-deep-learning.html">http://www.programcreek.com/2017/01/set-up-development-environment-for-deep-learning/</a>) which shows the best and simplest way to set up the working environment.</p>
+<p>The goal of this series is providing an entry point for deep learning. Building a deep learning model is like painting an oil painting. You can keep improving the model as soon as you start and get your first model working.</p>
+<p><strong>1. Getting the training raw data</strong></p>
+<p>I'm using the source code of JDK as the training data. It is available <a href="https://github.com/frohoff/jdk8u-jdk">here</a>. We are building a sequence-to-sequence prediction model and the input sequence is character sequence.  Each .java file is scanned and aggregated into one file called "jdk-chars.txt". In addition, comments are ignored, because we want the AI programmer to learn how to code. Comments make the data noisy. (check out <a href="https://stackoverflow.com/questions/24323383/remove-all-comments-in-java-files">this post</a> to see how to remove comments.) For your convenience, the aggregated file is included in the GitHub repository of this project. You can find the link at the end of this post.</p>
+<p>The following code reads the jdk-chars.txt and slice it to fit the hardware capability of my desktop. In my case, I only used 20% of the code as shown in the code.</p>
+<pre><code class="language-python">path = "./jdk-chars.txt"
+text = open(path).read()
+slice = len(text)/5
+slice = int(slice)
+
+# slice the text to make training faster
+text = text[:slice]
+
+print('# of characters in file:', len(text))</code></pre>
+<p><strong>2. Building index to address the characters</strong></p>
+<p>LSTM inputs can only understand numbers, so first we need to assign a unique integer to each character.</p>
+<p>For example, if there are 65 unique characters in the code, we assign a number to each of the 65 characters. The code below builds a dictionary with the entries like [ "{" : 0 ] [ "a" : 1 ], ... ]. The reversed dictionary is also generated for decoding the output of LSTM.</p>
+<pre><code class="language-python">chars = sorted(list(set(text)))
+print('# of unique chars:', len(chars))
+char_indices = dict((c, i) for i, c in enumerate(chars))
+indices_char = dict((i, c) for i, c in enumerate(chars))</code></pre>
+<p><strong>3. Preparing the training sequences with labels</strong></p>
+<p>Next, we need to prepared training data with labels. An X is a sequence with a specific length we define (40 in my case) and y is the next character of the sequence. <br>
+For example, from the following line:</p>
+<pre><code class="language-plaintext">int weekOfYear = isSet(WEEK_OF_YEAR) ? field[MAX_FIELD + WEEK_OF_YEAR] : 1; ... ... </code></pre>
+<p>A sample of X is</p>
+<pre><code class="language-plaintext">int weekOfYear = isSet(WEEK_OF_YEAR) ? fi</code></pre>
+<p>and the y is the next character</p>
+<pre><code class="language-plaintext">e</code></pre>
+<p>Here we cut the text in redundant sequences of 40 characters.</p>
+<pre><code class="language-python">NUM_INPUT_CHARS = 40
+STEP = 3
+sequences = []
+next_chars = []
+
+for i in range(0, len(text) - NUM_INPUT_CHARS, STEP):
+    sequences.append(text[i: i + NUM_INPUT_CHARS])
+    next_chars.append(text[i + NUM_INPUT_CHARS])
+
+print('# of training samples:', len(sequences))</code></pre>
+<p>We are trying to build a network with a structure like this: <br>
+<img src="../img/2017/07/lstm-1-400x273.jpg" alt="lstm" loading="lazy" onerror="lost(this)"></p>
+<p><strong>4. Vectorizing training data </strong></p>
+<p>Once the training data is prepared, it needs to be converted to vectors. As we have prepared <i>char_indices</i> and <i>indices_char</i> in the second step, the following code can easily convert our training data to vectors with one-hot encoding. For example, the character with index 11 would be the vector of all 0's and a 1 at position 11.</p>
+<pre><code class="language-python">print('Vectorize training data')
+X = np.zeros((len(sequences), NUM_INPUT_CHARS, len(chars)), dtype=np.bool)
+y = np.zeros((len(sequences), len(chars)), dtype=np.bool)
+for i, sequence in enumerate(sequences):
+    for t, char in enumerate(sequence):
+        X[i, t, char_indices[char]] = 1
+    y[i, char_indices[next_chars[i]]] = 1</code></pre>
+<p><strong>5. Constructing a single layer LSTM model</strong></p>
+<p>The following code defines the structure of the neural network. The network contains a layer of LSTM with 128 hidden units. The <i>input_shape</i> parameter specifies the input sequence length (NUM_INPUT_CHARS) and the dimension of input at each time (i.e., size of unique characters).</p>
+<pre><code class="language-python">print('Build model...')
+model = Sequential()
+model.add(LSTM(128, input_shape=(NUM_INPUT_CHARS, len(chars))))
+model.add(Dense(len(chars)))
+model.add(Activation('softmax'))
+
+optimizer = RMSprop(lr=0.01)
+model.compile(loss='categorical_crossentropy', optimizer=optimizer)
+print(model.summary())</code></pre>
+<p>The final Dense() layer is meant to be an output layer with softmax activation, allowing for len(chars) -way classification of the input vectors. During training, back-propagation-through-time starts at the output layer, so it serves an important purpose with the chosen optimizer=rmsprop. LSTM is note meant to be an output layer in Keras.</p>
+<p>Optimizer is the optimization function. If you do not know this term, you may be familiar with the commonly used optimization function in logistic regression - stochastic gradient descent. It is a similar thing.</p>
+<p>The last line specifies the cost function. In this case, we use 'categorical_crossentropy'. You may check out <a href="https://jamesmccaffrey.wordpress.com/2013/11/05/why-you-should-use-cross-entropy-error-instead-of-classification-error-or-mean-squared-error-for-neural-network-classifier-training/">this nice post</a> to understand why crossentropy is better than mean squared error (MSE) in this case.</p>
+<p><strong>6. Training model and generating Java code</strong></p>
+<p>The sample function is used to sample an index from a probability array. For example, given preds=[0.5,0.2,0.3] and a default temperature, the function would return index 0 with probability 0.5, 1 with probability 0.2, or 2 with probability 0.3. It is used to avoid generating the same sequence over and over again. We want to see some different code sequences the AI Programmer can code.</p>
+<pre><code class="language-python">def sample(preds, temperature=1.0):
+    preds = np.asarray(preds).astype('float64')
+    preds = np.log(preds) / temperature
+    exp_preds = np.exp(preds)
+    preds = exp_preds / np.sum(exp_preds)
+    probas = np.random.multinomial(1, preds, 1)
+    return np.argmax(probas)</code></pre>
+<pre><code class="language-python"># train the model, output generated text after each iteration
+for iteration in range(1, 60):
+    print()
+    print('-' * 50)
+    print('Iteration', iteration)
+    model.fit(X, y, batch_size=128, epochs=1)
+
+    start_index = random.randint(0, len(text) - NUM_INPUT_CHARS - 1)
+
+    for diversity in [0.2, 0.5, 1.0, 1.2]:
+        print()
+        print('----- diversity:', diversity)
+
+        generated = ''
+        sequence = text[start_index: start_index + NUM_INPUT_CHARS]
+        generated += sequence
+        print('----- Generating with seed: "' + sequence + '"')
+        sys.stdout.write(generated)
+
+        for i in range(400):
+            x = np.zeros((1, NUM_INPUT_CHARS, len(chars)))
+            for t, char in enumerate(sequence):
+                x[0, t, char_indices[char]] = 1.
+
+            preds = model.predict(x, verbose=0)[0]
+            next_index = sample(preds, diversity)
+            next_char = indices_char[next_index]
+
+            generated += next_char
+            sequence = sequence[1:] + next_char
+
+            sys.stdout.write(next_char)
+            sys.stdout.flush()
+        print()</code></pre>
+<p><strong>7. Results </strong></p>
+<p>It takes a few hours to train the model. And finally the generated code looks like the following:</p>
+<pre><code class="language-plaintext">----- diversity: 1.2
+----- Generating with seed: "eak positions used by next()
+// and prev"
+
+eak positions used by next()
+// and previos &lt; 
+als.get[afip(lookupFDataNtIndexPesicies- &gt; = nuls.simys);
+} e.apfwn 0;
+for;
+rerendenus = contaroyCharset() :
+Attch ;
+margte.adONamel = getScale(); i  {
+int exponentace = sed, off endexpVal.vilal = 0,
+break;
+localicIntLullAtper.sudid);
+}
+void fam();
+;
+if (offset:
+b = t);
+if (false;
+private byte[] is(-notren} fig ist[(i = 0)
+molInd);
+if (end &lt; = mame") inie = torindLotingenFiols.INFGNTR_FIELD_(ne</code></pre>
+<p>The code generated does not make much sense, not even compile. But we can still see that LSTM captures some words and syntax. For example, "void fam();". You can also take a look at the code generated in the earlier iterations. They make less sense.</p>
+<p>If you tune the parameters (such as NUM_INPUT_CHARS and STEP) and train longer, you may get better results. Feel free to try. I was running out of time and wanted to publish this post. More importantly, I know a better way to do this job which is shown in <a href="build-an-ai-programmer-using-recurrent-neural-network-2.html">the next post</a>.</p>
+<p><strong>8. What's Next?</strong></p>
+<p>In this post, I used characters sequences as input to train the model and the model predicts a character sequence. Other than turning the parameters of the basic LSTM neural network, we can also use tokens instead of characters and use different network structures. We will explore those in the next posts.</p>
+<p><strong>Source Code</strong></p>
+<p>1) The source code of this post is lstm_ai_coder_chars.py which is located at <a href="https://github.com/ryanlr/RNN-AI-Programmer">https://github.com/ryanlr/RNN-AI-Programmer</a><br>
+2) The code is modified based on the Keras example lstm_text_generation.py which is available here <a href="https://github.com/fchollet/keras/tree/master/examples">https://github.com/fchollet/keras/tree/master/examples</a>.</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="how-to-select-the-right-tool-for-deep-learning.html"><span>← Previous in The AI Programmer</span>How to select the right tool for deep learning?</a><a class="next" href="build-an-ai-programmer-using-recurrent-neural-network-2.html"><span>Next in The AI Programmer →</span>Build an AI Programmer using Recurrent Neural Network (2)</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithm Problem Classification · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0313 from the Program Creek coding blog (Aug 2013).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-interview">The Interview Hall</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0313</b><span>Aug 2013</span><span>Algorithms</span></div>
+<h1>Algorithm Problem Classification</h1>
+<p class="note">Originally published on programcreek.com in August 2013. It drew 3 reader comments, which are not kept here.</p>
+<div class="body">
+<p>An algorithm problem contains 3 parts: <em>input</em>, <em>output</em> and <em>solution/algorithm</em>. The input  can be an array, string, matrix, tree, linked list, graph, etc. The algorithm solution can be dynamic programming, binary search, BFS, DFS, or topological sort. The solution can also be a data structure, such as a stack, queue/dequeue, hash set, tree set, hash map, tree (heap, binary search tree, trie, segment tree, binary index tree), disjoint set, etc. In this post, problems are tagged by input data structures or algorithms.</p>
+<p><strong>1. Array/String</strong></p>
+<p>--Simple Pointers--<br>
+1) <a href="leetcode-remove-duplicates-from-sorted-array-java.html">Remove Duplicates from Sorted Array I</a>, <a href="leetcode-remove-duplicates-from-sorted-array-ii-java.html">II</a>, <a href="leetcode-remove-element-java.html">Remove Element</a>, <a href="leetcode-move-zeroes-java.html">Move Zeroes</a><br>
+2) <a href="leetcode-candy-java.html">Candy</a>, <a href="leetcode-trapping-rain-water-java.html">Trapping Rain Water</a>, <a href="leetcode-product-of-array-except-self-java.html"> Product of Array Except Self</a> <br>
+3) <a href="leetcode-minimum-size-subarray-sum-java.html">Minimum Size Subarray Sum</a>, <a href="leetcode-summary-ranges-java.html">Summary Ranges</a>, <a href="leetcode-missing-ranges-java.html">Missing Ranges</a><br>
+4) <a href="leetcode-merge-intervals.html">Merge Intervals</a>, <a href="leetcode-insert-interval.html">Insert Interval</a>, <a href="leetcode-partition-labels-java.html">Partition Labels</a>, <a href="leetcode-find-and-replace-in-string-java.html">Find And Replace in String</a>, <a href="leetcode-my-calendar-ii-java.html">My Calendar II</a><br>
+5) <a href="leetcode-one-edit-distance-java.html">One Edit Distance</a>, <a href="leetcode-merge-sorted-array-java.html">Merge Sorted Array</a>, <a href="leetcode-is-subsequence-java.html">Is Subsequence</a>, <a href="leetcode-backspace-string-compare-java.html">Backspace String Compare</a>, <a href="leetcode-repeated-string-match-java.html">Repeated String Match</a><br>
+6) <a href="leetcode-container-with-most-water-java.html">Container With Most Water</a>, <a href="leetcode-reverse-vowels-of-a-string-java.html">Reverse Vowels of a String</a>, <a href="leetcode-valid-palindrome-java.html">Valid Palindrome</a><br>
+7) <a href="leetcode-shortest-word-distance-java.html">Shortest Word Distance</a>, <a href="leetcode-shortest-word-distance-ii-java.html"> Shortest Word Distance II</a>, <a href="leetcode-shortest-word-distance-iii.html">Shortest Word Distance III</a><br>
+8) <a href="leetcode-intersection-of-two-arrays-java.html"> Intersection of Two Arrays</a>, <a href="leetcode-intersection-of-two-arrays-ii-java.html">Intersection of Two Arrays II</a><br>
+9) <a href="two-sum-ii-input-array-is-sorted-java.html"> Two Sum II</a>, <a href="two-sum-iii-data-structure-design-java.html">Two Sum III</a>, <a href="leetcode-3sum.html">3Sum</a>, <a href="leetcode-4sum-java.html">4Sum</a>, <a href="leetcode-3sum-closest-java.html">3Sum Closest</a> <br>
+10) <a href="leetcode-wiggle-sort-java.html">Wiggle Sort</a>, <a href="leetcode-wiggle-subsequence-java.html">Wiggle subsequence</a><br>
+11) <a href="leetcode-longest-common-prefix-java.html">Longest Common Prefix</a><br>
+12) <a href="leetcode-next-permutation-java.html">Next permutation</a>, <a href="leetcode-sentence-screen-fitting-java.html">Sentence Screen Fitting</a></p>
+<p>--Binary Search--<br>
+<a href="leetcode-search-insert-position.html">Search Insert Position</a> <br>
+<a href="leetcode-median-of-two-sorted-arrays-java.html">Median of Two Sorted Arrays</a> <br>
+Find Minimum in Rotated Sorted Array: <a href="leetcode-find-minimum-in-rotated-sorted-array.html"> I</a>, <a href="leetcode-find-minimum-in-rotated-sorted-array-ii-java.html">II</a> <br>
+<a href="leetcode-search-for-a-range-java.html" title="LeetCode – Search for a Range (Java)" target="_blank">Find First and Last Position of Element in Sorted Array</a><br>
+<a href="leetcode-guess-number-higher-or-lower-java.html">Guess Number Higher or Lower</a><br>
+<a href="leetcode-first-bad-version-java.html">First Bad Version</a><br>
+Search in Rotated Array:<a href="leetcode-search-in-rotated-sorted-array-java.html">I</a>, <a href="leetcode-search-in-rotated-sorted-array-ii-java.html">II</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/04/leetcode-longest-increasing-subsequence-java/">Longest Increasing Subsequence</a>, <a href="leetcode-count-of-smaller-numbers-after-self-java.html">Count of Smaller Numbers After Self</a><br>
+<a href="leetcode-russian-doll-envelopes-java.html">Russian Doll Envelopes</a><br>
+<a href="leetcode-h-index-java.html">H-Index</a>, <a href="leetcode-h-index-ii-java.html">H-Index II</a></p>
+<p>--HashMap--<br>
+<a href="leetcode-valid-anagram-java.html">Valid Anagram</a>, <a href="leetcode-group-shifted-strings-java.html">Group Shifted Strings</a><br>
+<a href="leetcode-palindrome-pairs-java.html">Palindrome Pairs</a><br>
+<a href="leetcode-line-reflection-java.html">Line Reflection</a><br>
+<a href="leetcode-isomorphic-strings-java.html">Isomorphic Strings</a></p>
+<p>--Sum subarray related problems--<br>
+<a href="leetcode-solution-of-two-sum-in-java.html">Two Sum</a>, <a href="leetcode-maximum-size-subarray-sum-equals-k-java.html">Maximum Size Subarray Sum Equals k</a>, <a href="leetcode-subarray-sum-equals-k-java.html">Subarray Sum Equals K</a></p>
+<p>--HashMap--Tracking--<br>
+<a href="leetcode-longest-substring-without-repeating-characters-java.html">Longest Substring Without Repeating Characters</a><br>
+<a href="longest-substring-which-contains-2-unique-characters.html">Longest Substring that contains k unique characters </a><br>
+<a href="leetcode-substring-with-concatenation-of-all-words-java.html">Substring with Concatenation of All Words</a><br>
+<a href="leetcode-minimum-window-substring-java.html">Minimum Window Substring</a><br>
+<a href="leetcode-longest-substring-with-at-least-k-repeating-characters-java.html">Longest Substring with At Least K Repeating Characters</a><br>
+<a href="leetcode-permutation-in-string-java.html">Permutation in String</a></p>
+<p>--HashSet--<br>
+<a href="leetcode-longest-consecutive-sequence-java.html">Longest Consecutive Sequence</a></p>
+<p>--Caching--<br>
+Majority Element: <a href="leetcode-majority-element-java.html">I</a>, <a href="leetcode-majority-element-ii-java.html">II</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2015/02/leetcode-increasing-triplet-subsequence-java/">Increasing Triplet Subsequence</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/01/find-the-second-largest-number-in-an-array/">Find the 2nd Largest Elements in an array</a></p>
+<p>--BFS--<br>
+<a href="leetcode-word-ladder.html">Word Ladder (BFS)</a>, <a href="leetcode-word-ladder-ii-java.html">Word Ladder II (BFS)</a></p>
+<p>--Heap--<br>
+<a href="leetcode-top-k-frequent-elements-java.html">Top K Frequent Elements</a><br>
+<a href="leetcode-meeting-rooms-ii-java.html">Meeting Rooms II</a>, <a href="leetcode-meeting-rooms-java.html">Meeting Rooms</a><br>
+<a href="leetcode-range-addition-java.html">Range Addition</a><br>
+<a href="merge-k-sorted-arrays-in-java.html">Merge k sorted arrays</a><br>
+<a href="leetcode-merge-k-sorted-lists-java.html">Merge k Sorted Lists</a><br>
+<a href="leetcode-rearrange-string-k-distance-apart-java.html">Rearrange String k Distance Apart</a><br>
+<a href="leetcode-minimum-cost-to-hire-k-workers-java.html">Minimum Cost to Hire K Workers</a><br>
+How does a heap work? <a href="https://www.youtube.com/watch?v=t0Cq6tVNRBA&feature=share">a short video</a></p>
+<p>--TreeSet--<br>
+Contains Duplicate: <a href="leetcode-contains-duplicate-java.html">I</a>, <a href="leetcode-contains-duplicate-ii-java.html">II</a>, <a href="leetcode-contains-duplicate-iii-java.html">III</a><br>
+<a href="leetcode-max-sum-of-rectangle-no-larger-than-k-java.html">Max Sum of Rectangle No Larger Than K</a><br>
+<a href="maximum-sum-of-subarray-close-to-k.html">Maximum Sum Of Subarray Close To K</a><br>
+<a href="leetcode-k-empty-slots-java.html">K Empty Slots</a></p>
+<p>--Stream--(deque/caching/heap/treeset)<br>
+<a href="leetcode-sliding-window-maximum-java.html">Sliding Window Maximum</a><br>
+<a href="leetcode-moving-average-from-data-stream-java.html">Moving Average from Data Stream</a><br>
+<a href="leetcode-find-median-from-data-stream-java.html">Find Median from Data Stream</a><br>
+<a href="leetcode-data-stream-as-disjoint-intervals-java.html">Data Stream as Disjoint Intervals</a> <br>
+Streaming random: <a href="leetcode-linked-list-random-node-java.html">Linked List Random Node</a>, <a href="leetcode-shuffle-an-array-java.html">Shuffle an Array</a></p>
+<p>--Sorting--<br>
+<a href="leetcode-solution-merge-sort-linkedlist-in-java.html">Mergesort</a><br>
+<a href="quicksort-array-in-java.html">Quicksort</a>, <a href="leetcode-kth-largest-element-in-an-array-java.html">Kth Largest Element in an Array</a><br>
+<a href="leetcode-sort-colors-java.html" title="LeetCode – Sort Colors (Java)">Sort Colors (Counting Sort)</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/03/leetcode-maximum-gap-java/">Maximum Gap (Bucket Sort)</a><br>
+<a href="leetcode-anagrams-java.html" title="LeetCode – Anagrams (Java)" target="_blank">Group Anagrams</a> (Bucket Sort)</p>
+<p>--tracking index using an array--<br>
+<a href="leetcode-ugly-number-java.html">Ugly Number</a>, <a href="leetcode-ugly-number-ii-java.html">Ugly Number II</a><br>
+<a href="leetcode-super-ugly-number-java.html">Super Ugly Number</a><br>
+<a href="leetcode-find-k-pairs-with-smallest-sums-java.html">Find K Pairs with Smallest Sums from two arrays</a></p>
+<p>--Rotate--<br>
+<a href="rotate-array-in-java.html" title="Rotate Array in Java" target="_blank">Rotate Array</a>, <a href="leetcode-reverse-words-in-a-string-ii-java.html">Reverse Words in a String</a></p>
+<p>--Finding a Number--<br>
+<a href="leetcode-missing-number-java.html">Missing Number</a><br>
+<a href="leetcode-find-the-duplicate-number-java.html">Find the duplicate number</a><br>
+<a href="leetcode-first-missing-positive-java.html">First Missing Positive </a></p>
+<p>--using index to add elements to a list--<br>
+<a href="leetcode-queue-reconstruction-by-height-java.html">Queue Reconstruction by Height</a></p>
+<p>--Iterate within a boundary if the boundary is fixed--<br>
+<a href="leetcode-binary-watch-java.html">Binary Watch</a><br>
+<a href="leetcode-next-closest-time-java.html">Next Closest Time</a></p>
+<p><strong>2. Matrix</strong></p>
+<p>--sorted matrix--<br>
+<a href="leetcode-search-a-2d-matrix-java.html">Search a 2D Matrix</a><br>
+<a href="leetcode-search-a-2d-matrix-ii-java.html">Search a 2D Matrix II</a><br>
+<a href="leetcode-kth-smallest-element-in-a-sorted-matrix-java.html">Kth Smallest Element in a Sorted Matrix</a></p>
+<p>--queue--<br>
+<a href="leetcode-design-snake-game-java.html">Design Snake Game</a></p>
+<p>--union-find (disjoint set)--<br>
+<a href="leetcode-number-of-islands-ii-java.html">Number of Islands II</a> <br>
+<a href="leetcode-number-of-connected-components-in-an-undirected-graph-java.html">Number of Connected Components in an Undirected Graph</a><br>
+<a href="most-stones-removed-with-same-row-or-column.html">Most Stones Removed with Same Row or Column</a></p>
+<p>--DFS--<br>
+<a href="leetcode-longest-increasing-path-in-a-matrix-java.html">Longest Increasing Path in a Matrix</a><br>
+<a href="leetcode-word-search-java.html">Word Search</a>, <a href="leetcode-word-search-ii-java.html">Word Search II</a><br>
+<a href="leetcode-number-of-islands-java.html">Number of Islands (DFS/BFS)</a><br>
+<a href="find-a-path-in-a-matrix.html">Find a Path in a Matrix</a><br>
+<a href="leetcode-sudoku-solver-java.html">Sudoku Solver</a>, <a href="leetcode-valid-sudoku-java.html">Valid Sudoku </a><br>
+<a href="leetcode-walls-and-gates-java.html">Walls and Gates (DFS/BFS)</a></p>
+<p>--BFS--<br>
+<a href="leetcode-surrounded-regions-java.html">Surrounded Regions (BFS)</a></p>
+<p>--Others--<br>
+<a href="leetcode-set-matrix-zeroes-java.html">Set Matrix Zeroes</a> <br>
+<a href="leetcode-spiral-matrix-java.html">Spiral Matrix</a>, <a href="leetcode-spiral-matrix-ii-java.html">Spiral Matrix II</a> <br>
+<a href="leetcode-rotate-image-java.html">Rotate Image</a><br>
+<a href="leetcode-range-sum-query-2d-immutable-java.html">Range Sum Query 2D – Immutable</a><br>
+<a href="leetcode-shortest-distance-from-all-buildings-java.html">Shortest Distance from All Buildings</a>, <a href="leetcode-best-meeting-point-java.html">Best Meeting Point</a><br>
+<a href="leetcode-game-of-life-java.html">Game of Life</a><br>
+<a href="leetcode-tic-tac-toe-java.html">Tic-Tac-Toe</a></p>
+<p>--matrix multiplication--<br>
+<a href="leetcode-sparse-matrix-multiplication-java.html">Sparse Matrix Multiplication</a></p>
+<p><strong>3. Linked List</strong></p>
+<p><a href="add-two-numbers.html">Add Two Numbers</a><br>
+<a href="in-place-reorder-a-singly-linked-list-in-java.html">Reorder List</a> <br>
+<a href="leetcode-linked-list-cycle.html">Linked List Cycle</a> <br>
+<a href="leetcode-copy-list-with-random-pointer.html">Copy List with Random Pointer</a><br>
+<a href="leetcode-merge-two-sorted-lists-java.html">Merge Two Sorted Lists</a><br>
+<a href="leetcode-odd-even-linked-list-java.html">Odd Even Linked List</a><br>
+<a href="leetcode-remove-duplicates-from-sorted-list.html">Remove Duplicates from Sorted List</a><br>
+<a href="leetcode-remove-duplicates-from-sorted-list-ii-java.html">Remove Duplicates from Sorted List II</a><br>
+<a href="leetcode-partition-list-java.html">Partition List</a> <br>
+<a href="leetcode-intersection-of-two-linked-lists-java.html">Intersection of Two Linked Lists</a> <br>
+<a href="leetcode-remove-linked-list-elements-java.html">Remove Linked List Elements</a><br>
+<a href="leetcode-swap-nodes-in-pairs-java.html">Swap Nodes in Pairs</a><br>
+<a href="leetcode-reverse-linked-list-java.html">Reverse Linked List</a>, <a href="leetcode-reverse-linked-list-ii-java.html">Reverse Linked List II</a>, <a href="reverse-double-linked-list.html">Reverse Double Linked List</a>, Print Linked List in Reversed Order<br>
+<a href="leetcode-remove-nth-node-from-end-of-list-java.html"> Remove Nth Node From End of List (Fast-Slow Pointers)</a><br>
+<a href="leetcode-palindrome-linked-list-java.html">Palindrome Linked List</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/07/leetcode-delete-node-in-a-linked-list-java/">Delete Node in a Linked List</a><br>
+<a href="leetcode-reverse-nodes-in-k-group-java.html">Reverse Nodes in k-Group</a><br>
+<a href="leetcode-solution-merge-sort-linkedlist-in-java.html">Sort List</a><br>
+<a href="leetcode-plus-one-linked-list-java.html">Plus One Linked List</a></p>
+<p><strong>4. Tree</strong></p>
+<p>--traveral--<br>
+Binary Tree Traversal: <a href="leetcode-solution-for-binary-tree-preorder-traversal-in-java.html">Preorder</a>, <a href="leetcode-solution-of-binary-tree-inorder-traversal-in-java.html">Inorder</a>, <a href="leetcode-solution-of-iterative-binary-tree-postorder-traversal-in-java.html">Postorder</a>, <a href="leetcode-binary-tree-level-order-traversal-java.html">Level Order</a>, <a href="leetcode-binary-tree-level-order-traversal-ii-java.html" > Level Order II</a>, <a href="leetcode-binary-tree-vertical-order-traversal-java.html">Vertical Order</a></p>
+<p>--dfs/bfs--<br>
+<a href="leetcode-invert-binary-tree-java.html">Invert Binary Tree</a><br>
+<a href="leetcode-kth-smallest-element-in-a-bst-java.html">Kth Smallest Element in a BST</a> <br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/04/leetcode-binary-tree-longest-consecutive-sequence-java/">Binary Tree Longest Consecutive Sequence</a><br>
+<a href="leetcode-validate-binary-search-tree-java.html">Validate Binary Search Tree</a><br>
+<a href="leetcode-flatten-binary-tree-to-linked-list.html">Flatten Binary Tree to Linked List</a><br>
+<a href="leetcode-path-sum.html">Path Sum (DFS or BFS)</a><br>
+<a href="leetcode-path-sum-ii-java.html">Path Sum II (DFS) </a><br>
+<a href="construct-binary-tree-from-inorder-and-postorder-traversal.html">Construct Binary Tree from Inorder and Postorder Traversal</a><br>
+<a href="leetcode-construct-binary-tree-from-preorder-and-inorder-traversal-java.html">Construct Binary Tree from Preorder and Inorder Traversal</a><br>
+<a href="leetcode-convert-sorted-array-to-binary-search-tree-java.html">Convert Sorted Array to Binary Search Tree</a> <br>
+<a href="leetcode-convert-sorted-list-to-binary-search-tree-java.html">Convert Sorted List to Binary Search Tree</a> <br>
+<a href="leetcode-minimum-depth-of-binary-tree-java.html">Minimum Depth of Binary Tree</a><br>
+<a href="leetcode-binary-tree-maximum-path-sum-java.html">Binary Tree Maximum Path Sum *</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/02/leetcode-balanced-binary-tree-java/">Balanced Binary Tree</a><br>
+<a href="leetcode-symmetric-tree-java.html">Symmetric Tree</a><br>
+<a href="leetcode-binary-search-tree-iterator-java.html">Binary Search Tree Iterator </a><br>
+<a href="leetcode-binary-tree-right-side-view-java.html">Binary Tree Right Side View</a><br>
+<a href="leetcode-lowest-common-ancestor-of-a-binary-search-tree-java.html">Lowest Common Ancestor of a Binary Search Tree</a><br>
+<a href="leetcode-lowest-common-ancestor-of-a-binary-tree-java.html">Lowest Common Ancestor of a Binary Tree</a><br>
+<a href="leetcode-most-frequent-subtree-sum-java.html">Most Frequent Subtree Sum</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2015/01/leetcode-verify-preorder-serialization-of-a-binary-tree-java/">Verify Preorder Serialization of a Binary Tree</a> <br>
+<a href="leetcode-populating-next-right-pointers-in-each-node-java.html">Populating Next Right Pointers in Each Node </a><br>
+<a href="leetcode-populating-next-right-pointers-in-each-node-ii-java.html">Populating Next Right Pointers in Each Node II </a><br>
+<a href="leetcode-unique-binary-search-trees-java.html">Unique Binary Search Trees (DP)</a><br>
+<a href="leetcode-unique-binary-search-trees-ii-java.html" >Unique Binary Search Trees II (DFS)</a><br>
+<a href="leetcode-sum-root-to-leaf-numbers-java.html">Sum Root to Leaf Numbers (DFS)</a><br>
+<a href="leetcode-count-complete-tree-nodes-java.html">Count Complete Tree Nodes </a><br>
+<a href="leetcode-closest-binary-search-tree-value-java.html">Closest Binary Search Tree Value</a><br>
+<a href="leetcode-binary-tree-paths-java.html">Binary Tree Paths</a><br>
+<a href="leetcode-maximum-depth-of-binary-tree-java.html">Maximum Depth of Binary Tree</a><br>
+<a href="leetcode-recover-binary-search-tree-java.html">Recover Binary Search Tree</a><br>
+<a href="check-if-two-trees-are-same-or-not.html">Same Tree</a> <br>
+<a href="leetcode-serialize-and-deserialize-binary-tree-java.html">Serialize and Deserialize Binary Tree</a><br>
+<a href="leetcode-inorder-successor-in-bst-java.html">Inorder Successor in BST</a>, <a href="leetcode-inorder-successor-in-bst-ii-java.html">Inorder Successor in BST II</a><br>
+<a href="leetcode-find-leaves-of-binary-tree-java.html">Find Leaves of Binary Tree</a><br>
+<a href="leetcode-largest-bst-subtree-java.html">Largest BST Subtree</a><br>
+<a href="convert-bst-to-sorted-doubly-linked-list-java.html">Convert BST to Sorted Doubly Linked List</a></p>
+<p>--Trie--<br>
+<a href="leetcode-implement-trie-prefix-tree-java.html" title="LeetCode – Implement Trie (Prefix Tree) (Java)" target="_blank">Implement Trie (Prefix Tree)</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/05/leetcode-add-and-search-word-data-structure-design-java/">Add and Search Word - Data structure design (DFS)</a></p>
+<p>--Segment Tree & Binary Index Tree--<br>
+<a href="leetcode-range-sum-query-mutable-java.html">Range Sum Query - Mutable</a><br>
+<a href="leetcode-the-skyline-problem-java.html">The Skyline Problem </a></p>
+<p><strong>5. Stack</strong></p>
+<p>--Stack and Queue data structure implementation (get familiar with stack and queue)--<br>
+<a href="leetcode-implement-stack-using-queues-java.html">Implement Stack using Queues</a><br>
+<a href="leetcode-implement-queue-using-stacks-java.html">Implement Queue using Stacks</a><br>
+<a href="implement-a-stack-using-an-array.html">Implement a Stack Using an Array</a><br>
+<a href="implement-a-queue-using-an-array-in-java.html">Implement a Queue using an Array</a></p>
+<p>--Stack--<br>
+<a href="leetcode-evaluate-reverse-polish-notation.html">Evaluate Reverse Polish Notation (Stack)</a><br>
+<a href="leetcode-valid-parentheses-java.html">Valid Parentheses</a><br>
+<a href="leetcode-longest-valid-parentheses-java.html">Longest Valid Parentheses</a><br>
+<a href="leetcode-min-stack-java.html">Min Stack</a><br>
+<a href="leetcode-max-chunks-to-make-sorted-java.html">Max Chunks To Make Sorted</a></p>
+<p>--Stack--Largest Rectangle--<br>
+<a href="leetcode-largest-rectangle-in-histogram-java.html">Largest Rectangle in Histogram</a><br>
+<a href="leetcode-maximal-rectangle-java.html">Maximal Rectangle</a></p>
+<p>--Stack--Nested Object--<br>
+<a href="leetcode-mini-parser-java.html">Mini Parser</a><br>
+<a href="leetcode-flatten-nested-list-iterator-java.html">Flatten Nested List Iterator</a><br>
+<a href="leetcode-nested-list-weight-sum-java.html">Nested List Weight Sum</a><br>
+<a href="leetcode-nested-list-weight-sum-ii-java.html">Nested List Weight Sum II</a> (HashMap)<br>
+<a href="leetcode-longest-absolute-file-path-java.html">Longest Absolute File Path</a><br>
+<a href="leetcode-decode-string-java.html">Decode String</a><br>
+<a href="evaluate-math-expression-with-plus-minus-and-parentheses-java.html">Evaluate Math Expression</a></p>
+<p><strong>6. DFS</strong></p>
+<p><a href="leetcode-partition-to-k-equal-sum-subsets-java.html">Partition to K Equal Sum Subsets</a><br>
+<a href="leetcode-permutations-java.html">Permutations</a>, <a href="leetcode-permutations-ii-java.html">Permutations II</a>, <a href="leetcode-permutation-sequence-java.html">Permutation Sequence</a>,  <a href="leetcode-number-of-squareful-arrays-java.html">Number of Squareful Arrays</a><br>
+<a href="leetcode-generate-parentheses-java.html">Generate Parentheses</a><br>
+<a href="leetcode-combination-sum-java.html">Combination Sum (DFS)</a>, <a href="leetcode-combination-sum-ii-java.html">II (DFS)</a>, <a href="leetcode-combination-sum-iii-java.html">III (DFS)</a>, <a href="leetcode-combination-sum-iv-java.html">IV (DP)</a><br>
+<a href="leetcode-wildcard-matching-java.html">Wildcard Matching</a>, <a href="leetcode-regular-expression-matching-in-java.html">Regular Expression Matching</a>, <a href="leetcode-expressive-words-java.html">Expressive Words</a> <br>
+<a href="get-target-using-number-list-and-arithmetic-operations-google.html">Get Target Using Number List And Arithmetic Operations </a><br>
+<a href="leetcode-flip-game-java.html">Flip Game</a>, <a href="leetcode-flip-game-ii-java.html">Flip Game II</a><br>
+<a href="leetcode-word-pattern-java.html">Word Pattern</a>, <a href="leetcode-word-pattern-ii-java.html">Word Pattern II</a><br>
+<a href="leetcode-scramble-string-java.html">Scramble String</a><br>
+<a href="leetcode-remove-invalid-parentheses-java.html">Remove Invalid Parentheses</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/06/leetcode-shortest-palindrome-java/">Shortest Palindrome</a><br>
+<a href="leetcode-lexicographical-numbers-java.html">Lexicographical Numbers</a><br>
+<a href="leetcode-combinations-java.html">Combinations (DFS)</a><br>
+<a href="leetcode-letter-combinations-of-a-phone-number-java.html">Letter Combinations of a Phone Number (DFS)</a><br>
+<a href="leetcode-restore-ip-addresses-java.html">Restore IP Addresses</a><br>
+<a href="leetcode-factor-combinations-java.html">Factor Combinations</a> (DFS)<br>
+<a href="leetcode-subsets-java.html">Subsets</a>, <a href="leetcode-subsets-ii-java.html">Subsets II</a></p>
+<p><strong>7. Dynamic Programming</strong></p>
+<p><a href="leetcode-coin-change-java.html">Coin Change</a> <br>
+<a href="leetcode-palindrome-partitioning-java.html">Palindrome Partitioning</a><br>
+<a href="leetcode-palindrome-partitioning-ii-java.html">Palindrome Partitioning II </a> <br>
+<a href="leetcode-house-robber-java.html">House Robber</a>, <a href="leetcode-house-robber-ii-java.html">II</a>, <a href="leetcode-house-robber-iii-java.html">III</a><br>
+<a href="leetcode-jump-game-java.html">Jump Game</a>, <a href="leetcode-jump-game-ii-java.html">II</a><br>
+<a href="leetcode-best-time-to-buy-and-sell-stock-java.html">Best Time to Buy and Sell Stock </a>, <a href="leetcode-best-time-to-buy-and-sell-stock-ii-java.html">II</a>, <a href="leetcode-best-time-to-buy-and-sell-stock-iii-java.html">III </a>, <a href="leetcode-best-time-to-buy-and-sell-stock-iv-java.html">IV </a><br>
+<a href="leetcode-dungeon-game-java.html">Dungeon Game</a><br>
+<a href="leetcode-decode-ways-java.html">Decode Ways</a><br>
+<a href="leetcode-perfect-squares-java.html">Perfect Squares</a><br>
+<a href="leetcode-solution-word-break.html">Word Break</a><br>
+<a href="leetcode-word-break-ii-java.html">Word Break II</a><br>
+<a href="leetcode-minimum-window-subsequence-java.html">Minimum Window Subsequence</a></p>
+<p><a href="leetcode-maximal-square-java.html">Maximal Square</a><br>
+<a href="leetcode-minimum-path-sum-java.html">Minimum Path Sum</a> <br>
+<a href="leetcode-unique-paths-java.html">Unique Paths</a> <br>
+<a href="leetcode-unique-paths-ii-java.html">Unique Paths II</a><br>
+<a href="leetcode-paint-house-java.html">Paint House</a>, <a href="leetcode-paint-house-ii-java.html">Paint House II</a></p>
+<p><a href="leetcode-maximum-subarray-java.html">Maximum Subarray</a><br>
+<a href="leetcode-maximum-product-subarray-java.html">Maximum Product Subarray</a></p>
+<p>--DP--2D--<br>
+<a href="edit-distance-in-java.html" title="Edit Distance in Java">Edit Distance</a><br>
+<a href="leetcode-distinct-subsequences-total-java.html">Distinct Subsequences Total</a><br>
+<a href="leetcode-solution-of-longest-palindromic-substring-java.html">Longest Palindromic Substring</a><br>
+<a href="longest-common-subsequence-java.html">Longest Common Subsequence</a><br>
+<a href="longest-common-substring-java.html">Longest Common Substring</a></p>
+<p><strong>8. Data Structure Design</strong></p>
+<p><a href="leetcode-lru-cache-java.html">LRU Cache</a><br>
+<a href="leetcode-insert-delete-getrandom-o1-java.html">Insert Delete GetRandom O(1)</a><br>
+<a href="leetcode-insert-delete-getrandom-o1-duplicates-allowed-java.html">Insert Delete GetRandom O(1) - Duplicates allowed</a><br>
+<a href="design-a-data-structure-with-insert-delete-getmostfrequent-of-o1.html">Insert Delete GetMostFrequent O(1)</a><br>
+<a href="leetcode-design-phone-directory-java.html">Design Phone Directory</a><br>
+<a href="leetcode-design-twitter-java.html">Design Twitter</a></p>
+<p><strong>9. Bit Manipulation</strong></p>
+<p><a href="leetcode-solution-of-single-number-in-java.html"> Single Number</a><br>
+<a href="leetcode-single-number-ii-java.html">Single Number II</a><br>
+<a href="twitter-codility-problem-max-binary-gap.html"> Maximum Binary Gap</a><br>
+<a href="leetcode-number-of-1-bits-java.html">Number of 1 Bits</a><br>
+<a href="leetcode-reverse-bits-java.html">Reverse Bits</a><br>
+<a href="leetcode-repeated-dna-sequences-java.html">Repeated DNA Sequences</a><br>
+<a href="leetcode-bitwise-and-of-numbers-range-java.html"> Bitwise AND of Numbers Range</a><br>
+<a href="leetcode-sum-of-two-integers-java.html">Sum of Two Integers</a><br>
+<a href="leetcode-counting-bits-java.html">Counting Bits</a><br>
+<a href="leetcode-maximum-product-of-word-lengths-java.html">Maximum Product of Word Lengths</a><br>
+<a href="leetcode-gray-code-java.html">Gray Code</a><br>
+<a href="leetcode-utf-8-validation-java.html">UTF-8 Validation</a></p>
+<p><strong>10. Graph</strong></p>
+<p>----topological sort----<br>
+<a href="leetcode-course-schedule-java.html">Course Schedule</a><br>
+<a href="leetcode-course-schedule-ii-java.html">Course Schedule II</a><br>
+<a href="leetcode-minimum-height-trees-java.html">Minimum Height Trees</a></p>
+<p>----BFS/DFS----<br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/05/graph-valid-tree-java/">Graph Valid Tree</a><br>
+<a href="leetcode-clone-graph-java.html">Clone Graph</a><br>
+<a href="leetcode-reconstruct-itinerary-java.html">Reconstruct Itinerary</a></p>
+<p><strong>11. Math/Numbers</strong></p>
+<p>--power--<br>
+<a href="leetcode-powx-n.html">Pow(x,n)</a>, <a href="leetcode-power-of-two-java.html" title="LeetCode – Power of Two (Java)">Power of Two</a>, <a href="leetcode-power-of-three-java.html">Power of Three</a>, <a href="leetcode-power-of-four-java.html">Power of Four</a><br>
+<a href="leetcode-super-pow-java.html">Super Pow</a></p>
+<p>--/%--<br>
+<a href="leetcode-reverse-integer.html">Reverse Integer</a><br>
+<a href="leetcode-palindrome-number-java.html">Palindrome Number</a></p>
+<p><a href="leetcode-nth-digit-java.html">Nth Digit</a><br>
+<a href="leetcode-fraction-to-recurring-decimal-java.html">Fraction to Recurring Decimal</a> <br>
+<a href="leetcode-excel-sheet-column-number-java.html">Excel Sheet Column Number</a><br>
+<a href="leetcode-excel-sheet-column-title-java.html">Excel Sheet Column Title</a><br>
+<a href="leetcode-factorial-trailing-zeroes-java.html"> Factorial Trailing Zeroes</a><br>
+<a href="leetcode-happy-number-java.html">Happy Number</a><br>
+<a href="leetcode-count-primes-java.html">Count Primes</a><br>
+<a href="leetcode-plus-one-java.html">Plus One</a><br>
+<a href="leetcode-divide-two-integers-java.html">Divide Two Integers</a> <br>
+<a href="leetcode-multiply-strings-java.html">Multiply Strings</a><br>
+<a href="leetcode-max-points-on-a-line-java.html">Max Points on a Line</a> <br>
+<a href="leetcode-integer-break-java.html">Integer Break</a><br>
+<a href="leetcode-add-digits-java.html">Add Digits</a><br>
+<a href="leetcode-largest-divisible-subset-java.html">Largest Divisible Subset</a><br>
+<a href="leetcode-count-numbers-with-unique-digits-java.html">Count Numbers with Unique Digits</a><br>
+<a href="leetcode-rotated-digits-java.html">Rotated Digits</a><br>
+<a href="leetcode-remove-k-digits-java.html">Remove K Digits</a></p>
+<p>--Other--<br>
+<a href="leetcode-largest-number-java.html">Largest Number</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/01/leetcode-triangle-java/">Triangle</a><br>
+<a href="leetcode-string-to-integer-atoi.html">String to Integer</a><br>
+<a href="leetcode-implement-strstr-java.html">Implement strStr()</a><br>
+<a href="leetcode-zigzag-conversion-java.html">ZigZag Conversion</a><br>
+<a href="leetcode-add-binary-java.html">Add Binary</a><br>
+<a href="leetcode-length-of-last-word-java.html">Length of Last Word</a><br>
+<a href="leetcode-bulls-and-cows-java.html">Bulls and Cows</a><br>
+<a href="leetcode-simplify-path-java.html">Simplify Path</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/03/leetcode-compare-version-numbers-java/">Compare Version Numbers</a><br>
+Pascal's Triangle: <a href="leetcode-pascals-triangle-java.html">I</a>, <a href="leetcode-pascals-triangle-ii-java.html">II</a><br>
+<a href="leetcode-count-and-say-java.html">Count and Say</a><br>
+<a href="leetcode-basic-calculator-java.html">Basic Calculator</a>, <a href="leetcode-basic-calculator-ii-java.html">Basic Calculator II</a><br>
+<a href="leetcode-rectangle-area-java.html">Rectangle Area</a><br>
+<a href="leetcode-find-peak-element.html">Find Peak Element</a><br>
+<a href="leetcode-integer-to-english-words-java.html">Integer to English Words</a><br>
+<a href="leetcode-text-justification-java.html">Text Justification </a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/03/leetcode-gas-station-java/">Gas Station</a><br>
+<a href="leetcode-self-crossing-java.html">Self Crossing</a><br>
+<a href="leetcode-patching-array-java.html">Patching Array</a><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/04/leetcode-nim-game-java/">Nim Game</a> (List first few examples and find rules)<br>
+<a href="leetcode-bulb-switcher-java.html">Bulb Switcher</a><br>
+<a href="leetcode-pain-fence-java.html">Pain Fence</a><br>
+<a href="leetcode-nested-list-weight-sum-java.html">Nested List Weight Sum</a></p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="leetcode-partition-labels-java.html"><span>← Previous in The Interview Hall</span>LeetCode - Partition Labels (Java)</a><a class="next" href="arrays-sort-comparator.html"><span>Next in The Interview Hall →</span>Deep Understanding of Arrays.sort()</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

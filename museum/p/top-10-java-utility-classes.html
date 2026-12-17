@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 16 Java Utility Classes · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0625 from the Program Creek coding blog (Dec 2015).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0625</b><span>Dec 2015</span><span>Top 10</span></div>
+<h1>Top 16 Java Utility Classes</h1>
+<p class="note">Originally published on programcreek.com in December 2015. It drew 7 reader comments, which are not kept here.</p>
+<div class="body">
+<p>In Java, a utility class is a class that defines a set of methods that perform common functions. This post shows the most frequently used Java utility classes and their most commonly used methods. Both the class list and their method list are ordered by popularity. The data is based on randomly selected 50,000 open source Java projects from GitHub.</p>
+<p>Hopefully, you can get some ideas of what are already provided and popular by browsing the list so that you know you don't need to program them by yourself. The names of the methods normally indicate what they do. If the method names are not intuitive enough, you may also check out <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php">how other developers are using them in their open source projects</a>.</p>
+<p><strong>1. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.io.IOUtils">org.apache.commons.io.IOUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=closeQuietly">closeQuietly ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=toString">toString ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=copy">copy ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=toByteArray">toByteArray ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=write">write ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=toInputStream">toInputStream ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=readLines">readLines ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=copyLarge">copyLarge ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=lineIterator">lineIterator ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&amp;method=readFully">readFully ( )</a></li>
+</ul>
+<p><strong>2. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.io.FileUtils">org.apache.commons.io.FileUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=deleteDirectory">deleteDirectory ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=readFileToString">readFileToString ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=deleteQuietly">deleteQuietly ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=copyFile">copyFile ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=writeStringToFile">writeStringToFile ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=forceMkdir">forceMkdir ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=write">write ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=listFiles">listFiles ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=copyDirectory">copyDirectory ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FileUtils&amp;method=forceDelete">forceDelete ( )</a></li>
+</ul>
+<p><strong>3. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.lang.StringUtils">org.apache.commons.lang.StringUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=isBlank">isBlank ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=isNotBlank">isNotBlank ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=isEmpty">isEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=isNotEmpty">isNotEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=equals">equals ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=join">join ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=split">split ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=EMPTY">EMPTY</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=trimToNull">trimToNull ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&amp;method=replace">replace ( )</a></li>
+</ul>
+<p><strong>4. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.http.util.EntityUtils">org.apache.http.util.EntityUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.http.util.EntityUtils&amp;method=toString">toString ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.http.util.EntityUtils&amp;method=consume">consume ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.http.util.EntityUtils&amp;method=toByteArray">toByteArray ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.http.util.EntityUtils&amp;method=consumeQuietly">consumeQuietly ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.http.util.EntityUtils&amp;method=getContentCharSet">getContentCharSet ( )</a></li>
+</ul>
+<p><strong>5. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.lang3.StringUtils">org.apache.commons.lang3.StringUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=isBlank">isBlank ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=isNotBlank">isNotBlank ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=isEmpty">isEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=isNotEmpty">isNotEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=join">join ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=equals">equals ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=split">split ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=EMPTY">EMPTY</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=replace">replace ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringUtils&amp;method=capitalize">capitalize ( )</a></li>
+</ul>
+<p><strong>6. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.io.FilenameUtils">org.apache.commons.io.FilenameUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=getExtension">getExtension ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=getBaseName">getBaseName ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=getName">getName ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=concat">concat ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=removeExtension">removeExtension ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=normalize">normalize ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=wildcardMatch">wildcardMatch ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=separatorsToUnix">separatorsToUnix ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=getFullPath">getFullPath ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.FilenameUtils&amp;method=isExtension">isExtension ( )</a></li>
+</ul>
+<p><strong>7. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.springframework.util.StringUtils">org.springframework.util.StringUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=hasText">hasText ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=hasLength">hasLength ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=isEmpty">isEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=commaDelimitedListToStringArray">commaDelimitedListToStringArray ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=collectionToDelimitedString">collectionToDelimitedString ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=replace">replace ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=delimitedListToStringArray">delimitedListToStringArray ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=uncapitalize">uncapitalize ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=collectionToCommaDelimitedString">collectionToCommaDelimitedString ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.springframework.util.StringUtils&amp;method=tokenizeToStringArray">tokenizeToStringArray ( )</a></li>
+</ul>
+<p><strong>8. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.lang.ArrayUtils">org.apache.commons.lang.ArrayUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=contains">contains ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=addAll">addAll ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=clone">clone ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=isEmpty">isEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=add">add ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=EMPTY_BYTE_ARRAY">EMPTY_BYTE_ARRAY</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=subarray">subarray ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=indexOf">indexOf ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=isEquals">isEquals ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.ArrayUtils&amp;method=toObject">toObject ( )</a></li>
+</ul>
+<p><strong>9. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.lang.StringEscapeUtils">org.apache.commons.lang.StringEscapeUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=escapeHtml">escapeHtml ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=unescapeHtml">unescapeHtml ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=escapeXml">escapeXml ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=escapeSql">escapeSql ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=unescapeJava">unescapeJava ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=escapeJava">escapeJava ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=escapeJavaScript">escapeJavaScript ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=unescapeXml">unescapeXml ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringEscapeUtils&amp;method=unescapeJavaScript">unescapeJavaScript ( )</a></li>
+</ul>
+<p><strong>10. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.http.client.utils.URLEncodedUtils">org.apache.http.client.utils.URLEncodedUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.http.client.utils.URLEncodedUtils&amp;method=format">format ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.http.client.utils.URLEncodedUtils&amp;method=parse">parse ( )</a></li>
+</ul>
+<p><strong>11. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.codec.digest.DigestUtils">org.apache.commons.codec.digest.DigestUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.codec.digest.DigestUtils&amp;method=md5Hex">md5Hex ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.codec.digest.DigestUtils&amp;method=shaHex">shaHex ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.codec.digest.DigestUtils&amp;method=sha256Hex">sha256Hex ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.codec.digest.DigestUtils&amp;method=sha1Hex">sha1Hex ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.codec.digest.DigestUtils&amp;method=sha">sha ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.codec.digest.DigestUtils&amp;method=md5">md5 ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.codec.digest.DigestUtils&amp;method=sha512Hex">sha512Hex ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.codec.digest.DigestUtils&amp;method=sha1">sha1 ( )</a></li>
+</ul>
+<p><strong>12. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.collections.CollectionUtils">org.apache.commons.collections.CollectionUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=isEmpty">isEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=isNotEmpty">isNotEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=select">select ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=transform">transform ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=filter">filter ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=find">find ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=collect">collect ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=forAllDo">forAllDo ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=addAll">addAll ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.collections.CollectionUtils&amp;method=isEqualCollection">isEqualCollection ( )</a></li>
+</ul>
+<p><strong>13. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.lang3.ArrayUtils">org.apache.commons.lang3.ArrayUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=contains">contains ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=isEmpty">isEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=isNotEmpty">isNotEmpty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=add">add ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=clone">clone ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=addAll">addAll ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=subarray">subarray ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=indexOf">indexOf ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=EMPTY_OBJECT_ARRAY">EMPTY_OBJECT_ARRAY</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.ArrayUtils&amp;method=EMPTY_STRING_ARRAY">EMPTY_STRING_ARRAY</a></li>
+</ul>
+<p><strong>14. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.beanutils.PropertyUtils">org.apache.commons.beanutils.PropertyUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=getProperty">getProperty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=setProperty">setProperty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=getPropertyDescriptors">getPropertyDescriptors ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=isReadable">isReadable ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=copyProperties">copyProperties ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=getPropertyDescriptor">getPropertyDescriptor ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=getSimpleProperty">getSimpleProperty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=isWriteable">isWriteable ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=setSimpleProperty">setSimpleProperty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.PropertyUtils&amp;method=getPropertyType">getPropertyType ( )</a></li>
+</ul>
+<p><strong>15. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.lang3.StringEscapeUtils">org.apache.commons.lang3.StringEscapeUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=unescapeHtml4">unescapeHtml4 ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=escapeHtml4">escapeHtml4 ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=escapeXml">escapeXml ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=unescapeXml">unescapeXml ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=escapeJava">escapeJava ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=escapeEcmaScript">escapeEcmaScript ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=unescapeJava">unescapeJava ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=escapeJson">escapeJson ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang3.StringEscapeUtils&amp;method=escapeXml10">escapeXml10 ( )</a></li>
+</ul>
+<p><strong>16. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=org.apache.commons.beanutils.BeanUtils">org.apache.commons.beanutils.BeanUtils</a></strong></p>
+<ul>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.BeanUtils&amp;method=copyProperties">copyProperties ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.BeanUtils&amp;method=getProperty">getProperty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.BeanUtils&amp;method=setProperty">setProperty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.BeanUtils&amp;method=describe">describe ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.BeanUtils&amp;method=populate">populate ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.BeanUtils&amp;method=copyProperty">copyProperty ( )</a></li>
+<li class="memberList"><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.beanutils.BeanUtils&amp;method=cloneBean">cloneBean ( )</a></li>
+</ul>
+<p>* The utility classes from android are excluded since they are designed for Android apps. If you want to see more details, you can search "utils" in the search portal: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php">http://www.programcreek.com/java-api-examples/index.php</a>. If the name of a utility class does not contain "utils", the class is not selected.</p>
+<p>Also org.apache.commons.lang is the old version of import org.apache.commons.lang3.</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="top-10-api-related-questions-from-stack-overflow.html"><span>← Previous in Java, Simply</span>Top 10 API Related Questions from Stack Overflow</a><a class="next" href="get-target-using-number-list-and-arithmetic-operations-google.html"><span>Next in Java, Simply →</span>Get Target Number Using Number List and Arithmetic Operations</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Simple Machine Learning Example in Java · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0393 from the Program Creek coding blog (Jan 2014).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-ai">The AI Programmer</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0393</b><span>Jan 2014</span><span>Machine Learning</span></div>
+<h1>A Simple Machine Learning Example in Java</h1>
+<p class="note">Originally published on programcreek.com in January 2014. It drew 27 reader comments, which are not kept here.</p>
+<div class="body">
+<p>This is a "Hello World" example of machine learning in Java. It simply give you a taste of machine learning in Java.</p>
+<p><strong>Environment</strong></p>
+<p>Java 1.6+ and Eclipse</p>
+<p><strong>Step 1: Download Weka library</strong></p>
+<p>Download page: <a href="http://www.cs.waikato.ac.nz/ml/weka/snapshots/weka_snapshots.html">http://www.cs.waikato.ac.nz/ml/weka/snapshots/weka_snapshots.html</a></p>
+<p>Download stable.XX.zip, unzip the file, add weka.jar to your library path of Java project in Eclipse.</p>
+<p><strong>Step 2: Prepare Data</strong></p>
+<p>Create a txt file "weather.txt" by following the following format:</p>
+<pre><code class="language-plaintext">@relation weather
+
+@attribute outlook {sunny, overcast, rainy}
+@attribute temperature numeric
+@attribute humidity numeric
+@attribute windy {TRUE, FALSE}
+@attribute play {yes, no}
+
+@data
+sunny,85,85,FALSE,no
+sunny,80,90,TRUE,no
+overcast,83,86,FALSE,yes
+rainy,70,96,FALSE,yes
+rainy,68,80,FALSE,yes
+rainy,65,70,TRUE,no
+overcast,64,65,TRUE,yes
+sunny,72,95,FALSE,no
+sunny,69,70,FALSE,yes
+rainy,75,80,FALSE,yes
+sunny,75,70,TRUE,yes
+overcast,72,90,TRUE,yes
+overcast,81,75,FALSE,yes
+rainy,71,91,TRUE,no</code></pre>
+<p>This dataset is from weka download package. It is located at "/data/weather.numeric.arff". The file extension name is "arff", but we can simply use "txt".</p>
+<p><strong>Step 3: Training and Testing by Using Weka</strong></p>
+<p>This code example use a set of classifiers provided by Weka. It trains model on the given dataset and test by using 10-split cross validation. I will explain each classifier later as it is a more complicated topic.</p>
+<pre><code class="language-java">import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import weka.classifiers.Classifier;
+import weka.classifiers.Evaluation;
+import weka.classifiers.evaluation.NominalPrediction;
+import weka.classifiers.rules.DecisionTable;
+import weka.classifiers.rules.PART;
+import weka.classifiers.trees.DecisionStump;
+import weka.classifiers.trees.J48;
+import weka.core.FastVector;
+import weka.core.Instances;
+
+public class WekaTest {
+	public static BufferedReader readDataFile(String filename) {
+		BufferedReader inputReader = null;
+
+		try {
+			inputReader = new BufferedReader(new FileReader(filename));
+		} catch (FileNotFoundException ex) {
+			System.err.println("File not found: " + filename);
+		}
+
+		return inputReader;
+	}
+
+	public static Evaluation classify(Classifier model,
+			Instances trainingSet, Instances testingSet) throws Exception {
+		Evaluation evaluation = new Evaluation(trainingSet);
+
+		model.buildClassifier(trainingSet);
+		evaluation.evaluateModel(model, testingSet);
+
+		return evaluation;
+	}
+
+	public static double calculateAccuracy(FastVector predictions) {
+		double correct = 0;
+
+		for (int i = 0; i &lt; predictions.size(); i++) {
+			NominalPrediction np = (NominalPrediction) predictions.elementAt(i);
+			if (np.predicted() == np.actual()) {
+				correct++;
+			}
+		}
+
+		return 100 * correct / predictions.size();
+	}
+
+	public static Instances[][] crossValidationSplit(Instances data, int numberOfFolds) {
+		Instances[][] split = new Instances[2][numberOfFolds];
+
+		for (int i = 0; i &lt; numberOfFolds; i++) {
+			split[0][i] = data.trainCV(numberOfFolds, i);
+			split[1][i] = data.testCV(numberOfFolds, i);
+		}
+
+		return split;
+	}
+
+	public static void main(String[] args) throws Exception {
+		BufferedReader datafile = readDataFile("weather.txt");
+
+		Instances data = new Instances(datafile);
+		data.setClassIndex(data.numAttributes() - 1);
+
+		// Do 10-split cross validation
+		Instances[][] split = crossValidationSplit(data, 10);
+
+		// Separate split into training and testing arrays
+		Instances[] trainingSplits = split[0];
+		Instances[] testingSplits = split[1];
+
+		// Use a set of classifiers
+		Classifier[] models = { 
+				new J48(), // a decision tree
+				new PART(), 
+				new DecisionTable(),//decision table majority classifier
+				new DecisionStump() //one-level decision tree
+		};
+
+		// Run for each model
+		for (int j = 0; j &lt; models.length; j++) {
+
+			// Collect every group of predictions for current model in a FastVector
+			FastVector predictions = new FastVector();
+
+			// For each training-testing split pair, train and test the classifier
+			for (int i = 0; i &lt; trainingSplits.length; i++) {
+				Evaluation validation = classify(models[j], trainingSplits[i], testingSplits[i]);
+				
+				predictions.appendElements(validation.predictions());
+
+				// Uncomment to see the summary for each training-testing pair.
+				//System.out.println(models[j].toString());
+			}
+
+			// Calculate overall accuracy of current classifier on all splits
+			double accuracy = calculateAccuracy(predictions);
+
+			// Print current classifier's name and accuracy in a complicated,
+			// but nice-looking way.
+			System.out.println("Accuracy of " + models[j].getClass().getSimpleName() + ": "
+					+ String.format("%.2f%%", accuracy)
+					+ "\n---------------------------------");
+		}
+
+	}
+}</code></pre>
+<p>The package view of your project should look like the following:</p>
+<p><img src="../img/2013/01/java-machine-learning-example.png" alt="java-machine-learning-example" loading="lazy" onerror="lost(this)"></p>
+<p>References: <br>
+1. http://www.cs.umb.edu/~ding/history/480_697_spring_2013/homework/WekaJavaAPITutorial.pdf<br>
+2. http://www.cs.ru.nl/P.Lucas/teaching/DM/weka.pdf</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="calculate-words-similarity-using-wordnet-in-java.html"><span>← Previous in The AI Programmer</span>Calculate Words Similarity Using Wordnet in Java</a><a class="next" href="use-k-nearest-neighbors-knn-classifier-in-java.html"><span>Next in The AI Programmer →</span>Use K-Nearest Neighbors (KNN) Classifier in Java</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

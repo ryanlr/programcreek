@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Reflection Tutorial · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0320 from the Program Creek coding blog (Sep 2013).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0320</b><span>Sep 2013</span><span>Memory</span></div>
+<h1>Java Reflection Tutorial</h1>
+<p class="note">Originally published on programcreek.com in September 2013. It drew 4 reader comments, which are not kept here.</p>
+<div class="body">
+<p><strong>What is reflection?</strong></p>
+<p>"Reflection is commonly used by programs which require the ability to examine or modify the runtime behavior of applications running in the Java virtual machine." This concept is often mixed with introspection. The following are their definitions from Wiki:</p>
+<ol>
+<li>Introspection is the ability of a program to examine the type or properties of an object at runtime. </li>
+<li>Reflection is the ability of a program to examine and modify the structure and behavior of an object at runtime.</li>
+</ol>
+<p>From their definitions, introspection is a subset of reflection. Some languages support introspection, but do not support reflection, e.g., C++.</p>
+<p><img src="../img/2013/09/reflection-introspection-650x222.png" alt="reflection-introspection" loading="lazy" onerror="lost(this)"></p>
+<p>Introspection Example: The instanceof operator determines whether an object belongs to a particular class.</p>
+<pre><code class="language-java">if(obj instanceof Dog){
+   Dog d = (Dog)obj;
+   d.bark();
+}</code></pre>
+<p>Reflection Example: The Class.forName() method returns the Class object associated with the class/interface with the given name(a string and full qualified name). The forName method causes the class with the name to be initialized.</p>
+<pre><code class="language-java">// with reflection
+Class&lt;?&gt; c = Class.forName("classpath.and.classname");
+Object dog = c.newInstance();
+Method m = c.getDeclaredMethod("bark", new Class&lt;?&gt;[0]);
+m.invoke(dog);</code></pre>
+<p>In Java, reflection is more about introspection, because you can not change structure of an object. There are some APIs to change accessibilities of methods and fields, but not structures.</p>
+<p><strong>Why do we need reflection?</strong></p>
+<p>Reflection enables us to:</p>
+<ul>
+<li>Examine an object's class at runtime</li>
+<li>Construct an object for a class at runtime</li>
+<li>Examine a class's field and method at runtime</li>
+<li>Invoke any method of an object at runtime</li>
+<li>Change accessibility flag of Constructor, Method and Field </li>
+<li>etc. </li>
+</ul>
+<p>Reflection is the common technique used in frameworks.</p>
+<p>For example, <a href="junit-tutorial-2-annotations.html">JUnit</a> use reflection to look through methods tagged with the <em>@Test</em> annotation, and then call those methods when running the unit test. (Here is a set of examples of <a href="junit-tutorial-2-annotations.html">how to use JUnit</a>.)</p>
+<p>For web frameworks, developers define their own implementation of interfaces and classes in the configuration files. Using reflection, the framework dynamically initialize the classes required. For example, Spring uses bean configuration such as:</p>
+<pre><code class="language-xml">&lt;bean id="someID" class="com.programcreek.Foo"&gt;
+    &lt;property name="someField" value="someValue" /&gt;
+&lt;/bean&gt;</code></pre>
+<p>When the Spring context processes this &lt; bean > element, it will use Class.forName(String) with the argument "com.programcreek.Foo" to instantiate that Class. It will then again use reflection to get the appropriate setter for the &lt; property > element and set its value to the specified value.</p>
+<p>The same mechanism is also used for Servlet web applications:</p>
+<pre><code class="language-xml">&lt;servlet&gt;
+    &lt;servlet-name&gt;someServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.programcreek.WhyReflectionServlet&lt;/servlet-class&gt;
+&lt;servlet&gt;</code></pre>
+<p><strong>How to use reflection?</strong></p>
+<p>How to use reflection API can be shown by using a small set of typical code examples.</p>
+<p>Example 1: Get class name from object</p>
+<pre><code class="language-java">package myreflection;
+import java.lang.reflect.Method;
+
+public class ReflectionHelloWorld {
+	public static void main(String[] args){
+		Foo f = new Foo();
+		System.out.println(f.getClass().getName());			
+	}
+}
+
+class Foo {
+	public void print() {
+		System.out.println("abc");
+	}
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-plaintext">myreflection.Foo</code></pre>
+<p>Example 2: Invoke method on unknown object</p>
+<p>For the code example below, image the types of an object is unknown. By using reflection, the code can use the object and find out if the object has a method called "print" and then call it.</p>
+<pre><code class="language-java">package myreflection;
+import java.lang.reflect.Method;
+
+public class ReflectionHelloWorld {
+	public static void main(String[] args){
+		Foo f = new Foo();
+	
+		Method method;
+		try {
+			method = f.getClass().getMethod("print", new Class&lt;?&gt;[0]);
+			method.invoke(f);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}			
+	}
+}
+
+class Foo {
+	public void print() {
+		System.out.println("abc");
+	}
+}</code></pre>
+<pre><code class="language-plaintext">abc</code></pre>
+<p>Example 3: Create object from Class instance</p>
+<pre><code class="language-java">package myreflection;
+
+public class ReflectionHelloWorld {
+	public static void main(String[] args){
+		//create instance of "Class"
+		Class&lt;?&gt; c = null;
+		try{
+			c=Class.forName("myreflection.Foo");
+		}catch(Exception e){
+			e.printStackTrace();
+		}
+		
+		//create instance of "Foo"
+		Foo f = null;
+		
+		try {
+			f = (Foo) c.newInstance();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}	
+		
+		f.print();
+	}
+}
+
+class Foo {
+	public void print() {
+		System.out.println("abc");
+	}
+}</code></pre>
+<p>Example 4: Get constructor and create instance</p>
+<pre><code class="language-java">package myreflection;
+
+import java.lang.reflect.Constructor;
+
+public class ReflectionHelloWorld {
+	public static void main(String[] args){
+		//create instance of "Class"
+		Class&lt;?&gt; c = null;
+		try{
+			c=Class.forName("myreflection.Foo");
+		}catch(Exception e){
+			e.printStackTrace();
+		}
+		
+		//create instance of "Foo"
+		Foo f1 = null;
+		Foo f2 = null;
+		
+		//get all constructors
+		Constructor&lt;?&gt; cons[] = c.getConstructors();
+		
+		try {
+			f1 = (Foo) cons[0].newInstance();
+			f2 = (Foo) cons[1].newInstance("abc");
+		} catch (Exception e) {
+			e.printStackTrace();
+		}	
+		
+		f1.print();
+		f2.print();
+	}
+}
+
+class Foo {
+	String s; 
+	
+	public Foo(){}
+	
+	public Foo(String s){
+		this.s=s;
+	}
+	
+	public void print() {
+		System.out.println(s);
+	}
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-plaintext">null
+abc</code></pre>
+<p>In addition, you can use Class instance to get implemented interfaces, super class, declared field, etc.</p>
+<p>Example 5: Change array size though reflection</p>
+<pre><code class="language-java">package myreflection;
+
+import java.lang.reflect.Array;
+
+public class ReflectionHelloWorld {
+	public static void main(String[] args) {
+		int[] intArray = { 1, 2, 3, 4, 5 };
+		int[] newIntArray = (int[]) changeArraySize(intArray, 10);
+		print(newIntArray);
+
+		String[] atr = { "a", "b", "c", "d", "e" };
+		String[] str1 = (String[]) changeArraySize(atr, 10);
+		print(str1);
+	}
+
+	// change array size
+	public static Object changeArraySize(Object obj, int len) {
+		Class&lt;?&gt; arr = obj.getClass().getComponentType();
+		Object newArray = Array.newInstance(arr, len);
+
+		//do array copy
+		int co = Array.getLength(obj);
+		System.arraycopy(obj, 0, newArray, 0, co);
+		return newArray;
+	}
+
+	// print
+	public static void print(Object obj) {
+		Class&lt;?&gt; c = obj.getClass();
+		if (!c.isArray()) {
+			return;
+		}
+		
+		System.out.println("\nArray length: " + Array.getLength(obj));
+		
+		for (int i = 0; i &lt; Array.getLength(obj); i++) {
+			System.out.print(Array.get(obj, i) + " ");
+		}
+	}
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-plaintext">Array length: 10
+1 2 3 4 5 0 0 0 0 0 
+Array length: 10
+a b c d e null null null null null </code></pre>
+<p><strong>Summary</strong></p>
+<p>The above code examples shows a very small set of functions provided by Java reflection. Reading those examples may only give you a taste of Java reflection, you may want to <a href="http://docs.oracle.com/javase/tutorial/reflect/">Read more information on Oracle website</a>.</p>
+<p>References:</p>
+<p>1. http://en.wikipedia.org/wiki/Reflection_(computer_programming)<br>
+2. http://docs.oracle.com/javase/tutorial/reflect/</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="string-is-passed-by-reference-in-java.html"><span>← Previous in Java, Simply</span>String is passed by &quot;reference&quot; in Java</a><a class="next" href="top-8-diagrams-for-understanding-java.html"><span>Next in Java, Simply →</span>Top 8 Diagrams for Understanding Java</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

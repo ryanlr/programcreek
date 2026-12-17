@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 9 questions about Java Maps · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0325 from the Program Creek coding blog (Sep 2013).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0325</b><span>Sep 2013</span><span>Java, Basics, Classes &amp; Interfaces, Collections, Top 10</span></div>
+<h1>Top 9 questions about Java Maps</h1>
+<p class="note">Originally published on programcreek.com in September 2013. It drew 12 reader comments, which are not kept here.</p>
+<div class="body">
+<p>In general, <b>Map</b> is a data structure consisting of a set of <em>key-value</em> pairs, and each key can only appears once in the map. This post summarizes Top 9 FAQ of how to use Java <a href="http://docs.oracle.com/javase/7/docs/api/java/util/Map.html"><b>Map</b></a> and its implemented classes. For sake of simplicity, I will use <a href="http://docs.oracle.com/javase/tutorial/java/generics/">generics</a> in examples. Therefore, I will just write <code>Map</code> instead of specific <code>Map</code>. But you can always assume that both the <b>K</b> and <b>V</b> are comparable, which means <code>K extends Comparable</code> and <code>V extends Comparable</code>.</p>
+<p><strong>0. Convert a Map to a List</strong></p>
+<p>In Java, <a href="http://docs.oracle.com/javase/7/docs/api/java/util/Map.html"><b>Map</b></a> interface provides three collection views: key set, value set, and key-value set. All of them can be converted to <a href="http://docs.oracle.com/javase/7/docs/api/java/util/List.html"><b>List</b></a> by using a constructor or <em>addAll()</em> method. The following snippet of code shows how to construct an <a href="http://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html"><b>ArrayList</b></a> from a map.</p>
+<pre><code class="language-java">// key list
+List keyList = new ArrayList(map.keySet());
+// value list
+List valueList = new ArrayList(map.values());
+// key-value list
+List entryList = new ArrayList(map.entrySet());</code></pre>
+<p><strong>1. Iterate over a Map</strong></p>
+<p>Iterating over every pair of key-value is the most basic operation to traverse a map. In Java, such pair is stored in the map entry called <a href="http://docs.oracle.com/javase/7/docs/api/java/util/Map.Entry.html"><b>Map.Entry</b></a>. <b>Map</b>.<em>entrySet()</em> returns a key-value set, therefore the most efficient way of going through every entry of a map is</p>
+<pre><code class="language-java">for(Entry entry: map.entrySet()) {
+  // get key
+  K key = entry.getKey();
+  // get value
+  V value = entry.getValue();
+}</code></pre>
+<p>Iterator can also be used, especially before JDK 1.5</p>
+<pre><code class="language-java">Iterator itr = map.entrySet().iterator();
+while(itr.hasNext()) {
+  Entry entry = itr.next();
+  // get key
+  K key = entry.getKey();
+  // get value
+  V value = entry.getValue();
+}</code></pre>
+<p><strong>2. Sort a Map on the keys</strong></p>
+<p>Sorting a map on the keys is another frequent operation. One way is to put <a href="http://docs.oracle.com/javase/7/docs/api/java/util/Map.Entry.html"><b>Map.Entry</b></a> into a list, and sort it using a comparator that sorts the value.</p>
+<pre><code class="language-java">List list = new ArrayList(map.entrySet());
+Collections.sort(list, new Comparator() {
+
+  @Override
+  public int compare(Entry e1, Entry e2) {
+    return e1.getKey().compareTo(e2.getKey());
+  }
+
+});</code></pre>
+<p>The other way is to use <a href="http://docs.oracle.com/javase/7/docs/api/java/util/SortedMap.html"><b>SortedMap</b></a>, which further provides a total ordering on its keys. Therefore all keys must either implement <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html"><b>Comparable</b></a> or be accepted by the comparator.</p>
+<p>One implementing class of <b>SortedMap</b> is <a href="http://docs.oracle.com/javase/7/docs/api/java/util/TreeMap.html"><b>TreeMap</b></a>. Its constructor can accept a comparator. The following code shows how to transform a general map to a sorted map.</p>
+<pre><code class="language-java">SortedMap sortedMap = new TreeMap(new Comparator() {
+
+  @Override
+  public int compare(K k1, K k2) {
+    return k1.compareTo(k2);
+  }
+
+});
+sortedMap.putAll(map);</code></pre>
+<p><strong>3. Sort a Map on the values</strong></p>
+<p>Putting the map into a list and sorting it works on this case too, but we need to compare <b>Entry</b>.<em>getValue()</em> this time. The code below is almost same as before.</p>
+<pre><code class="language-java">List list = new ArrayList(map.entrySet());
+Collections.sort(list, new Comparator() {
+
+  @Override
+  public int compare(Entry e1, Entry e2) {
+    return e1.getValue().compareTo(e2.getValue());
+  }
+
+});</code></pre>
+<p>We can still use a sorted map for this question, but only if the values are unique too. Under such condition, you can reverse the key=value pair to value=key. This solution has very strong limitation therefore is not really recommended by me.</p>
+<p><strong>4. Initialize a static/immutable Map</strong></p>
+<p>When you expect a map to remain constant, it's a good practice to copy it into an immutable map. Such defensive programming techniques will help you create not only safe for use but also safe for thread maps.</p>
+<p>To initialize a static/immutable map, we can use a static initializer (like below). The problem of this code is that, although <b>map</b> is declared as <b>static final</b>, we can still operate it after initialization, like <code>Test.map.put(3,"three");</code>. Therefore it is not really immutable. To create an immutable map using a static initializer, we need an extra anonymous class and copy it into an unmodifiable map at the last step of initialization. Please see the second piece of code. Then, an <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/UnsupportedOperationException.html"><b>UnsupportedOperationException</b></a> will be thrown if you run <code>Test.map.put(3,"three");</code>.</p>
+<pre><code class="language-java">public class Test {
+
+  private static final Map map;
+  static {
+    map = new HashMap();
+    map.put(1, "one");
+    map.put(2, "two");
+  }
+}
+public class Test {
+
+  private static final Map map;
+  static {
+    Map aMap = new HashMap();
+    aMap.put(1, "one");
+    aMap.put(2, "two");
+    map = Collections.unmodifiableMap(aMap);
+  }
+}</code></pre>
+<p><a href="https://code.google.com/p/guava-libraries/"><b>Guava</b></a> libraries also support different ways of intilizaing a static and immutable collection. To learn more about the benefits of Guava's immutable collection utilities, see <a href="https://code.google.com/p/guava-libraries/wiki/ImmutableCollectionsExplained"><em>Immutable Collections Explained in Guava User Guide</em></a>.</p>
+<p><strong>5. Difference between HashMap, TreeMap, and Hashtable</strong></p>
+<p>There are three main implementations of <a href="http://docs.oracle.com/javase/7/docs/api/java/util/Map.html"><b>Map</b></a> interface in Java: <a href="http://docs.oracle.com/javase/7/docs/api/java/util/HashMap.html"><b>HashMap</b></a>, <a href="http://docs.oracle.com/javase/7/docs/api/java/util/TreeMap.html"><b>TreeMap</b></a>, and <a href="http://docs.oracle.com/javase/7/docs/api/java/util/Hashtable.html"><b>Hashtable</b></a>. The most important differences include:</p>
+<ol>
+<li><b>The order of iteration</b>. <b>HashMap</b> and <b>Hashtable</b> make no guarantees as to the order of the map; in particular, they do not guarantee that the order will remain constant over time. But <b>TreeMap</b> will iterate the whole entries according the "natural ordering" of the keys or by a comparator.</li>
+<li><b>key-value</b> permission. <b>HashMap</b> allows <em>null</em> key and <em>null</em> values (Only one null key is allowed because no two keys are allowed the same). <b>Hashtable</b> does not allow <em>null</em> key or <em>null</em> values. If <b>TreeMap</b> uses natural ordering or its comparator does not allow <em>null</em> keys, an exception will be thrown.</li>
+<li><b>Synchronized</b>. Only <b>Hashtable</b> is synchronized, others are not. Therefore, "if a thread-safe implementation is not needed, it is recommended to use <b>HashMap</b> in place of <b>Hashtable</b>."</li>
+</ol>
+<p>A more complete comparison is</p>
+<pre><code class="language-plaintext">                 | HashMap | Hashtable | TreeMap
+-------------------------------------------------------
+iteration order  | no      | no        | yes
+null key-value   | yes-yes | no-no   | no-yes
+synchronized     | no      | yes       | no
+time performance | O(1)    | O(1)      | O(log n)
+implementation   | buckets | buckets   | red-black tree</code></pre>
+<p>Read more about <a href="hashmap-vs-treemap-vs-hashtable-vs-linkedhashmap.html" title="HashMap vs. TreeMap vs. Hashtable vs. LinkedHashMap">HashMap vs. TreeMap vs. Hashtable vs. LinkedHashMap</a>.</p>
+<p><strong>6. A Map with reverse view/lookup</strong></p>
+<p>Sometimes, we need a set of key-key pairs, which means the map's values are unique as well as keys (one-to-one map). This constraint enables to create an "inverse lookup/view" of a map. So we can look up a key by its value. Such data structure is called <a href="http://en.wikipedia.org/wiki/Bidirectional_map"><b>bidirectional map</b></a>, which unfortunately is not supported by JDK.</p>
+<p>Both Apache Common Collections and Guava provide implementation of bidirectional map, called <a href="http://commons.apache.org/proper/commons-collections/javadocs/api-3.2.1/org/apache/commons/collections/BidiMap.html"><b>BidiMap</b></a> and <a href="http://guava-libraries.googlecode.com/svn/tags/release09/javadoc/com/google/common/collect/BiMap.html"><b>BiMap</b></a>, respectively. Both enforce the restriction that there is a 1:1 relation between keys and values.</p>
+<p><strong>7. Shallow copy of a Map</strong></p>
+<p>Most implementation of a map in java, if not all, provides a constructor of copy of another map. But the copy procedure is <b>not synchronized</b>. That means when one thread copies a map, another one may modify it structurally. To [prevent accidental unsynchronized copy, one should use <b>Collections</b>.<em>synchronizedMap()</em> in advance.</p>
+<pre><code class="language-java">Map copiedMap = Collections.synchronizedMap(map);</code></pre>
+<p>Another interesting way of shallow copy is by using <em>clone()</em> method. However it is <b>NOT</b> even recommended by the designer of Java collection framework, Josh Bloch. In a conversation about "<a href="http://www.artima.com/intv/bloch13.html">Copy constructor versus cloning</a>", he said</p>
+<blockquote>I often provide a public clone method on concrete classes because people expect it. ... It's a shame that Cloneable is broken, but it happens. ... Cloneable is a weak spot, and I think people should be aware of its limitations.</blockquote>
+<p>For this reason, I will not even tell you how to use <em>clone()</em> method to copy a map.</p>
+<p><strong>8. Create an empty Map</strong></p>
+<p>If the map is immutable, use</p>
+<pre><code class="language-java">map = Collections.emptyMap();</code></pre>
+<p>Otherwise, use whichever implementation. For example</p>
+<pre><code class="language-java">map = new HashMap();</code></pre>
+<p>THE END</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="java-hashcode-equals-contract-set-contains.html"><span>← Previous in Java, Simply</span>Java hashCode() and equals() Contract for the contains(Object o) Method of Set</a><a class="next" href="java-7-file-copy-example-code.html"><span>Next in Java, Simply →</span>Java 7 File Copy Example Code</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

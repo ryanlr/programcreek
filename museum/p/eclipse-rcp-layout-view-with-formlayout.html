@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse RCP Tutorial: Lay out your view with FormLayout · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0293 from the Program Creek coding blog (Mar 2013).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-eclipse">The Eclipse Workshop</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0293</b><span>Mar 2013</span><span>Rich Client Platform(RCP)</span></div>
+<h1>Eclipse RCP Tutorial: Lay out your view with FormLayout</h1>
+<p class="note">Originally published on programcreek.com in March 2013.</p>
+<div class="body">
+<p>Let's say each widget has 4 sides, e.g., a button has top, bottom, left, and right. &lt;term>FormLayout&lt;/term> works by using &lt;term>FormAttachment&lt;/term>s for each side of the widget. A &lt;term>FormAttachment&lt;/term> specifies the position relative to the parent container or another widget in the same composite.</p>
+<p>All of the following examples assume you know <a href="eclipse-tutorial-for-a-simple-desktop-application.html" title="Eclipse RCP Tutorial: Eclipse Rich Client Application with a View">how to create a plug-in application with a view</a>, as the code will work under &lt;term>createPartControl()&lt;/term> method.</p>
+<p><strong>1. Basic usage of FormLayout</strong></p>
+<p>The basic usage of FormLayout are as follows:</p>
+<pre><code class="language-java">public void createPartControl(Composite parent) {
+	//create a FormLayout and set its margin
+	FormLayout layout = new FormLayout();
+	layout.marginHeight = 5;
+	layout.marginWidth = 5;
+	
+	//set layout for parent
+	parent.setLayout(layout);
+
+	//create a button or any other widget
+	Button button2 = new Button(parent, SWT.PUSH);
+	button2.setText("B2");
+
+	//create FormData and set each of its sides
+	FormData formData = new FormData();
+	formData.top = new FormAttachment(0, 0);
+	formData.bottom = new FormAttachment(50, 0);
+	formData.left = new FormAttachment(10, 0);
+	formData.right = new FormAttachment(60, 0);
+
+	//set FormDate for button
+	button2.setLayoutData(formData);
+}</code></pre>
+<p>As the example above shown, we will need to create several &lt;term>FormAttachment&lt;/term>s. &lt;term>FormAttachment&lt;/term> is in the format of &lt;term>new FormAttachment(x, y)&lt;/term>. "x" is a fraction of the parent composite's width (from the left) or height (from the top). "y" is an offset(in pixels) from the attachment position.</p>
+<p>For example, the following will set the widget's top position to be 10% of heights - 5 pixels.</p>
+<pre><code class="language-java">formData.top = new FormAttachment (10, -5);</code></pre>
+<p>The most interesting feature about FormAttachment is that it can set position based on another widget. In that case, "x" is another widget.</p>
+<p>For example, the following code set the widget's left position to be another widget, i.e., button1's right position +  5 pixels.</p>
+<pre><code class="language-java">formData.left = new FormAttachment (button1, 5);</code></pre>
+<p>The button in the example above will have the following look:</p>
+<p><img src="../img/2013/03/formlayout.png" alt="formlayout" loading="lazy" onerror="lost(this)"></p>
+<p><strong>2. Attach to other widgets</strong></p>
+<p>The following example contains 3 buttons which use &lt;term>FormAttachment&lt;/term> to set positions relative to widgets in the same composite.</p>
+<pre><code class="language-java">public void createPartControl(Composite parent) {
+	// create a FormLayout and set its margin
+	FormLayout layout = new FormLayout();
+	layout.marginHeight = 5;
+	layout.marginWidth = 5;
+
+	// set layout for parent
+	parent.setLayout(layout);
+
+	Button button1 = new Button(parent, SWT.PUSH);
+	button1.setText("B1");
+
+	// create a button or any other widget
+	Button button2 = new Button(parent, SWT.PUSH);
+	button2.setText("B2");
+
+	// create FormData and set each of its sides
+	FormData formData = new FormData();
+	formData.top = new FormAttachment(button1, 0);
+	formData.bottom = new FormAttachment(30, 0);
+	formData.left = new FormAttachment(10, 0);
+	formData.right = new FormAttachment(50, 0);
+
+	// set FormDate for button
+	button2.setLayoutData(formData);
+
+	// create a button or any other widget
+	Button button3 = new Button(parent, SWT.PUSH);
+	button3.setText("B2");
+
+	// create FormData and set each of its sides
+	FormData formData2 = new FormData();
+	formData2.top = new FormAttachment(button2, 0);
+	formData2.bottom = new FormAttachment(50, 0);
+	formData2.left = new FormAttachment(button2, 0);
+	formData2.right = new FormAttachment(80, 0);
+
+	// set FormDate for button
+	button3.setLayoutData(formData2);
+}</code></pre>
+<p>The three buttons can be easily to be set chained with relative position to widget in the same composite.</p>
+<p><img src="../img/2013/03/formattachment.png" alt="formattachment" loading="lazy" onerror="lost(this)"></p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="eclipse-rcp-tutorial-add-popup-menu-to-editor-context.html"><span>← Previous in The Eclipse Workshop</span>Eclipse RCP Tutorial: Add popup menu to editor context</a><a class="next" href="eclipse-gef-tutorial.html"><span>Next in The Eclipse Workshop →</span>Eclipse GEF Tutorial - GEF MVC</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

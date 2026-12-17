@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 High-Quality Java Developers&#x27; Blogs · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0202 from the Program Creek coding blog (Nov 2012).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0202</b><span>Nov 2012</span><span>Top 10</span></div>
+<h1>100 High-Quality Java Developers&#x27; Blogs</h1>
+<p class="note">Originally published on programcreek.com in November 2012. It drew 238 reader comments, which are not kept here.</p>
+<div class="body">
+<p>The intent of this page is to collection the best 100 Java blogs and help programmers to find good blog posts to read. Some of these blogs may not be written by Java developers, but Java developers should find it useful or interesting. Reading those blogs should be fun and often bring some fresh ideas.</p>
+<p>My definition of high quality is as follows:</p>
+<ol>
+<li>Articles are readable and have originality.</li>
+<li>Its author shows real interest in technology.</li>
+<li>It contains creative thinking from personal understanding.</li>
+<li>It should update regularly.</li>
+</ol>
+<p>You can suggest a blog by posting a comment below. As this list is growing, please only provide good sites.</p>
+<p>Note: the list is not ordered. That means clicking the first one or randomly picking one does not make any difference if you do not see their specific areas.</p>
+<p>&lt;style><br>
+table {<br>
+    border-collapse: collapse;<br>
+}</p>
+<p>table, tr, td {<br>
+    border: 1px solid black;</p>
+<p>}<br>
+td{<br>
+padding:3px;<br>
+}<br>
+&lt;/style></p>
+<table border=1 width=100%>
+<tr>
+<td></td>
+<td><strong>Name</strong>(Site/People)</td>
+<td><strong>Country</strong></td>
+<td><strong>Specific Area</strong></td>
+</tr>
+<tr>
+<td>0</td>
+<td><a href="http://www.javased.com">Code Search</a></td>
+<td>America</td>
+<td> #1 code search tool (Advertising)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="http://www.adam-bien.com/roller/abien/">Adam Bien</a></td>
+<td>Germany</td>
+<td>Java EE</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="http://antoniogoncalves.org/">Antonio Goncalves</a></td>
+<td>France</td>
+<td>Author of Java EE 7</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="http://henrikwarne.com/">Henrik Warne</a></td>
+<td>Sweden</td>
+<td>Thoughts on programming</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="http://keaplogik.blogspot.com/">Billy Yarosh</a></td>
+<td>America</td>
+<td>Coding Cures</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="http://www.vogella.com/">Lars Vogel</a></td>
+<td>Germany</td>
+<td>Android and Eclipse</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="http://javax0.wordpress.com/">Peter Verhas</a></td>
+<td> Hungary</td>
+<td>Pure Java</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="http://martinfowler.com/">Martin Fowler</a></td>
+<td>America</td>
+<td>Author, Speaker</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="http://techblog.bozho.net/">Bozhidar Bozhanov</a></td>
+<td>Bulgaria</td>
+<td>Java EE</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="http://insightfullogic.com/blog/">Richard Warburton</a></td>
+<td>UK</td>
+<td>Java 8 Lambdas</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="http://invariantproperties.com/">Bear Giles</a></td>
+<td>America</td>
+<td>Java EE</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="http://blog.mikiobraun.de/">Marginally Interesting</a></td>
+<td>Germany</td>
+<td>Machine Learning</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="http://pragmaticintegrator.wordpress.com/">Pascal Alma</a></td>
+<td>America</td>
+<td>Java EE</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="http://blog.drorhelper.com/">Dror Helper</a></td>
+<td>America</td>
+<td>Consultant</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="http://juristr.com/">Juri Strumpflohner</a></td>
+<td>Italy</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://blogs.oracle.com/reza/">Reza Rahman</a></td>
+<td>America</td>
+<td>Java EE/Glassfish</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="http://www.bigfastblog.com/">Phil Whelan</a></td>
+<td>Canada</td>
+<td>Web</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="http://brettporter.wordpress.com/">Brett Porter</a></td>
+<td> Australia </td>
+<td>Co-author of Apache Maven 2</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="http://www.benmccann.com/blog/">Ben McCann</a></td>
+<td>America</td>
+<td>Co-founder at Connectifier</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="http://www.javaposse.com/">Java Posse</a></td>
+<td>America</td>
+<td>Some useful links</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="http://www.markhneedham.com/blog/">Mark Needham</a></td>
+<td>UK</td>
+<td>Data</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="http://www.takipiblog.com/">Iris Shoor</a></td>
+<td>Israel</td>
+<td>Debug</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="http://blog.pengyifan.com/">Yifan Peng</a></td>
+<td>America</td>
+<td>Graduate Student</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="http://plumbr.eu/blog">Nikita Salnikov Tarnovski</a></td>
+<td>Estonia</td>
+<td>Memory Leaks</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="http://marxsoftware.blogspot.com/">Dustin Marx</a></td>
+<td>America</td>
+<td>Actual Events</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="http://blog.thesoftwarecraft.com/">Bart Bakker</a></td>
+<td>Netherland</td>
+<td>Agile</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="http://gunnarpeipman.com/">Gunnar Peipman</a></td>
+<td>America</td>
+<td>non-java</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="http://jobtipsforgeeks.com/">Dave Fecak</a></td>
+<td>America</td>
+<td>Job Tips for Programmers</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="http://blog.jooq.org/">JOOQ</a></td>
+<td>Switzerland</td>
+<td>SQL</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="http://www.petrikainulainen.net/">Petri Kainulainen</a></td>
+<td>Finland</td>
+<td>Web</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="http://blog.informatech.cr">Informatech CR</a> </td>
+<td>Costa Rica</td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="http://blog.arungupta.me/">Arun Gupta</a></td>
+<td>America</td>
+<td>Java EE</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="http://mechanical-sympathy.blogspot.com/">Mechanical Sympathy</a></td>
+<td>UK</td>
+<td>Performance</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="http://matteo.vaccari.name/blog/">Extreme Enthusiasm</a></td>
+<td>Italy</td>
+<td>Agile</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="http://steveblank.com/">Steve Blank</a></td>
+<td>America</td>
+<td> Author of The Startup Owner's Manual</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="http://olivergierke.de/">Oliver Gierke</a></td>
+<td>Germany</td>
+<td>SpringSource</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="http://blog.frankel.ch/">Nicolas Fränkel</a></td>
+<td>Switzerland</td>
+<td>Java EE</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="http://blog.bdoughan.com/">Blaise Doughan</a></td>
+<td>America</td>
+<td>XML and JSON</td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="http://vladmihalcea.wordpress.com/">Vlad Mihalcea</a></td>
+<td> Romania</td>
+<td>Software Integration</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="http://lckymn.com/about-kevin">Kevin Lee</a></td>
+<td>Australia</td>
+<td>Web</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a href="http://java-performance.info/">Mikhail Vorontsov</a></td>
+<td>Australia</td>
+<td>Performance</td>
+</tr>
+<tr>
+<td>41</td>
+<td><a href="http://jenkov.com/">Jakob Jenkov</a></td>
+<td>Denmark</td>
+<td>Software Architecture</td>
+</tr>
+<tr>
+<td>42</td>
+<td><a href="http://learnjavafx.typepad.com/">Jim Weaver</a></td>
+<td></td>
+<td>Rich Client Java</td>
+</tr>
+<tr>
+<td>43</td>
+<td><a href="http://jonathangiles.net/">Jonathan Giles</a></td>
+<td>New Zealand</td>
+<td>Java FX</td>
+</tr>
+<tr>
+<td>44</td>
+<td><a href="http://steveonjava.com/">Stephen Chin</a></td>
+<td>America</td>
+<td>Java FX</td>
+</tr>
+<tr>
+<td>45</td>
+<td><a href="http://raibledesigns.com/">Matt Raible</a></td>
+<td>America</td>
+<td>Open Source Frameworks</td>
+</tr>
+<tr>
+<td>46</td>
+<td><a href="http://vanillajava.blogspot.ro/">Peter Lawrey</a></td>
+<td>UK</td>
+<td>Core Java</td>
+</tr>
+<tr>
+<td>47</td>
+<td><a href="http://www.beabetterdeveloper.com/">Gregor Riegler</a></td>
+<td>Austria</td>
+<td>OO Design, XP</td>
+</tr>
+<tr>
+<td>48</td>
+<td><a href="http://www.smartjava.org/">Jos Dirksen</a></td>
+<td>Netherlands</td>
+<td>SOA, HTML 5</td>
+</tr>
+<tr>
+<td>49</td>
+<td><a href="http://nerds-central.blogspot.com/">Alexander J. Turner</a></td>
+<td>UK</td>
+<td>Information, News And Views</td>
+</tr>
+<tr>
+<td>50</td>
+<td><a href="http://www.javaadvent.com/">Java Advent</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>51</td>
+<td><a href="http://www.caveofprogramming.com/">John Purcell</a></td>
+<td>Hungary</td>
+<td>Tutorials</td>
+</tr>
+<tr>
+<td>52</td>
+<td><a href="http://www.transylvania-jug.org/">Transylvania JUG</a></td>
+<td>UK</td>
+<td></td>
+</tr>
+<tr>
+<td>53</td>
+<td><a href="http://www.javaroots.com/">Java Roots</a> </td>
+<td></td>
+<td>Spring</td>
+</tr>
+<tr>
+<td>54</td>
+<td><a href="http://www.javaspecialists.eu/">Java Training</a></td>
+<td>Greece</td>
+<td>training</td>
+</tr>
+<tr>
+<td>55</td>
+<td><a href="http://www.allankelly.net/">Allan Kelly</a></td>
+<td>UK</td>
+<td>Software</td>
+</tr>
+<tr>
+<td>56</td>
+<td><a href="http://www.samaxes.com/">Samuel Santos</a></td>
+<td>Portugal</td>
+<td>Java EE</td>
+</tr>
+</tr>
+<tr>
+<td>57</td>
+<td> <a href="http://www.stephen-smith.co.uk/">Steve Smith</a></td>
+<td>UK</td>
+<td>Agile</td>
+</tr>
+<tr>
+<td>58</td>
+<td><a href="http://niklasschlimm.blogspot.com/">Niklas Schlimm</a></td>
+<td>Germany</td>
+<td>Multithreading</td>
+</tr>
+<tr>
+<td>59</td>
+<td><a href="http://bytebaker.com/">Shrutarshi Basu</a></td>
+<td>America</td>
+<td>PhD, Computer Science</td>
+</tr>
+<tr>
+<td>60</td>
+<td><a href="http://arhipov.blogspot.com/">Anton Arhipov</a>  </td>
+<td>Estonia</td>
+<td>Java EE</td>
+</tr>
+<tr>
+<td>61</td>
+<td><a href="http://blog.headius.com/">Charles Nutter</a></td>
+<td>America</td>
+<td>JVM</td>
+</tr>
+<tr>
+<td>62</td>
+<td><a href="http://redstack.wordpress.com/">RedStack</a></td>
+<td>America</td>
+<td>SOA, JVM</td>
+</tr>
+<tr>
+<td>63</td>
+<td><a href="http://blog.jamesdbloom.com/">James Bloom</a></td>
+<td>America</td>
+<td>JVM</td>
+</tr>
+<tr>
+<td>64</td>
+<td><a href="http://javaeesupportpatterns.blogspot.com/">Pierre-Hugues Charbonneau</a></td>
+<td>Canada</td>
+<td>Java EE</td>
+</tr>
+<tr>
+<td>65</td>
+<td><a href="http://www.baeldung.com/">Eugen Paraschiv</a></td>
+<td> Romania </td>
+<td>Java Web</td>
+</tr>
+<tr>
+<td>66</td>
+<td><a href="http://waynebeaton.wordpress.com/">Wayne Beaton</a></td>
+<td> America </td>
+<td>Eclipse</td>
+</tr>
+<tr>
+<td>67</td>
+<td><a href="http://blog.codinghorror.com/">Jeff Atwood</a></td>
+<td> America </td>
+<td>Stack Overflow</td>
+</tr>
+<tr>
+<td>68</td>
+<td><a href="http://stuartmarks.wordpress.com/" target="_blank">Stuart Marks</a></td>
+<td>America</td>
+<td>Oracle</td>
+</tr>
+<tr>
+<td>69</td>
+<td><a href="http://www.benstopford.com/" target="_blank">Ben Stopford</a></td>
+<td>UK</td>
+<td>Data Platform</td>
+</tr>
+<tr>
+<td>70</td>
+<td><a href="http://shipilev.net/" target="_blank">Aleksey Shipilëv</a></td>
+<td>Russia</td>
+<td>Java performance and concurrency</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="../">Program Creek</a></td>
+<td>America</td>
+<td>Deep Understanding of Java Core</td>
+</tr>
+</table>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<p>Please leave your comment if you know some high quality Java blogs or find any errors in the list above. I will keep updating this list, but limit it up to 100! As this list is being read by thousands of people, if you don't want to be on the list, I can also take your blog off from the list.</p>
+<p>* Sometimes it is not easy to find high-quality blogs by searching. Maybe because they don't do SEO or Google prefer larger sites. In contrast, there are a lot of sites that have a lot of visitors, but they may not have high quality. Therefore, a lot of blogs that Google ranks high will not appear in this list. This collection reflects my personal opinion. Not all links from comments will be added to the list.</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="java-field-overriding.html"><span>← Previous in Java, Simply</span>Why Field Can&#x27;t Be Overridden?</a><a class="next" href="java-double-example.html"><span>Next in Java, Simply →</span>Java double Example</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

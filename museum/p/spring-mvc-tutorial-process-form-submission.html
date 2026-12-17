@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring MVC Tutorial: Process Form Submission · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0411 from the Program Creek coding blog (Feb 2014).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-web">The Web Frameworks Room</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0411</b><span>Feb 2014</span><span>Spring</span></div>
+<h1>Spring MVC Tutorial: Process Form Submission</h1>
+<p class="note">Originally published on programcreek.com in February 2014. It drew 5 reader comments, which are not kept here.</p>
+<div class="body">
+<p><a href="https://web.archive.org/web/2017/https://www.programcreek.com/spring/">Spring Tutorial Index Page</a><br>
+<a href="spring-mvc-tutorial-setter-dependency-injection.html">Previous - Dependency Injection</a> <br>
+Next - Form Validation</p>
+<p>This article shows how to process form in Spring. In this program, a form submission module will be added. Specifically, we will use web form to add a new employee and show the new employee list.</p>
+<p><strong>Step 1: Prepare Required Classes</strong></p>
+<p>Add <code>addEmployee</code> method to EmployeeManager.java. This method will be used to add new employee to the list.</p>
+<p>EmployeeManager.java</p>
+<pre><code class="language-java">package com.programcreek.helloworld.service;
+
+import java.util.ArrayList;
+import java.util.List;
+import com.programcreek.helloworld.model.Employee;
+
+public class EmployeeManager {
+	private static List&lt;Employee&gt; employeeList;
+	
+	public EmployeeManager(){
+		 employeeList = new ArrayList&lt;Employee&gt;();
+		 employeeList.add(new Employee(1, "Mike", "Smith"));
+		 employeeList.add(new Employee(2, "John", "Taylor"));
+		 employeeList.add(new Employee(3, "Dave", "Wilson"));	 
+	}
+	
+	public List&lt;Employee&gt; getEmployeeList(){
+		return employeeList;
+	}
+	
+	public Employee addEmployee(Employee e){
+		Employee employee = new Employee();
+		employee.setId(employeeList.size()+1);
+		employee.setFirstName(e.getFirstName());
+		employee.setLastName(e.getLastName());
+		employeeList.add(employee);
+		return employee;
+	}
+}</code></pre>
+<p>Employee.java</p>
+<pre><code class="language-java">package com.programcreek.helloworld.model;
+
+public class Employee {
+	private int id;
+	private String lastName;
+	private String firstName;
+	
+	public Employee(){
+		
+	}
+	
+	public Employee(int id, String lastName, String firstName) {
+		this.id = id;
+		this.lastName = lastName;
+		this.firstName = firstName;
+	}
+	
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+	public String getLastName() {
+		return lastName;
+	}
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+	public String getFirstName() {
+		return firstName;
+	}
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+}</code></pre>
+<p><strong>Step 2: Create Controller</strong></p>
+<p>Create a new controller to handle form submission.</p>
+<p>EmployeeAddController.java</p>
+<pre><code class="language-java">package com.programcreek.helloworld.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
+import com.programcreek.helloworld.model.Employee;
+import com.programcreek.helloworld.service.EmployeeManager;
+
+@Controller
+public class EmployeeAddController {
+	
+	@RequestMapping("/showEmployeeForm")
+	public ModelAndView getEmployeeForm(){
+		ModelAndView mv = new ModelAndView("employeeAdd");
+		mv.addObject("employeeEntity", new Employee());
+		return mv;
+	}
+	
+	@RequestMapping("/addEmployee")
+	public ModelAndView addEmployee(@ModelAttribute Employee e){
+		ModelAndView mv = new ModelAndView("employeeList");
+		
+		EmployeeManager employeeManager = new EmployeeManager();
+		employeeManager.addEmployee(e);
+		mv.addObject("employeeList", employeeManager.getEmployeeList());
+
+		return mv;
+	}
+}</code></pre>
+<p>The controller process two requests here: one lead the web page to the form and the other process form submission. Note <code>@ModelAttribute</code> maps the attributes of forms to an employee.</p>
+<p><strong>Step 3: Create Views</strong></p>
+<p>employeeAdd.jsp</p>
+<pre><code class="language-xml">&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %&gt;
+&lt;%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %&gt;
+ 
+&lt;%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%&gt;
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"&gt;
+ 
+&lt;html&gt;
+&lt;body&gt;
+	&lt;h1&gt;Add Employee&lt;/h1&gt;
+ 
+	&lt;form:form method="post"  modelAttribute="employeeEntity"  action="addEmployee"&gt;
+		First Name:&lt;form:input path="firstName"&gt;&lt;/form:input&gt;&lt;br/&gt;
+		Last Name: &lt;form:input path="lastName"&gt;&lt;/form:input&gt;&lt;br/&gt;
+		&lt;input type="submit" value="Submit"&gt;
+	&lt;/form:form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Add a new link that leads to add employee form.</p>
+<p>index.jsp</p>
+<pre><code class="language-xml">&lt;%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+
+pageEncoding="ISO-8859-1"%&gt;
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"&gt;
+&lt;title&gt;Spring 4 MVC - HelloWorld Index Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+	&lt;center&gt;
+		&lt;h3&gt;
+			&lt;a href="hello"&gt;Hello World&lt;/a&gt;
+		&lt;/h3&gt;
+		
+		&lt;h3&gt;
+			&lt;a href="employee"&gt;Employee List&lt;/a&gt;
+		&lt;/h3&gt;
+		
+		&lt;h3&gt;
+			&lt;a href="showEmployeeForm"&gt;Add Employee&lt;/a&gt;
+		&lt;/h3&gt;
+	&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result</strong></p>
+<p>Final file hierarchy in Navigator view.<br>
+<img src="../img/2014/02/Spring-form-submission-file-hierarchy.jpg" alt="Spring-form-submission-file-hierarchy" loading="lazy" onerror="lost(this)"></p>
+<p>Run the project now, and the web pages are the following:</p>
+<p>Index Page<br>
+<img src="../img/2014/02/index-page-730x104.jpg" alt="index page" loading="lazy" onerror="lost(this)"></p>
+<p>Employee Form Page<br>
+<img src="../img/2014/02/Spring-form-submission-21-730x100.jpg" alt="Spring-form-submission-2" loading="lazy" onerror="lost(this)"></p>
+<p>Employee List Page<br>
+<img src="../img/2014/02/Spring-form-submission-2-730x83.jpg" alt="Spring-form-submission-2" loading="lazy" onerror="lost(this)"></p>
+<p><strong>Download</strong><br>
+<a href="https://web.archive.org/web/2017/https://www.programcreek.com/wp-content/uploads/2014/02/SpringHelloWorld2.zip">Source Code Download</a></p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="spring-mvc-tutorial-setter-dependency-injection.html"><span>← Previous in The Web Frameworks Room</span>Spring MVC Tutorial - Setter Dependency Injection</a><a class="next" href="java-vs-javascript.html"><span>Next in The Web Frameworks Room →</span>Java vs. JavaScript</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Most Widely Used Java Libraries · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0109 from the Program Creek coding blog (Aug 2011).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0109</b><span>Aug 2011</span><span>Others</span></div>
+<h1>The Most Widely Used Java Libraries</h1>
+<p class="note">Originally published on programcreek.com in August 2011. It drew 18 reader comments, which are not kept here.</p>
+<div class="body">
+<p>Update on 2020/10/07: This list was created nearly 10 years ago. The new list is available <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/?action=top_java_packages">here</a>.</p>
+<p>This article summarizes the most popular and widely used Java libraries for a variety of different applications.</p>
+<p><strong>1. Core</strong></p>
+<ul>
+<li>Apache Commons Lang - Apache's library that provides a host of helper utilities for the java.lang API, such as String manipulation, object creation, etc. </li>
+<li>Google Guava - Google's Core library for collections, caching, primitives support, etc. <a href="google-guava-splitter-example.html" title="Google Guava Splitter (example)">(example)</a></li>
+</ul>
+<p><strong>2. HTML, XML Parser</strong></p>
+<ul>
+<li>Jsoup - a convenient library to manipulate HTML. <a href="parse-html-in-java.html" title="Parse HTML in Java">(example)</a>   </li>
+<li>STaX - Process XML code. <a href="java-code-use-stax-to-create-xml-file.html" title="Java code: use StAX to create xml file">(example)</a></li>
+</ul>
+<p><strong>3. Web Frameworks</strong></p>
+<ul>
+<li>Spring - an open source application framework and inversion of control container for the Java platform. <a href="spring-framework-tutorial-hello-world.html" title="Spring Framework Tutorial – Hello World">(example)</a></li>
+<li>Struts 2 - most popular web framework from Apache. <a href="struts-2-tutorials-sample-application-login-module.html" title="Struts 2 Tutorial Series: Sample Application – Login Module">(example)</a></li>
+<li>Google Web Toolkit - a development toolkit from Google for building and optimizing complex browser-based applications. <a href="a-example-application-of-gwt.html" title="GWT Tutorial: (example) Application (1)">(example)</a></li>
+<li>Strips - a presentation framework for building web applications using the latest Java technologies.</li>
+<li>Tapestry - component oriented framework for creating dynamic, robust, highly scalable web applications in Java. </li>
+<p>Here is a <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/08/java-web-frameworks-comparison/" title="Java Web Frameworks Comparison">comparison</a> of those frameworks.<br>
+</ul></p>
+<p><strong>4. Chart, Report, Graph</strong></p>
+<ul>
+<li>JFreeChart - creates charts such as bar charts, line charts, pie charts, etc. </li>
+<li>JFreeReport - creates PDF reports.</li>
+<li>JGraphT - create graph that contains a set of nodes connected by edges. </li>
+</ul>
+<p><strong>5. Windowing Libraries</strong></p>
+<ul>
+<li>Swing - a GUI library from SDK. <a href="the-steps-involved-in-building-a-swing-gui-application.html" title="A simple Swing GUI example for Observer Design Pattern">(example)</a></li>
+<li>SWT - a GUI library from eclipse.
+<a href="swing-vs-swt-side-by-side-comparison.html" title="Swing vs. SWT – Side-by-side comparison">SWT vs. Swing</a></li>
+</ul>
+<p><strong>6. GUI Frameworks</strong></p>
+<ul>
+<li>Eclipse RCP. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/02/eclipse-rcp-tutorial-add-a-popup-menu/" title="Eclipse RCP Tutorial: Add a Popup Menu">(example)</a></li>
+</ul>
+<p><strong>7. Natural Language Processing</strong></p>
+<ul>
+<li>OpenNLP - a library from Apache. <a href="opennlp-tutorial.html" title="OpenNLP Tutorial">(example)</a></li>
+<li>Stanford Parser - a library from Stanford University. <a href="java-example-for-using-stanford-postagger.html" title="Java example for using Stanford POSTagger">(example)</a></li>
+</ul>
+<p>If you are an expert of NLP, <a href="collection-of-natural-language-processing-tools.html">here</a> are more tools.</p>
+<p><strong>8. Static Analysis</strong></p>
+<ul>
+<li>Eclipse JDT - a library from IBM which can manipulate Java source code. <a href="a-complete-standalone-example-of-astparser.html" title="A complete standalone example of ASTParser">(example)</a></li>
+<li>WALA - a library that can process .jar file, i.e., bytecode. <a href="wala-tutorial.html" title="IBM WALA tutorial">(example)</a></li>
+</ul>
+<p><strong>9. JSON</strong></p>
+<ul>
+<li>Jackson - a multi-purpose Java library for processing JSON data format. Jackson aims to be the best possible combination of fast, correct, lightweight, and ergonomic for developers.</li>
+<li>XStream - a simple library to serialize objects to XML and back again.</li>
+<li>Google Gson - a Java library that can be used to convert Java Objects into their JSON representation. (<a href="call-google-search-api-in-java-program.html" title="Call Google search API in Java">example</a>)</li>
+<li>JSON-lib - a java library for transforming beans, maps, collections, java arrays and XML to JSON and back again to beans and DynaBeans. </li>
+</ul>
+<p><strong>10. Math</strong></p>
+<ul>
+<li>Apache Commons Math - provide functions for math and statistics. </li>
+</ul>
+<p><strong>11. Logging</strong></p>
+<ul>
+<li>Apache Log4j - most popular logging library. <a href="an-entry-example-of-log4j.html" title="An Entry (example) of Log4j">(example)</a></li>
+<li>Logback - a successor to the popular log4j project. </li>
+<p>The Simple Logging Facade for Java (SLF4J) - a simple facade or abstraction for various logging frameworks (e.g. java.util.logging, logback, log4j) allowing the end user to plug in the desired logging framework at deployment time.</li></p>
+</ul>
+<p><strong>12. Office-Complicant</strong></p>
+<ul>
+<li>Apache POI - APIs for manipulating various file formats based upon Microsoft's OLE 2 Compound Document format using pure Java.</li>
+<li>Docx4j - a Java library for creating and manipulating Microsoft Open XML (Word docx, Powerpoint pptx, and Excel xlsx) files.</li>
+</ul>
+<p>--- More from comments ---</p>
+<p><strong>13. Date and Time</strong></p>
+<ul>
+<li>Joda-Time - a quality replacement for the Java date and time classes.</li>
+</ul>
+<p><strong>14. Database</strong></p>
+<ul>
+<li>Hibernate / EclipseLink / JPA</li>
+<li>JDO</li>
+<li>jOOQ</li>
+<li>SpringJDBC / Spring Data</li>
+<li>Apache DbUtils</li>
+</ul>
+<p><strong>Development Tools</strong></p>
+<ul>
+<li>Lombok - a Java library meant to simplify the development of Java code writing</li>
+</ul>
+<p>* 1) The list above are based on my own survey combined with personal experience. It is possible that they are not precisely THE MOST popular, but at least well-known. <br>
+* 2) I will keep updating this list to make it more complete and accurate. Thanks for your comments.</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="stax-get-entityreferences-in-xml-file.html"><span>← Previous in Java, Simply</span>StAX: Get EntityReferences in XML file</a><a class="next" href="java-code-use-stax-to-create-xml-file.html"><span>Next in Java, Simply →</span>Java code: use StAX to create xml file</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

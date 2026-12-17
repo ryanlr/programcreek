@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Counter in Java · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0337 from the Program Creek coding blog (Oct 2013).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0337</b><span>Oct 2013</span><span>Java, Collections</span></div>
+<h1>Efficient Counter in Java</h1>
+<p class="note">Originally published on programcreek.com in October 2013. It drew 14 reader comments, which are not kept here.</p>
+<div class="body">
+<p>You may often need a counter to understand the frequency of something (e.g., words) from a database or text file. A counter can be easily implemented by using a HashMap in Java. This article compares different approaches to implement a counter. Finally, an efficient one will be concluded.</p>
+<p>UPDATE: Check out <a href="java-8-counter.html">Java 8 counter</a>, writing a counter is just 2 simple lines now.</p>
+<p><strong>1. The <em>Naive</em> Counter</strong></p>
+<p>Naively, it can be implemented as the following:</p>
+<pre><code class="language-java">String s = "one two three two three three";
+String[] sArr = s.split(" ");
+
+//naive approach	 
+HashMap&lt;String, Integer&gt; counter = new HashMap&lt;String, Integer&gt;();
+
+for (String a : sArr) {
+	if (counter.containsKey(a)) {
+		int oldValue = counter.get(a);
+		counter.put(a, oldValue + 1);
+	} else {
+		counter.put(a, 1);
+	}
+}</code></pre>
+<p>In each loop, you check if the key exists or not. If it does, increment the old value by 1, if not, set it to 1. This approach is simple and straightforward, but it is not the most efficient approach. This method is considered less efficient for the following reasons:</p>
+<ul>
+<li>containsKey(), get() are called twice when a key already exists. That means searching the map twice.</li>
+<li>Since Integer is immutable, each loop will create a new one for increment the old value</li>
+</ul>
+<p><strong>2. The <em>Better</em> Counter</strong></p>
+<p>Naturally we want a mutable integer to avoid creating many Integer objects. A mutable integer class can be defined as follows:</p>
+<pre><code class="language-java">class MutableInteger {
+
+	private int val;
+
+	public MutableInteger(int val) {
+		this.val = val;
+	}
+
+	public int get() {
+		return val;
+	}
+
+	public void set(int val) {
+		this.val = val;
+	}
+	
+	//used to print value convinently
+	public String toString(){
+		return Integer.toString(val);
+	}
+}</code></pre>
+<p>And the counter is improved and changed to the following:</p>
+<pre><code class="language-java">HashMap&lt;String, MutableInteger&gt; newCounter = new HashMap&lt;String, MutableInteger&gt;();	
+
+for (String a : sArr) {
+	if (newCounter.containsKey(a)) {
+		MutableInteger oldValue = newCounter.get(a);
+		oldValue.set(oldValue.get() + 1);
+	} else {
+		newCounter.put(a, new MutableInteger(1));
+	}
+}</code></pre>
+<p>This seems better because it does not require creating many Integer objects any longer. However, the search is still twice in each loop if a key exists.</p>
+<p><strong>3. The <em>Efficient</em> Counter</strong></p>
+<p>The HashMap.put(key, value) method returns the key's current value. This is useful, because we can use the reference of the old value to update the value without searching one more time!</p>
+<pre><code class="language-java">HashMap&lt;String, MutableInteger&gt; efficientCounter = new HashMap&lt;String, MutableInteger&gt;();
+
+for (String a : sArr) {
+	MutableInteger initValue = new MutableInteger(1);
+	MutableInteger oldValue = efficientCounter.put(a, initValue);
+	
+	if(oldValue != null){
+		initValue.set(oldValue.get() + 1);
+	}
+}</code></pre>
+<p><strong>4. Performance Difference</strong></p>
+<p>To test the performance of the three different approaches, the following code is used. The performance test is on 1 million times. The raw results are as follows:</p>
+<pre><code class="language-plaintext">Naive Approach :  222796000
+Better Approach:  117283000
+Efficient Approach:  96374000</code></pre>
+<p>The difference is significant - 223 vs. 117 vs. 96. There is huge difference between <em>Naive</em> and <em>Better</em>, which indicates that creating objects are expensive!</p>
+<pre><code class="language-java">String s = "one two three two three three";
+String[] sArr = s.split(" ");
+
+long startTime = 0;
+long endTime = 0;
+long duration = 0;
+
+// naive approach
+startTime = System.nanoTime();
+HashMap&lt;String, Integer&gt; counter = new HashMap&lt;String, Integer&gt;();
+
+for (int i = 0; i &lt; 1000000; i++)
+	for (String a : sArr) {
+		if (counter.containsKey(a)) {
+			int oldValue = counter.get(a);
+			counter.put(a, oldValue + 1);
+		} else {
+			counter.put(a, 1);
+		}
+	}
+
+endTime = System.nanoTime();
+duration = endTime - startTime;
+System.out.println("Naive Approach :  " + duration);
+
+// better approach
+startTime = System.nanoTime();
+HashMap&lt;String, MutableInteger&gt; newCounter = new HashMap&lt;String, MutableInteger&gt;();
+
+for (int i = 0; i &lt; 1000000; i++)
+	for (String a : sArr) {
+		if (newCounter.containsKey(a)) {
+			MutableInteger oldValue = newCounter.get(a);
+			oldValue.set(oldValue.get() + 1);
+		} else {
+			newCounter.put(a, new MutableInteger(1));
+		}
+	}
+
+endTime = System.nanoTime();
+duration = endTime - startTime;
+System.out.println("Better Approach:  " + duration);
+
+// efficient approach
+startTime = System.nanoTime();
+
+HashMap&lt;String, MutableInteger&gt; efficientCounter = new HashMap&lt;String, MutableInteger&gt;();
+
+for (int i = 0; i &lt; 1000000; i++)
+	for (String a : sArr) {
+		MutableInteger initValue = new MutableInteger(1);
+		MutableInteger oldValue = efficientCounter.put(a, initValue);
+
+		if (oldValue != null) {
+			initValue.set(oldValue.get() + 1);
+		}
+	}
+
+endTime = System.nanoTime();
+duration = endTime - startTime;
+System.out.println("Efficient Approach:  " + duration);</code></pre>
+<p>When you use a counter, you probably also need a function to sort the map by value. You can check out <a href="frequently-used-methods-of-java-hashmap.html" title="Frequently Used Methods of Java HashMap">the frequently used method of HashMap</a>.</p>
+<p><strong>5. Solutions from Keith</strong></p>
+<p>Added a couple tests:<br>
+1) Refactored "better approach" to just call get instead of containsKey. Usually, the elements you want are in the HashMap so that reduces from two searches to one.<br>
+2) Added a test with AtomicInteger, which michal mentioned.<br>
+3) Compared to singleton int array, which uses less memory according to http://amzn.com/0748614079</p>
+<p>I ran the test program 3x and took the min to remove variance from other programs. Note that you can't do this within the program or the results are affected too much, probably due to gc.</p>
+<pre><code class="language-plaintext">Naive: 201716122
+Better Approach: 112259166
+Efficient Approach: 93066471
+Better Approach (without containsKey): 69578496
+Better Approach (without containsKey, with AtomicInteger): 94313287
+Better Approach (without containsKey, with int[]): 65877234</code></pre>
+<p>Better Approach (without containsKey):</p>
+<pre><code class="language-java">HashMap&lt;String, MutableInteger&gt; efficientCounter2 = new HashMap&lt;String, MutableInteger&gt;();
+for (int i = 0; i &lt; NUM_ITERATIONS; i++) {
+	for (String a : sArr) {
+		MutableInteger value = efficientCounter2.get(a);
+
+		if (value != null) {
+			value.set(value.get() + 1);
+		} else {
+			efficientCounter2.put(a, new MutableInteger(1));
+		}
+	}
+}</code></pre>
+<p>Better Approach (without containsKey, with AtomicInteger):</p>
+<pre><code class="language-java">HashMap&lt;String, AtomicInteger&gt; atomicCounter = new HashMap&lt;String, AtomicInteger&gt;();
+for (int i = 0; i &lt; NUM_ITERATIONS; i++) {
+	for (String a : sArr) {
+		AtomicInteger value = atomicCounter.get(a);
+
+		if (value != null) {
+			value.incrementAndGet();
+		} else {
+			atomicCounter.put(a, new AtomicInteger(1));
+		}
+	}
+}</code></pre>
+<p>Better Approach (without containsKey, with int[]):</p>
+<pre><code class="language-java">HashMap&lt;String, int[]&gt; intCounter = new HashMap&lt;String, int[]&gt;();
+for (int i = 0; i &lt; NUM_ITERATIONS; i++) {
+	for (String a : sArr) {
+		int[] valueWrapper = intCounter.get(a);
+
+		if (valueWrapper == null) {
+			intCounter.put(a, new int[] { 1 });
+		} else {
+			valueWrapper[0]++;
+		}
+	}
+}</code></pre>
+<p>Guava's MultiSet is probably faster still.</p>
+<p><strong>6. Conclusion</strong></p>
+<p><img src="../img/2013/10/efficient-counter.png" alt="efficient-counter" loading="lazy" onerror="lost(this)"></p>
+<p>The winner is the last one which uses int arrays.</p>
+<p>References:<br>
+1. <a href="http://blog.pengyifan.com/most-efficient-way-to-increment-a-map-value-in-java-only-search-the-key-once/">Most efficient way to increment a Map value in Java.</a><br>
+2. <a href="http://docs.oracle.com/javase/6/docs/api/java/util/HashMap.html#put(K, V)">HashMap.put()</a></p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="the-introduction-of-memory-leak-what-why-and-how.html"><span>← Previous in Java, Simply</span>The Introduction of Java Memory Leaks</a><a class="next" href="get-current-time-by-using-java-util-calendargetinstance.html"><span>Next in Java, Simply →</span>Get Current Time By Using java.util.Calendar#getInstance()</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

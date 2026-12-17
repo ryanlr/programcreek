@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenNLP Tutorial · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0168 from the Program Creek coding blog (May 2012).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0168</b><span>May 2012</span><span>Others</span></div>
+<h1>OpenNLP Tutorial</h1>
+<p class="note">Originally published on programcreek.com in May 2012. It drew 53 reader comments, which are not kept here.</p>
+<div class="body">
+<p>The Apache OpenNLP library is a machine learning based toolkit for processing of natural language text. It includes a sentence detector, a tokenizer, a name finder, a parts-of-speech (POS) tagger, a chunker, and a parser. It has very good APIs that can be easily integrated with a Java program. However, the documentation contains unupdated information.</p>
+<p>In this tutorial, I will show you how to use Apache OpenNLP through a set of simple examples.</p>
+<ul>
+<li><a href="#sentence detector">1. Sentence Detector</a></li>
+<li><a href="#tokenizer">2. Tokenizer</a></li>
+<li><a href="#name finder">3. Name Finder</a></li>
+<li><a href="#tagger">4. POS Tagger</a></li>
+<li><a href="#chunker">5. Chunker</a></li>
+<li><a href="#parser">6. Parser</a></li>
+</ul>
+<p><strong><a>0. Download Jar Files and Set Up Environment</a></strong></p>
+<p>Before starting the examples, you need to download the jar files required and add to your project build path. The jar files required are loaced at "apache-opennlp-1.5.3-bin.zip" which can be download <a href="http://opennlp.apache.org/cgi-bin/download.cgi" target="_blank">here</a>.</p>
+<p>Accessed on March 2014, the download page looks like the following:</p>
+<p><img src="../img/2012/05/opennlp-download-jar-300x100.png" alt="opennlp-download-jar" loading="lazy" onerror="lost(this)"></p>
+<p>Unzip the .zip file and copy the 4 jar files in the "lib" directory to your project. In addition, you will need to download some model files later based on what you want to do (shown in examples below),  which can be downloaded <a href="http://opennlp.sourceforge.net/models-1.5/" target="_blank">here</a>.</p>
+<p><strong><a name="sentence detector">1. Sentence Detector</a> </strong></p>
+<p>Sentence detector is for detecting sentence boundaries. Given the following paragraph:</p>
+<pre><code class="language-plaintext">Hi. How are you? This is Mike.</code></pre>
+<p>sentence detector returns an array of strings. In this case, the array has two elements as below.</p>
+<pre><code class="language-plaintext">Hi. How are you? 
+This is Mike.</code></pre>
+<p>Example Code:</p>
+<pre><code class="language-java">public static void SentenceDetect() throws InvalidFormatException,
+		IOException {
+	String paragraph = "Hi. How are you? This is Mike.";
+
+	// always start with a model, a model is learned from training data
+	InputStream is = new FileInputStream("en-sent.bin");
+	SentenceModel model = new SentenceModel(is);
+	SentenceDetectorME sdetector = new SentenceDetectorME(model);
+
+	String sentences[] = sdetector.sentDetect(paragraph);
+
+	System.out.println(sentences[0]);
+	System.out.println(sentences[1]);
+	is.close();
+}</code></pre>
+<p><strong><a name="tokenizer">2. Tokenizer</a> </strong></p>
+<p>Tokens are usually words which are separated by space, but there are exceptions. For example, "isn't" gets split into "is" and "n't, since it is a a brief format of "is not". Our sentence is separated into the following tokens:</p>
+<pre><code class="language-plaintext">Hi
+.
+How
+are
+you
+?
+This
+is
+Mike
+.</code></pre>
+<p>Example Code:</p>
+<pre><code class="language-java">public static void Tokenize() throws InvalidFormatException, IOException {
+	InputStream is = new FileInputStream("en-token.bin");
+
+	TokenizerModel model = new TokenizerModel(is);
+
+	Tokenizer tokenizer = new TokenizerME(model);
+
+	String tokens[] = tokenizer.tokenize("Hi. How are you? This is Mike.");
+
+	for (String a : tokens)
+		System.out.println(a);
+
+	is.close();
+}</code></pre>
+<p><strong><a name="name finder">3. Name Finder</a></strong></p>
+<p>By its name, name finder just finds names in the context. Check out the following example to see what name finder can do. It accepts an array of strings, and find the names inside.</p>
+<p>Example Code:</p>
+<pre><code class="language-java">public static void findName() throws IOException {
+	InputStream is = new FileInputStream("en-ner-person.bin");
+
+	TokenNameFinderModel model = new TokenNameFinderModel(is);
+	is.close();
+		
+	NameFinderME nameFinder = new NameFinderME(model);
+		
+	String []sentence = new String[]{
+		    "Mike",
+		    "Smith",
+		    "is",
+		    "a",
+		    "good",
+		    "person"
+		    };
+
+		Span nameSpans[] = nameFinder.find(sentence);
+		
+		for(Span s: nameSpans)
+			System.out.println(s.toString());			
+}</code></pre>
+<p><strong><a name="tagger">4. POS Tagger</a></strong></p>
+<pre><code class="language-plaintext">Hi._NNP How_WRB are_VBP you?_JJ This_DT is_VBZ Mike._NNP</code></pre>
+<p>Example Code:</p>
+<pre><code class="language-java">public static void POSTag() throws IOException {
+	POSModel model = new POSModelLoader()	
+		.load(new File("en-pos-maxent.bin"));
+	PerformanceMonitor perfMon = new PerformanceMonitor(System.err, "sent");
+	POSTaggerME tagger = new POSTaggerME(model);
+
+	String input = "Hi. How are you? This is Mike.";
+	ObjectStream&lt;String&gt; lineStream = new PlainTextByLineStream(
+			new StringReader(input));
+
+	perfMon.start();
+	String line;
+	while ((line = lineStream.read()) != null) {
+
+		String whitespaceTokenizerLine[] = WhitespaceTokenizer.INSTANCE
+				.tokenize(line);
+		String[] tags = tagger.tag(whitespaceTokenizerLine);
+
+		POSSample sample = new POSSample(whitespaceTokenizerLine, tags);
+		System.out.println(sample.toString());
+
+		perfMon.incrementCounter();
+	}
+	perfMon.stopAndPrintFinalResult();
+}</code></pre>
+<p><strong><a name="chunker">5. Chunker</a></strong></p>
+<p>Chunker may not be a concern for some users, but it is worth to mention it here. What chunker does is to partition a sentence to a set of chunks by using the tokens generated by tokenizer. <br>
+I don't have a good example to show why chunker is very useful, but you can replace the sentence with your own sentences in the following example code, and try to generate something you like.</p>
+<p>Example Code:</p>
+<pre><code class="language-java">public static void chunk() throws IOException {
+	POSModel model = new POSModelLoader()
+			.load(new File("en-pos-maxent.bin"));
+	PerformanceMonitor perfMon = new PerformanceMonitor(System.err, "sent");
+	POSTaggerME tagger = new POSTaggerME(model);
+
+	String input = "Hi. How are you? This is Mike.";
+	ObjectStream&lt;String&gt; lineStream = new PlainTextByLineStream(
+			new StringReader(input));
+
+	perfMon.start();
+	String line;
+	String whitespaceTokenizerLine[] = null;
+
+	String[] tags = null;
+	while ((line = lineStream.read()) != null) {
+		whitespaceTokenizerLine = WhitespaceTokenizer.INSTANCE
+				.tokenize(line);
+		tags = tagger.tag(whitespaceTokenizerLine);
+
+		POSSample sample = new POSSample(whitespaceTokenizerLine, tags);
+		System.out.println(sample.toString());
+			perfMon.incrementCounter();
+	}
+	perfMon.stopAndPrintFinalResult();
+
+	// chunker
+	InputStream is = new FileInputStream("en-chunker.bin");
+	ChunkerModel cModel = new ChunkerModel(is);
+
+	ChunkerME chunkerME = new ChunkerME(cModel);
+	String result[] = chunkerME.chunk(whitespaceTokenizerLine, tags);
+
+	for (String s : result)
+		System.out.println(s);
+
+	Span[] span = chunkerME.chunkAsSpans(whitespaceTokenizerLine, tags);
+	for (Span s : span)
+		System.out.println(s.toString());
+}</code></pre>
+<p><strong><a name="parser">6. Parser</a></strong></p>
+<p>Given this sentence: "Programcreek is a very huge and useful website.", parser can return the following:<br>
+<img src="../img/2012/05/opennlp-parser-result.png" alt="" loading="lazy" onerror="lost(this)"></p>
+<p>Example Code:</p>
+<pre><code class="language-java">public static void Parse() throws InvalidFormatException, IOException {
+	// http://sourceforge.net/apps/mediawiki/opennlp/index.php?title=Parser#Training_Tool
+	InputStream is = new FileInputStream("en-parser-chunking.bin");
+
+	ParserModel model = new ParserModel(is);
+
+	Parser parser = ParserFactory.create(model);
+
+	String sentence = "Programcreek is a very huge and useful website.";
+	Parse topParses[] = ParserTool.parseLine(sentence, parser, 1);
+
+	for (Parse p : topParses)
+		p.show();
+
+	is.close();
+
+	/*
+	 * (TOP (S (NP (NN Programcreek) ) (VP (VBZ is) (NP (DT a) (ADJP (RB
+	 * very) (JJ huge) (CC and) (JJ useful) ) ) ) (. website.) ) )
+	 */
+}</code></pre>
+<p>References:<br>
+Even though the documentation is not good, some part is still useful from OpenNLP official site.<br>
+wiki: http://sourceforge.net/apps/mediawiki/opennlp/index.php?title=Main_Page<br>
+Java Doc: http://opennlp.apache.org/documentation/1.5.2-incubating/apidocs/opennlp-tools/index.html</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="how-hello-world-gets-printed-a-complete-life-cycle.html"><span>← Previous in Java, Simply</span>How &quot;Hello World&quot; Gets Printed? - A Complete Life Cycle</a><a class="next" href="parse-html-in-java.html"><span>Next in Java, Simply →</span>Parse HTML in Java</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

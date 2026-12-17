@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struts 2 Tutorial Series - How to insert Tiles to your project · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0050 from the Program Creek coding blog (Mar 2010).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-web">The Web Frameworks Room</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0050</b><span>Mar 2010</span><span>Struts 2</span></div>
+<h1>Struts 2 Tutorial Series - How to insert Tiles to your project</h1>
+<p class="note">Originally published on programcreek.com in March 2010. It drew 15 reader comments, which are not kept here.</p>
+<div class="body">
+<p>This tutorial is based on Struts 2 Tutorial Series - L<a href="struts-2-tutorials-sample-application-login-module.html">ogin application</a>.</p>
+<p><strong>1. What is Tiles?</strong></p>
+<p>Apache Tiles is a templating framework built to simplify the development of web application user interfaces. Tiles allows you to define page fragments which can be assembled into a complete page at runtime. See the snapshot below.</p>
+<p><strong>2. Goal of this application</strong></p>
+<p>We will add Tiles to our Login application. After a user login, <br>
+<img src="../img/2010/03/62.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p>a well-formatted page will displays like this. You can download the code <br> <a href="https://web.archive.org/web/2017/https://www.programcreek.com/downloads/">here</a>.</p>
+<p><img src="../img/2010/03/1.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p><strong>3. Tools and libraries required</strong></p>
+<p>This application is based on the login application, it use the same environment.</p>
+<p>1.	JDK 1.5 or above<br>
+2.	Tomcat 6.0<br>
+3.	Eclipse IDE for Java EE Developers<br>
+4.	Struts 2.0.14 (link). JAR files required for this application. <a href="http://mirror.switch.ch/mirror/apache/dist/struts/library/struts-2.0.14-lib.zip">Download Link 1</a>.<br>
+<a href="http://hotfile.com/dl/33757448/10744ed/struts-2.0.14-lib.rar.html">Download link 2</a>(permanent on hotfile.com)<br>
+5.      Libraries used.</p>
+<p><img src="../img/2010/03/21.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p><strong>4. Getting Started </strong></p>
+<p>This is based on our Login application. If you haven't walk through it, you can do it now. Or you can also get the required file by going back to the tutorial or downloading this <a href="https://web.archive.org/web/2017/http://programcreek.com/downloads/Struts2Login.rar">package</a>.</p>
+<p><strong>5. Configuring Tiles in web.xml</strong></p>
+<p>To configure Tiles, an entry for listener has to be made in web.xml. Open the web.xml from WEB-INF folder and add following code into it.</p>
+<p>web.xml</p>
+<pre><code class="language-xml">&lt;listener&gt;
+		&lt;listener-class&gt;org.apache.struts2.tiles.StrutsTilesListener&lt;/listener-class&gt;
+	&lt;/listener&gt;
+	&lt;context-param&gt;
+		&lt;param-name&gt;tilesDefinitions&lt;/param-name&gt;
+		&lt;param-value&gt;/WEB-INF/tiles.xml&lt;/param-value&gt;
+	&lt;/context-param&gt;</code></pre>
+<p>Here is the finally code.</p>
+<p>web.xml</p>
+<pre><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+	id="WebApp_ID" version="2.5"&gt;
+	&lt;display-name&gt;Struts2 Login&lt;/display-name&gt;
+
+	&lt;listener&gt;
+		&lt;listener-class&gt;org.apache.struts2.tiles.StrutsTilesListener&lt;/listener-class&gt;
+	&lt;/listener&gt;
+	&lt;context-param&gt;
+		&lt;param-name&gt;tilesDefinitions&lt;/param-name&gt;
+		&lt;param-value&gt;/WEB-INF/tiles.xml&lt;/param-value&gt;
+	&lt;/context-param&gt;
+		&lt;filter&gt;
+		&lt;filter-name&gt;struts2&lt;/filter-name&gt;
+		&lt;filter-class&gt;org.apache.struts2.dispatcher.FilterDispatcher&lt;/filter-class&gt;
+	&lt;/filter&gt;
+	&lt;filter-mapping&gt;
+		&lt;filter-name&gt;struts2&lt;/filter-name&gt;
+		&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+	&lt;/filter-mapping&gt;
+	&lt;welcome-file-list&gt;
+		&lt;welcome-file&gt;Login.jsp&lt;/welcome-file&gt;
+	&lt;/welcome-file-list&gt;
+&lt;/web-app&gt;</code></pre>
+<p><strong>6. Configuring tiles.xml file</strong></p>
+<p>Create a file tiles.xml in WEB-INF folder and copy following code into it.<br>
+<img src="../img/2010/03/31.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p>tiles.xml</p>
+<pre><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 2.0//EN"
+       "http://tiles.apache.org/dtds/tiles-config_2_0.dtd"&gt;
+&lt;tiles-definitions&gt;
+	&lt;definition name="baseLayout" template="/BaseLayout.jsp"&gt;
+		&lt;put-attribute name="title" value="" /&gt;
+		&lt;put-attribute name="header" value="/Header.jsp" /&gt;
+		&lt;put-attribute name="menu" value="/Menu.jsp" /&gt;
+		&lt;put-attribute name="body" value="" /&gt;
+		&lt;put-attribute name="footer" value="/Footer.jsp" /&gt;
+
+	&lt;/definition&gt;
+	&lt;definition name="/welcome.tiles" extends="baseLayout"&gt;
+		&lt;put-attribute name="title" value="Welcome page" /&gt;
+		&lt;put-attribute name="body" value="/Welcome.jsp" /&gt;
+	&lt;/definition&gt;
+	&lt;definition name="/error.tiles" extends="baseLayout"&gt;
+		&lt;put-attribute name="title" value="Error page" /&gt;
+		&lt;put-attribute name="body" value="/Error.jsp" /&gt;
+	&lt;/definition&gt;
+&lt;/tiles-definitions&gt;</code></pre>
+<p>In the tiles.xml file, we have define a baseLayout using template BaseLayout.jsp. This layout contains attributes such as header, title, body, menu and footer. The layout is then extended and new definitions for Welcome page and Error page is defined. When We override the base layout, only those changed attribute will be change to be different with base layout. All other attribute remains the same with base layout.</p>
+<p><strong>7. Struts.xml file and LoginAction Class</strong></p>
+<p>To demonstrate tiles, we add a logout function to LoginAction class.</p>
+<p>LoginAction.java</p>
+<pre><code class="language-java">package com.programcreek.struts2;
+
+import com.opensymphony.xwork2.ActionSupport;
+
+public class LoginAction extends ActionSupport{
+	private String username;
+	private String password;
+
+	public String authenticate() {
+
+		if (this.username.equals("admin")
+				&amp;&amp; this.password.equals("admin")) {
+			return "success";
+		} else {
+			addActionError(getText("error.login"));
+			return "error";
+		}
+	}
+	
+	public String logout() {
+			return "logout";
+	}
+	
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+}</code></pre>
+<p>In struts.xml file, we add &lt;result-types> tags to the package to invoke tiles to handle requests.</p>
+<p>struts.xml</p>
+<pre><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+    "http://struts.apache.org/dtds/struts-2.0.dtd"&gt;
+
+&lt;struts&gt;
+	&lt;constant name="struts.enable.DynamicMethodInvocation"
+		value="false" /&gt;
+	&lt;constant name="struts.devMode" value="false" /&gt;
+	&lt;constant name="struts.custom.i18n.resources"
+		value="ApplicationResources" /&gt;
+
+	&lt;package name="default" extends="struts-default" namespace="/"&gt;
+		&lt;result-types&gt;
+			&lt;result-type name="tiles"
+				class="org.apache.struts2.views.tiles.TilesResult" /&gt;
+		&lt;/result-types&gt;
+
+		&lt;action name="login" method="authenticate"
+			class="com.programcreek.struts2.LoginAction"&gt;
+			&lt;result name="success" type="tiles"&gt;/welcome.tiles&lt;/result&gt;
+			&lt;result name="error" type="tiles"&gt;/error.tiles&lt;/result&gt;
+		&lt;/action&gt;
+		
+		&lt;action name="logout" method="logout" 
+			class="com.programcreek.struts2.LoginAction"&gt;
+			&lt;result name="logout"&gt;/Login.jsp&lt;/result&gt;
+		&lt;/action&gt;
+	&lt;/package&gt;
+&lt;/struts&gt;</code></pre>
+<p><strong>8. Creating JSP files</strong></p>
+<p>Here is all JSP files.<br>
+<img src="../img/2010/03/41.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p>BaseLayout.jsp</p>
+<pre><code class="language-xml">&lt;%@ taglib uri="http://tiles.apache.org/tags-tiles" prefix="tiles"%&gt;
+&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd"&gt;
+&lt;html&gt;
+&lt;head&gt;
+	&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;
+	&lt;title&gt;&lt;tiles:insertAttribute name="title" ignore="true" /&gt;&lt;/title&gt;
+	&lt;link rel="stylesheet" type="text/css" media="all" href="style.css" /&gt;
+&lt;/head&gt;
+&lt;body id="home"&gt;
+&lt;div id="header"&gt;
+	&lt;tiles:insertAttribute name="header" /&gt;
+&lt;/div&gt;
+&lt;div id="wrap"&gt;
+	&lt;div id="content"&gt;
+		&lt;tiles:insertAttribute name="body" /&gt;
+	&lt;/div&gt;
+	&lt;div id="sidebar"&gt;
+		&lt;tiles:insertAttribute name="menu" /&gt;
+	&lt;/div&gt;
+	&lt;div id="footer"&gt;
+		&lt;tiles:insertAttribute name="footer" /&gt;
+	&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Error.jsp</p>
+<pre><code class="language-xml">error page.</code></pre>
+<p>Footer.jsp</p>
+<pre><code class="language-xml">&lt;%@ page contentType="text/html; charset=UTF-8"%&gt;
+
+&lt;%@ taglib prefix="s" uri="/struts-tags"%&gt;
+
+http://www.programcreek.com</code></pre>
+<p>Header.jsp</p>
+<pre><code class="language-xml">&lt;%@ page contentType="text/html; charset=UTF-8"%&gt;
+&lt;%@ taglib prefix="s" uri="/struts-tags"%&gt;
+&lt;h1&gt;Struts 2 Example&lt;/h1&gt;</code></pre>
+<p>Login.jsp</p>
+<pre><code class="language-xml">&lt;%@ page contentType="text/html; charset=UTF-8"%&gt;
+&lt;%@ taglib prefix="s" uri="/struts-tags"%&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Struts 2 - Login Application&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Struts 2 - Login Application&lt;/h2&gt;
+&lt;s:actionerror /&gt;
+&lt;s:form action="login.action" method="post"&gt;
+	&lt;s:textfield name="username" key="label.username" size="20" /&gt;
+	&lt;s:password name="password" key="label.password" size="20" /&gt;
+	&lt;s:submit method="execute" key="label.login" align="center" /&gt;
+&lt;/s:form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Menu.jsp</p>
+<pre><code class="language-xml">&lt;%@ page contentType="text/html; charset=UTF-8"%&gt;
+&lt;%@ taglib prefix="s" uri="/struts-tags"%&gt;
+&lt;s:url id="testUrlId" namespace="/" action="logout"&gt;
+&lt;/s:url&gt;
+&lt;s:a errorText="Sorry your request had an error."
+	href="%{testUrlId}"&gt;
+	Logout
+&lt;/s:a&gt;</code></pre>
+<p>Here, be careful about how to define a link to trigger an action.</p>
+<p>Welcome.jsp</p>
+<pre><code class="language-xml">&lt;%@ page contentType="text/html; charset=UTF-8"%&gt;
+&lt;%@ taglib prefix="s" uri="/struts-tags"%&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+&lt;title&gt;Welcome Page - Struts 2 - Login Application&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+	&lt;h2&gt;Congratulations, &lt;s:property value="username" /&gt;!&lt;/h2&gt;
+	Welcome to Struts 2 world.
+	&lt;h3&gt;What is Apache Tiles&lt;/h3&gt;
+	Apache Tiles is a templating framework built to simplify the 
+	development of web application user interfaces. Tiles allows 
+	authors to define page fragments which can be assembled into 
+	a complete page at runtime. These fragments, or tiles, can be 
+	used as simple includes in order to reduce the duplication of 
+	common page elements or embedded within other tiles to develop
+	 a series of reusable templates. These templates streamline the
+	  development of a consistent look and feel across an entire 
+	  application. Tiles grew in popularity as a component of the
+	   popular Struts framework. It has since been extracted from 
+	   Struts and is now integrated with various frameworks, such 
+	   as Struts 2 and Shale.
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>style.css</p>
+<pre><code class="language-css">@CHARSET "ISO-8859-1";
+
+#header {
+  border:1px solid blue;
+  background-position:50% 0;
+  background-repeat:repeat no-repeat;
+  height:130px;
+  padding: 10px;
+}
+
+#wrap {
+  background-color:white;
+  margin-bottom:0;
+  margin-left:auto;
+  margin-right:auto;
+  margin-top:0;
+  overflow-x:hidden;
+  overflow-y:hidden;
+  padding-left:10px;
+  padding-right:10px;
+  position:relative;
+  width:980px;
+}
+
+#content {
+  display:inline;
+  float:left;
+  font-size:100%;
+  line-height:1.6em;
+  margin:15px;
+  padding:5px;
+  text-align:left;
+  width:580px;
+  border:1px solid blue;
+  min-height: 500px;
+}
+#sidebar {
+  display:inline;
+  float:right;
+  line-height:1.5em;
+  margin:15px;
+  padding:5px;
+  width:300px;
+  border:1px solid blue;
+  min-height: 500px;
+}
+
+#footer {
+  border:1px solid blue;
+  background-position:50% 100%;
+  background-repeat:repeat no-repeat;
+  clear:both;
+  height:60px;
+  margin-bottom:0;
+  margin-left:auto;
+  margin-right:auto;
+  margin-top:0;
+  padding-bottom:10px;
+  padding-top:25px;
+  text-align:center;
+  width:980px;
+}</code></pre>
+<p>style.css is used for styling the layout.</p>
+<p><strong>9. We are done now</strong></p>
+<p>The file structure should look like this.</p>
+<p><img src="../img/2010/03/51.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p><strong> 10. Run application</strong></p>
+<p>Login page</p>
+<p><img src="../img/2010/03/63.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p>Welcome page</p>
+<p><img src="../img/2010/03/11.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p>References: <a href="http://download.oracle.com/docs/cd/B14099_19/web.1012/b14017/filters.htm#i1000654">Servlet filters and Event Listeners</a></p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="a-simple-hibernate-application.html"><span>← Previous in The Web Frameworks Room</span>Struts 2 Tutorial Series: A simple Hibernate application</a><a class="next" href="set-the-page-breaking-behavior-for-an-element.html"><span>Next in The Web Frameworks Room →</span>Set the page-breaking behavior for an element</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse GEF Tutorial - GEF MVC · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0301 from the Program Creek coding blog (Mar 2013).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-eclipse">The Eclipse Workshop</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0301</b><span>Mar 2013</span><span>Rich Client Platform(RCP)</span></div>
+<h1>Eclipse GEF Tutorial - GEF MVC</h1>
+<p class="note">Originally published on programcreek.com in March 2013. It drew 3 reader comments, which are not kept here.</p>
+<div class="body">
+<p>This code example belongs to the <a href="https://web.archive.org/web/2017/https://www.programcreek.com/develop-plug-ins-using-rcp/">Eclipse RCP tutorial series</a>.</p>
+<p>Eclipse GEF (Graphical Editing Framework) contains three components: Draw2d (org.eclipse.draw2d), GEF (MVC) (org.eclipse.gef), and Zest (org.eclipse.zest). This tutorial is about GEF MVC.</p>
+<p><strong> A little bit about GEF MVC</strong></p>
+<p>The key insight of GEF is its MVC design. In brief, View is the appearance and Model stores the data to show. The following diagram shows the relation between Model, View and Controller. EditPart plays the role of Controller. What it does is getting data from a Model and them show it appropriately as a figure.</p>
+<p><img src="../img/2013/03/EclipseGEFMVC.jpeg" alt="EclipseGEFMVC" loading="lazy" onerror="lost(this)"></p>
+<p>* This diagram is from www.eclipse.org/gef/reference/GEF%20Tutorial%202005.ppt - a must-read tutorial for GEF design.</p>
+<p><strong>Goal of this application</strong></p>
+<p>Eclipse GEF is not new, so I found a lot of tutorials about Eclipse GEF. Some of them are too simple and only talks about adding some figures. Others talk about making an editor. What I want to do is to add some figures to a view (not an editor), and connect those figures.</p>
+<p>In this tutorial, I will create some shapes and add connections between them. Finally, it looks like the following:</p>
+<p><img src="../img/2013/03/eclipse-gef-tutorial.jpg" alt="eclipse-gef-tutorial" loading="lazy" onerror="lost(this)"></p>
+<p>Now, let's start.</p>
+<p><strong>Step 1: Create a Plug-in Project</strong></p>
+<p>Create a plugin project named "GEFTutorial" and then use wizard to add a view. If you don't know how to do this, here is <a href="eclipse-tutorial-for-a-simple-desktop-application.html">how to create a plug-in with a view</a>.</p>
+<p>This view will be changed to contain our figures that will be created below.</p>
+<p><strong>Step 2: Create Models</strong></p>
+<p>Models store data about shapes. There are 3 different models in this example - root model, node model, and connection model.</p>
+<p><em>Root model </em> is the root or container for other models. As the following code shown, it can create some node models and connections between them.</p>
+<pre><code class="language-java">package gefmvc;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Model {
+	private List&lt;NodeModel&gt; nodes;
+	
+	public Model() {
+		
+		nodes = new ArrayList&lt;NodeModel&gt;();
+		
+		for (int i = 0; i &lt; 10; i++) {
+			NodeModel node = new NodeModel("Node " + i );
+			nodes.add(node);
+		}
+
+		//set the connection here
+		for (int i = 0; i &lt; 10 - 1; i++) {
+			NodeConnectionModel connection = new NodeConnectionModel();
+			
+			connection.setSource((NodeModel) nodes.get(i));
+			connection.setTarget((NodeModel) nodes.get(i + 1));
+			
+			((NodeModel) nodes.get(i)).addSourceConnection(connection);
+			((NodeModel) nodes.get(i + 1)).addTargetConnection(connection);
+		}
+
+	}
+
+	public List&lt;NodeModel&gt; getNodes() {
+		return nodes;
+	}
+}</code></pre>
+<p><em>Node Model</em> corresponds to a figure or shape in an GEF application. It stores the properties required, such as label, size, positions, etc.</p>
+<pre><code class="language-java">package gefmvc;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class NodeModel {
+	
+	private List&lt;NodeConnectionModel&gt; sourceConnections = new ArrayList&lt;NodeConnectionModel&gt;();
+	private List&lt;NodeConnectionModel&gt; targetConnections = new ArrayList&lt;NodeConnectionModel&gt;();
+	
+	public NodeModel(String s) {
+		label = s;
+	}
+
+	public String getLabel() {
+		return label;
+	}
+
+
+	private final String label;
+
+
+	public List&lt;NodeConnectionModel&gt; getSourceConnections() {
+		return sourceConnections;
+	}
+
+	public List&lt;NodeConnectionModel&gt; getTargetConnections() {
+		return targetConnections;
+	}
+
+	public void addSourceConnection(NodeConnectionModel iConnection) {
+		sourceConnections.add(iConnection);
+	}
+
+	public void addTargetConnection(NodeConnectionModel iConnection) {
+		targetConnections.add(iConnection);
+	}
+}</code></pre>
+<p><em>Connection Model </em> corresponds to the connection links.</p>
+<pre><code class="language-java">package gefmvc;
+/**
+ * This class is the model for connections between AnodeModel objects.
+ */
+public class NodeConnectionModel {
+
+	private NodeModel source;
+	private NodeModel target;
+
+	public void setSource(NodeModel s) {
+		source = s;
+	}
+
+	public void setTarget(NodeModel t) {
+		target = t;
+	}
+}</code></pre>
+<p><strong>Step 3: Create View and Controller</strong></p>
+<p>There are 3 types of EditPart in this example. The first is the 'root' EditPart which holds the root element of the model. It is responsible for the root model. The other two are true 'controller' EditParts, each responsible for controlling a specific model(NodeModel or ConnectionModel).</p>
+<p><em>TopEditPart</em></p>
+<pre><code class="language-java">package gefmvc;
+
+import java.util.List;
+import org.eclipse.draw2d.Figure;
+import org.eclipse.draw2d.FreeformLayer;
+import org.eclipse.draw2d.FreeformLayout;
+import org.eclipse.draw2d.GridLayout;
+import org.eclipse.draw2d.IFigure;
+import org.eclipse.draw2d.MarginBorder;
+import org.eclipse.gef.editparts.AbstractGraphicalEditPart;
+
+public class TopEditPart extends AbstractGraphicalEditPart {
+	protected IFigure createFigure() {
+		Figure f = new FreeformLayer();
+		f.setLayoutManager(new FreeformLayout());
+
+		f.setBorder(new MarginBorder(1));
+		// Create a layout for the graphical screen
+		GridLayout gridLayout = new GridLayout();
+		gridLayout.numColumns = 3;
+		gridLayout.horizontalSpacing = 40;
+		gridLayout.verticalSpacing = 40;
+		gridLayout.marginHeight = 20;
+		gridLayout.marginWidth = 20;
+		f.setLayoutManager(gridLayout);
+		f.setOpaque(true);
+		return f;
+	}
+
+	protected void createEditPolicies() {
+
+	}
+
+	protected List&lt;NodeModel&gt; getModelChildren() {
+		List&lt;NodeModel&gt; children = ((Model) getModel()).getNodes();
+		return children;
+	}
+}</code></pre>
+<p><em>AnodeEditPart</em></p>
+<pre><code class="language-java">package gefmvc;
+
+import java.beans.PropertyChangeEvent;
+import java.util.List;
+import org.eclipse.draw2d.ChopboxAnchor;
+import org.eclipse.draw2d.IFigure;
+import org.eclipse.draw2d.Label;
+import org.eclipse.draw2d.PositionConstants;
+import org.eclipse.draw2d.RectangleFigure;
+import org.eclipse.draw2d.geometry.Rectangle;
+import org.eclipse.gef.ConnectionEditPart;
+import org.eclipse.gef.editparts.AbstractGraphicalEditPart;
+import org.eclipse.swt.graphics.Color;
+
+
+public class AnodeEditPart extends AbstractGraphicalEditPart {
+	
+	/** The figure's anchor. */
+	private ChopboxAnchor m_anchor;
+
+	protected IFigure createFigure() {
+		System.out.println("Called HelloEditPart.createFigure()");
+		IFigure rectangle = new RectangleFigure();
+		rectangle.setBackgroundColor(new Color(null, 200, 200, 200));
+		m_anchor = new ChopboxAnchor(rectangle); 
+		return rectangle;
+	}
+
+	protected void createEditPolicies() {
+		System.out.println("Called HelloEditPart.createEditPolicies()");
+	}
+
+	protected void refreshVisuals() {
+		NodeModel node = (NodeModel)getModel();
+		//This is where the actual drawing is done,
+		// Simply a rectangle with text
+		Rectangle bounds = new Rectangle(50, 50, 50, 50);
+		getFigure().setBounds(bounds);
+		Label label = new Label(node.getLabel());
+		label.setTextAlignment(PositionConstants.CENTER);
+		label.setBounds(bounds.crop(IFigure.NO_INSETS));
+		getFigure().add(label);
+	}
+
+	
+	public void propertyChange(PropertyChangeEvent evt) {
+	}
+
+	protected List getModelSourceConnections() {
+		List 	sourceConnections = ((NodeModel) getModel()).getSourceConnections();
+		return sourceConnections;
+	}
+
+
+	protected List getModelTargetConnections() {
+		List targetConnection = ((NodeModel) getModel()).getTargetConnections();
+		return targetConnection;
+	}
+
+	protected ConnectionEditPart createConnection(Object iModel) {
+		NodeConnectionEditPart connectPart = (NodeConnectionEditPart) getRoot()
+				.getViewer().getEditPartRegistry().get(iModel);
+		if (connectPart == null) {
+			connectPart = new NodeConnectionEditPart();
+			connectPart.setModel(iModel);
+		}
+		return connectPart;
+	}
+}</code></pre>
+<p><em>NodeConnectionEditPart</em></p>
+<pre><code class="language-java">package gefmvc;
+
+import org.eclipse.gef.editparts.AbstractConnectionEditPart;
+
+public class NodeConnectionEditPart extends AbstractConnectionEditPart{
+	protected void createEditPolicies() {	}
+}</code></pre>
+<p><em>GraphicalPartFactory</em> is the factory for producing different EditPart. (It is a typical <a href="java-design-pattern-factory.html" title="Java Design Pattern: Factory">factory design pattern</a>).</p>
+<pre><code class="language-java">package gefmvc;
+
+import org.eclipse.gef.EditPart;
+import org.eclipse.gef.EditPartFactory;
+
+public class GraphicalPartFactory implements EditPartFactory {
+
+	public EditPart createEditPart(EditPart iContext, Object iModel) {
+		System.out.println("Called GraphicalPartFactory.createEditPart("
+				+ iContext + "," + iModel + ")");
+
+		EditPart editPart = null;
+		if (iModel instanceof Model) {
+			editPart = new TopEditPart();
+		} else if (iModel instanceof NodeModel) {
+			editPart = new AnodeEditPart();
+		}
+
+		if (editPart != null) {
+			editPart.setModel(iModel);
+		}
+		return editPart;
+	}
+}</code></pre>
+<p><strong>Step 4: Add to the View</strong></p>
+<p>In the very first step, we created a view. Now the shapes and connections can be added to the view.</p>
+<pre><code class="language-java">package geftutorial;
+
+import org.eclipse.gef.EditPartFactory;
+import org.eclipse.gef.RootEditPart;
+import org.eclipse.gef.editparts.FreeformGraphicalRootEditPart;
+import org.eclipse.gef.ui.parts.ScrollingGraphicalViewer;
+import org.eclipse.swt.graphics.Color;
+import org.eclipse.swt.widgets.Composite;
+import org.eclipse.ui.part.ViewPart;
+import gefmvc.*;
+
+public class View extends ViewPart {
+	public static final String ID = "GEFTutorial.view";
+
+	// Use a standard Viewer for the Draw2d canvas
+	private ScrollingGraphicalViewer viewer = new ScrollingGraphicalViewer();
+	
+	// Use standard RootEditPart as holder for all other edit parts
+	private RootEditPart rootEditPart = new FreeformGraphicalRootEditPart();
+	
+	// Custom made EditPartFactory, will automatically be called to create edit
+	// parts for model elements
+	private EditPartFactory editPartFactory = new GraphicalPartFactory();
+	// The model
+	private Model model;
+
+	/**
+	 * This is a callback that will allow us to create the viewer and initialize
+	 * it.
+	 */
+	public void createPartControl(Composite parent) {
+		// Create a dummy model
+		model = new Model();
+		
+		// Initialize the viewer, 'parent' is the
+		// enclosing RCP windowframe
+		viewer.createControl(parent);
+		viewer.setRootEditPart(rootEditPart);
+		viewer.setEditPartFactory(editPartFactory);
+		
+		// Inject the model into the viewer, the viewer will
+		// traverse the model automatically
+		viewer.setContents(model);
+	
+		// Set the view's background to white
+		viewer.getControl().setBackground(new Color(null, 255, 255, 255));
+	}
+
+	/**
+	 * Passing the focus request to the viewer's control.
+	 */
+	public void setFocus() {
+		viewer.getControl().setFocus();
+	}
+}</code></pre>
+<p>The final project in your Project Explorer view should looks like the following:</p>
+<p><img src="../img/2013/03/project-explorer-view.jpg" alt="project-explorer-view" loading="lazy" onerror="lost(this)"></p>
+<p>References:</p>
+<p>1. A brief doc: http://wiki.eclipse.org/GEF_Description<br>
+2. GEF interactions: http://www.eclipse.org/gef/reference/interactions.html</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="eclipse-rcp-layout-view-with-formlayout.html"><span>← Previous in The Eclipse Workshop</span>Eclipse RCP Tutorial: Lay out your view with FormLayout</a><a class="next" href="how-to-format-java-code-by-using-eclipse-jdt.html"><span>Next in The Eclipse Workshop →</span>How to format Java Code by using Eclipse JDT?</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

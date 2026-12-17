@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Program Creek</title>
-<meta name="description" content="Program Creek — a new home page is on the way.">
+<meta name="description" content="Program Creek: coding tutorials from 2009–2019, now kept as a museum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -63,6 +63,13 @@
     line-height: 1.55;
     color: var(--muted);
   }
+  .cta {
+    display: inline-flex; align-items: center; gap: .5rem; align-self: flex-start;
+    margin-top: 2rem; padding: .8rem 1.3rem; border-radius: .6rem;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(31,111,92,.25); }
   pre {
     margin: 2.5rem 0 0;
     padding: 1rem 1.25rem;
@@ -94,11 +101,12 @@
     <path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
   </svg>
   <h1>Program <span>Creek</span></h1>
-  <p class="lead">A new home page is on the way. Check back soon.</p>
-<pre><span class="c">// status</span>
-<span class="k">while</span> (!ready) {
-    build();
-}</pre>
+  <p class="lead">For ten years this was where developers came to learn Java, algorithms and Eclipse, one tutorial at a time. Then AI started writing the code. The tutorials are kept here now, as a museum.</p>
+<a class="cta" href="museum/">Enter the museum <span aria-hidden="true">→</span></a>
+<pre><span class="c">// 2009 – 2019</span>
+<span class="k">while</span> (learning) { read(); type(); compile(); }
+<span class="c">// 2023 –</span>
+ask();</pre>
 </main>
 <footer>&copy; <span id="y">2026</span> programcreek.com</footer>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>

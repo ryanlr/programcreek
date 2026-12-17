@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashMap vs. TreeMap vs. Hashtable vs. LinkedHashMap · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0298 from the Program Creek coding blog (Mar 2013).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0298</b><span>Mar 2013</span><span>Collections, Versus</span></div>
+<h1>HashMap vs. TreeMap vs. Hashtable vs. LinkedHashMap</h1>
+<p class="note">Originally published on programcreek.com in March 2013. It drew 23 reader comments, which are not kept here.</p>
+<div class="body">
+<p>Map is one of the most important data structures in Java. In this post, I will illustrate how to use different types of maps, such as HashMap, TreeMap, HashTable and LinkedHashMap.</p>
+<p><strong>1. Map Overview</strong></p>
+<figure class="redrawn"><img src="../img/redrawn/map-hierarchy.svg" alt="Class hierarchy of Map (redrawn)" loading="lazy"><figcaption><span>Redrawn in 2026</span><details><summary>Show the original diagram</summary><img src="../img/2009/02/MapClassHierarchy-600x354.jpg" alt="Class hierarchy of Map (original)" loading="lazy" onerror="lost(this)"></details></figcaption></figure>
+<p>There are 4 commonly used implementations of Map in Java SE - HashMap, TreeMap, Hashtable and LinkedHashMap. If we use only one sentence to describe each implementation, it would be the following:</p>
+<ul>
+<li>
+HashMap is implemented as a hash table, and there is no ordering on keys or values. 
+</li>
+<li>
+TreeMap is implemented based on red-black tree structure, and it is ordered by the key. 
+</li>
+<li>LinkedHashMap preserves the insertion order</li>
+<li>
+Hashtable is synchronized, in contrast to HashMap. It has an overhead for synchronization.</li>
+<p>This is the reason that HashMap should be used if the program is thread-safe. <br>
+</ul></p>
+<p><strong>2. HashMap</strong></p>
+<p>If the key of a HashMap is a self-defined object, then the equals() and hashCode() contract need to be followed.</p>
+<pre><code class="language-java">class Dog {
+	String color;
+
+	Dog(String c) {
+		color = c;
+	}
+	public String toString(){	
+		return color + " dog";
+	}
+}
+
+public class TestHashMap {
+	public static void main(String[] args) {
+		HashMap&lt;Dog, Integer&gt; hashMap = new HashMap&lt;Dog, Integer&gt;();
+		Dog d1 = new Dog("red");
+		Dog d2 = new Dog("black");
+		Dog d3 = new Dog("white");
+		Dog d4 = new Dog("white");
+		
+		hashMap.put(d1, 10);
+		hashMap.put(d2, 15);
+		hashMap.put(d3, 5);
+		hashMap.put(d4, 20);
+
+		//print size
+		System.out.println(hashMap.size());
+		
+		//loop HashMap
+		for (Entry&lt;Dog, Integer&gt; entry : hashMap.entrySet()) {
+			System.out.println(entry.getKey().toString() + " - " + entry.getValue());
+		}
+	}
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-plaintext">4
+white dog - 5
+black dog - 15
+red dog - 10
+white dog - 20</code></pre>
+<p>Note here, we add "white dogs" twice by mistake, but the HashMap accepts it. This does not make sense, because now we are confused with how many white dogs are really there.</p>
+<p>The Dog class should be defined as follows:</p>
+<pre><code class="language-java">class Dog {
+	String color;
+
+	Dog(String c) {
+		color = c;
+	}
+
+	public boolean equals(Object o) {
+		return ((Dog) o).color.equals(this.color);
+	}
+
+	public int hashCode() {
+		return color.length();
+	}
+	
+	public String toString(){	
+		return color + " dog";
+	}
+}</code></pre>
+<p>Now the output is:</p>
+<pre><code class="language-plaintext">3
+red dog - 10
+white dog - 20
+black dog - 15</code></pre>
+<p>The reason is that HashMap doesn't allow two identical elements. By default, the hashCode() and equals() methods implemented in the Object class are used. The default hashCode() method gives distinct integers for distinct objects, and the equals() method only returns true when  two references refer to the same object. Check out <a href="java-equals-and-hashcode-contract.html">the hashCode() and equals() contract</a> if this is not obvious to you.</p>
+<p>Check out the <a href="frequently-used-methods-of-java-hashmap.html" title="Frequently Used Methods of Java HashMap">most frequently used methods for HashMap</a>, such as iteration, print, etc.</p>
+<p><strong>3. TreeMap</strong></p>
+<p>A TreeMap is sorted by keys. Let's first take a look at the following example to understand the "sorted by keys" idea.</p>
+<pre><code class="language-java">class Dog {
+	String color;
+
+	Dog(String c) {
+		color = c;
+	}
+	public boolean equals(Object o) {
+		return ((Dog) o).color.equals(this.color);
+	}
+ 
+	public int hashCode() {
+		return color.length();
+	}
+	public String toString(){	
+		return color + " dog";
+	}
+}
+
+public class TestTreeMap {
+	public static void main(String[] args) {
+		Dog d1 = new Dog("red");
+		Dog d2 = new Dog("black");
+		Dog d3 = new Dog("white");
+		Dog d4 = new Dog("white");
+		
+		TreeMap&lt;Dog, Integer&gt; treeMap = new TreeMap&lt;Dog, Integer&gt;();
+		treeMap.put(d1, 10);
+		treeMap.put(d2, 15);
+		treeMap.put(d3, 5);
+		treeMap.put(d4, 20);
+		
+		for (Entry&lt;Dog, Integer&gt; entry : treeMap.entrySet()) {
+			System.out.println(entry.getKey() + " - " + entry.getValue());
+		}
+	}
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-plaintext">Exception in thread "main" java.lang.ClassCastException: collection.Dog cannot be cast to java.lang.Comparable
+	at java.util.TreeMap.put(Unknown Source)
+	at collection.TestHashMap.main(TestHashMap.java:35)</code></pre>
+<p>Since TreeMaps are sorted by keys, the object for key has to be able to compare with each other, that's why it has to implement Comparable interface. For example,  you use String as key, because String implements Comparable interface.</p>
+<p>Let's change the Dog, and make it comparable.</p>
+<pre><code class="language-java">class Dog implements Comparable&lt;Dog&gt;{
+	String color;
+	int size;
+	
+	Dog(String c, int s) {
+		color = c;
+		size = s;
+	}
+	
+	public String toString(){	
+		return color + " dog";
+	}
+	
+	@Override
+	public int compareTo(Dog o) {
+		return  o.size - this.size;
+	}
+}
+
+public class TestTreeMap {
+	public static void main(String[] args) {
+		Dog d1 = new Dog("red", 30);
+		Dog d2 = new Dog("black", 20);
+		Dog d3 = new Dog("white", 10);
+		Dog d4 = new Dog("white", 10);
+		
+		TreeMap&lt;Dog, Integer&gt; treeMap = new TreeMap&lt;Dog, Integer&gt;();
+		treeMap.put(d1, 10);
+		treeMap.put(d2, 15);
+		treeMap.put(d3, 5);
+		treeMap.put(d4, 20);
+		
+		for (Entry&lt;Dog, Integer&gt; entry : treeMap.entrySet()) {
+			System.out.println(entry.getKey() + " - " + entry.getValue());
+		}
+	}
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-plaintext">red dog - 10
+black dog - 15
+white dog - 20</code></pre>
+<p>It is sorted by key, i.e., dog size in this case.</p>
+<p>If "Dog d4 = new Dog("white", 10);" is replaced with "Dog d4 = new Dog("white", 40);", the output would be:</p>
+<pre><code class="language-plaintext">white dog - 20
+red dog - 10
+black dog - 15
+white dog - 5</code></pre>
+<p>The reason is that TreeMap now uses compareTo() method to compare keys. Different sizes make different dogs!</p>
+<p><strong>4. Hashtable</strong></p>
+<p>From Java Doc: <br>
+The HashMap class is roughly equivalent to Hashtable, except that it is unsynchronized and permits nulls.</p>
+<p><strong>5. LinkedHashMap</strong></p>
+<p>LinkedHashMap is a subclass of HashMap. That means it inherits the features of HashMap. In addition, the linked list preserves the insertion-order.</p>
+<p>Let's replace the HashMap with LinkedHashMap using the same code used for HashMap.</p>
+<pre><code class="language-java">class Dog {
+	String color;
+ 
+	Dog(String c) {
+		color = c;
+	}
+ 
+	public boolean equals(Object o) {
+		return ((Dog) o).color.equals(this.color);
+	}
+ 
+	public int hashCode() {
+		return color.length();
+	}
+ 
+	public String toString(){	
+		return color + " dog";
+	}
+}
+
+public class TestHashMap {
+	public static void main(String[] args) {
+		
+		Dog d1 = new Dog("red");
+		Dog d2 = new Dog("black");
+		Dog d3 = new Dog("white");
+		Dog d4 = new Dog("white");
+		
+		LinkedHashMap&lt;Dog, Integer&gt; linkedHashMap = new LinkedHashMap&lt;Dog, Integer&gt;();
+		linkedHashMap.put(d1, 10);
+		linkedHashMap.put(d2, 15);
+		linkedHashMap.put(d3, 5);
+		linkedHashMap.put(d4, 20);
+		
+		for (Entry&lt;Dog, Integer&gt; entry : linkedHashMap.entrySet()) {
+			System.out.println(entry.getKey() + " - " + entry.getValue());
+		}		
+	}
+}</code></pre>
+<p>Output is:</p>
+<pre><code class="language-plaintext">red dog - 10
+black dog - 15
+white dog - 20</code></pre>
+<p>The difference is that if we use HashMap the output could be the following - the insertion order is not preserved.</p>
+<pre><code class="language-plaintext">red dog - 10
+white dog - 20
+black dog - 15</code></pre>
+<p>Read: <a href="arraylist-vs-linkedlist-vs-vector.html" title="ArrayList vs. LinkedList vs. Vector">ArrayList vs. LinkedList vs. Vector</a></p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="arraylist-vs-linkedlist-vs-vector.html"><span>← Previous in Java, Simply</span>ArrayList vs. LinkedList vs. Vector</a><a class="next" href="java-sort-map-by-value.html"><span>Next in Java, Simply →</span>Java - Sort Map By Value</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

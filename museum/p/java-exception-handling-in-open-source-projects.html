@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Exception Handling  Examples in Open Source Projects · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0690 from the Program Creek coding blog (Dec 2016).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0690</b><span>Dec 2016</span><span>Java</span></div>
+<h1>Java Exception Handling  Examples in Open Source Projects</h1>
+<p class="note">Originally published on programcreek.com in December 2016. It drew 1 reader comment, which are not kept here.</p>
+<div class="body">
+<p>In "<a href="https://amzn.to/34rS6qj">Effective Java</a>", Joshua Bloch wrote 9 tips about how to handle exceptions in Java. These tips have become the de facto standard for Java exception handling. In this post, I list some examples of Java exception handling in some open source projects and comment the usage by following the 9 tips of exception handling.</p>
+<p>The 9 tips about Java exception handling are:</p>
+<pre><code class="language-plaintext">1. Use exceptions only for exceptional conditions
+2. Use checked exceptions for recoverable conditions and runtime exceptions for programming errors
+3. Avoid unnecessary use of checked exceptions
+4. Favor the use of standard exceptions
+5. Throw exceptions appropriate to the abstraction
+6. Document all exceptions thrown by each method
+7. Include failure-capture information in detail messages
+8. Strive for failure atomicity
+9. Don't ignore exceptions</code></pre>
+<p><strong>1. Use exceptions only for exceptional conditions</strong></p>
+<p>This item is mainly about avoiding using exceptions for ordinary control flow.</p>
+<p>For example, instead of using exception to terminate a loop control flow:</p>
+<pre><code class="language-java">try{
+  Iterator&lt;Foo&gt; iter = ...;
+  while(true) {
+    Foo foo = i.next();
+    ...
+  }
+} catch (NoSuchElementException e){
+}</code></pre>
+<p>the regular iteration over a collection should be used:</p>
+<pre><code class="language-java">for(Iterator&lt;Foo&gt; iter = ...; i.hasNext();){
+  Foo foo = i.next();
+  ...
+}</code></pre>
+<p>I didn't find any examples that use exceptions for regular control flow.</p>
+<p><strong>2. Use checked exceptions for recoverable conditions and runtime exceptions for programming errors</strong></p>
+<p>In most cases, if the caller can recover the exception, then checked exceptions should be used. If not, runtime exception should be used. Runtime exceptions indicates programming errors that can be prevented by checking some preconditions, such as array boundary and nullness checks.</p>
+<p>In the following method, IllegalArgumentException is a RuntimeException, whose usage indicates programming errors. Programming errors can often be avoided by checking the preconditions. So this is a bad example based on this tip. The exception can be avoided by checking preconditions, i.e., "hasNext()" method here. (<a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/?code=sps%2Fmetrics-opentsdb%2Fmetrics-opentsdb-master%2Fsrc%2Fmain%2Fjava%2Fcom%2Fgithub%2Fsps%2Fmetrics%2Fopentsdb%2FOpenTsdbMetric.java">link</a> to source code)</p>
+<pre><code class="language-java">/**
+ * Convert a tag string into a tag map.
+ *
+ * @param tagString a space-delimited string of key-value pairs. For example, {@code "key1=value1 key_n=value_n"}
+ * @return a tag {@link Map}
+ * @throws IllegalArgumentException if the tag string is corrupted.
+ */
+public static Map&lt;String, String&gt; parseTags(final String tagString) throws IllegalArgumentException {
+    // delimit by whitespace or '='
+    Scanner scanner = new Scanner(tagString).useDelimiter("\\s+|=");
+
+    Map&lt;String, String&gt; tagMap = new HashMap&lt;String, String&gt;();
+    try {
+        while (scanner.hasNext()) {
+            String tagName = scanner.next();
+            String tagValue = scanner.next();
+            tagMap.put(tagName, tagValue);
+        }
+    } catch (NoSuchElementException e) {
+        // The tag string is corrupted.
+        throw new IllegalArgumentException("Invalid tag string '" + tagString + "'");
+    } finally {
+        scanner.close();
+    }
+
+    return tagMap;
+}</code></pre>
+<p><strong>3. Avoid unnecessary use of checked exceptions</strong></p>
+<p>Checked exceptions force callers to deal with the exceptional conditions because compiler will complain if not. Overuse of checked exceptions brings the burden to callers for handling the exceptional conditions. So checked exceptions should be used when necessary. The rule of thumb for using a checked exception is when the exception can not be avoided by checking preconditions and the caller can take some useful actions for handling the exception.</p>
+<p>The commonly used runtime exceptions themselves are examples of NOT overuse of checked exceptions. The <a href="diagram-for-hierarchy-of-exception-classes.html">common runtime exceptions</a> are: ArithmeticException, ClassCastException, IllegalArgumentException, IllegalStateException, IndexOutOfBoundExceptions, NoSuchElementException, and NullPointerException.</p>
+<p>In the following method (<a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/?code=OpenGamma%2FStrata%2FStrata-master%2Fmodules%2Fmarket%2Fsrc%2Fmain%2Fjava%2Fcom%2Fopengamma%2Fstrata%2Fmarket%2Fparam%2FCrossGammaParameterSensitivity.java">link</a> to source code), when propertyName is not one of the target cases, there is not much the caller can do, so a runtime exception is thrown.</p>
+<pre><code class="language-java">@Override
+public Object get(String propertyName) {
+  switch (propertyName.hashCode()) {
+    case 842855857:  // marketDataName
+      return marketDataName;
+    case -1169106440:  // parameterMetadata
+      return parameterMetadata;
+    case 106006350:  // order
+      return order;
+    case 575402001:  // currency
+      return currency;
+    case 564403871:  // sensitivity
+      return sensitivity;
+    default:
+      throw new NoSuchElementException("Unknown property: " + propertyName);
+  }
+}</code></pre>
+<p><strong>4. Favor the use of standard exceptions</strong></p>
+<p>The most commonly reused Java exception classes are as follows. You may check out the complete list <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?action=search&ClassName=Exception&submit=Search">here</a>.</p>
+<pre><code class="language-plaintext">1. java.io.IOException
+2. java.io.FileNotFoundException
+3. java.io.UnsupportedEncodingException
+4. java.lang.reflect.InvocationTargetException
+5. java.security.NoSuchAlgorithmException
+6. java.net.MalformedURLException
+7. java.text.ParseException
+8. java.net.URISyntaxException
+9. java.util.concurrent.ExecutionException
+10. java.net.UnknownHostException</code></pre>
+<p>None of the top 10 is the most commonly used ones shown in the book. But note that these are counted by projects, i.e., if a class is used in a project, it's counted only once no matter how many methods in the project is using it. So this is by # of projects, but by # of occurrences in code.</p>
+<p><strong>5. Throw exceptions appropriate to the abstraction</strong></p>
+<p>Exception thrown should have connection to the task the caller performs. This item introduce exception transaltion (catch an exception and throw another) and exception chaining (wrap an exception in a new exception to keep the causal chain of the exception).</p>
+<pre><code class="language-java">private void serializeBillingDetails(BillingResult billingResult,
+        BillingDetailsType billingDetails) {
+
+    try {
+        final JAXBContext context = JAXBContext
+                .newInstance(BillingdataType.class);
+        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+        final Marshaller marshaller = context.createMarshaller();
+        marshaller.setProperty("jaxb.formatted.output", Boolean.FALSE);
+        final BillingdataType billingdataType = new BillingdataType();
+        billingdataType.getBillingDetails().add(billingDetails);
+        marshaller.marshal(factory.createBillingdata(billingdataType), out);
+        final String xml = new String(out.toByteArray(), "UTF-8");
+        billingResult.setResultXML(xml.substring(
+                xml.indexOf("&lt;Billingdata&gt;") + 13,
+                xml.indexOf("&lt;/Billingdata&gt;")).trim());
+        billingResult.setGrossAmount(billingDetails.getOverallCosts()
+                .getGrossAmount());
+        billingResult.setNetAmount(billingDetails.getOverallCosts()
+                .getNetAmount());
+    } catch (JAXBException | UnsupportedEncodingException ex) {
+        throw new BillingRunFailed(ex);
+    }
+}</code></pre>
+<p>The above method catches JAXBException and UnsupportedEncodingException, and rethrows a new exception that is appropriate to the method's abstraction level. The new BillingRunFailed exception wraps the original exception. So this is a good example of exception chaining. The benefit of exception chaining is keeping the lower-level exception that is helpful for debugging the problem. (<a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/?code=servicecatalog%2Fdevelopment%2Fdevelopment-master%2Foscm-billing%2Fjavasrc%2Forg%2Foscm%2Fbillingservice%2Fbusiness%2Fcalculation%2Frevenue%2FRevenueCalculatorBean.java">link</a> to source code)</p>
+<p><strong>6. Document all exceptions thrown by each method</strong></p>
+<p>This is heavily under-used. Most of the public APIs lack of the @throws Java doc to explain the exception being thrown.</p>
+<p>Here is a good example. (<a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/?code=raysonfang%2Fjdk1.8-source-analysis%2Fjdk1.8-source-analysis-master%2Fsrc%2Fcom%2Fsun%2Forg%2Fapache%2Fxml%2Finternal%2Fresolver%2FCatalog.java">link</a> to source code)</p>
+<pre><code class="language-java">...
+ *
+ * @throws MalformedURLException The formal system identifier of a
+ * subordinate catalog cannot be turned into a valid URL.
+ * @throws IOException Error reading subordinate catalog file.
+ */
+public String resolveSystem(String systemId)
+  throws MalformedURLException, IOException {
+...</code></pre>
+<p>This is a bad example of lacking the information about in what cases the exception is thrown.</p>
+<pre><code class="language-java"> * @throws Exception exception
+ */
+public void startServer() throws Exception {
+    if (!externalDatabaseHost) {</code></pre>
+<p><strong>7. Include failure-capture information in detail messages</strong></p>
+<pre><code class="language-java">private OutputStream openOutputStream(File file) throws IOException {
+    if (file.exists()) {
+        if (file.isDirectory()) {
+            throw new IOException("File '" + file + "' exists but is a directory");
+        }
+        if (!file.canWrite()) {
+            throw new IOException("File '" + file + "' cannot be written to");
+        }
+    } else {
+        final File parent = file.getParentFile();
+        if (parent != null) {
+            if (!parent.mkdirs() &amp;&amp; !parent.isDirectory()) {
+                throw new IOException("Directory '" + parent + "' could not be created");
+            }
+        }
+    }
+    return new FileOutputStream(file, false);
+}</code></pre>
+<p>In this method, the IOException uses different string to pass the different failure-capture information.</p>
+<p><strong>8. Strive for failure atomicity</strong></p>
+<p>Item 8 is about failing. The general rule is that a failed method should not change the state of the objects in the method. In order to fail early, one way is to check parameters for validity before performing the operation. The following is a good example of following this tip.</p>
+<pre><code class="language-java">/**
+ * Assigns a new int value to location index of the buffer instance.
+ * @param index int
+ * @param newValue int
+ */
+public void modifyEntry(int index, int newValue) {
+        if (index &lt; 0 || index &gt; size - 1) {
+            throw new IndexOutOfBoundsException();
+        }
+
+//        ((int[]) bufferArrayList.get((int) (index / pageSize)))[index % pageSize] =
+        ((int[]) bufferArrayList.get((index &gt;&gt; exp)))[index &amp; r] =
+            newValue;
+}</code></pre>
+<p><strong>9. Don't ignore exceptions</strong></p>
+<pre><code class="language-java">public static Bundle decodeUrl(String s) {
+    Bundle params = new Bundle();
+    if (s != null) {
+        String array[] = s.split("&amp;");
+        for (String parameter : array) {
+            String v[] = parameter.split("=");
+            try {
+                params.putString(URLDecoder.decode(v[0], "UTF-8"), URLDecoder.decode(v[1], "UTF-8"));
+            } catch (UnsupportedEncodingException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    return params;
+}</code></pre>
+<p>Printing stack traces should be almost always avoided in production code. This is as bad as ignoring the exceptions. This writes to standard error stream, which is not where the log goes to using a logging framework. (<a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/?code=andforce%2FiBeebo%2FiBeebo-master%2Fapp%2Fsrc%2Fmain%2Fjava%2Forg%2Fzarroboogs%2Fweibo%2Fsupport%2Futils%2FUtility.java">link</a> to source code)</p>
+<p>You may want to check out <a href="top-10-questions-about-java-exceptions.html">top 10 questions about Java exceptions on StackOverflow</a>.</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="leetcode-super-pow-java.html"><span>← Previous in Java, Simply</span>LeetCode - Super Pow (Java)</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

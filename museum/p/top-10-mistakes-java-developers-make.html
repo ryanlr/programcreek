@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 10 Mistakes Java Developers Make · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0478 from the Program Creek coding blog (May 2014).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0478</b><span>May 2014</span><span>Java, Top 10</span></div>
+<h1>Top 10 Mistakes Java Developers Make</h1>
+<p class="note">Originally published on programcreek.com in May 2014. It drew 15 reader comments, which are not kept here.</p>
+<div class="body">
+<p>This list summarizes the top 10 mistakes that Java developers frequently make.</p>
+<p><strong>#1. Convert Array to ArrayList</strong></p>
+<p>To convert an array to an <code>ArrayList</code>, developers often do this:</p>
+<pre><code class="language-java">List&lt;String&gt; list = Arrays.asList(arr);</code></pre>
+<p><code>Arrays.asList()</code> will return an <code>ArrayList</code> which is a private static class inside <code>Arrays</code>, it is not the <code>java.util.ArrayList</code> class. The <code>java.util.Arrays.ArrayList</code> class has <code>set()</code>, <code>get()</code>, <code>contains()</code> methods, but does not have any methods for adding elements, so its size is fixed. To create a real <code>ArrayList</code>, you should do:</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; arrayList = new ArrayList&lt;String&gt;(Arrays.asList(arr));</code></pre>
+<p>The constructor of <code>ArrayList</code> can accept a Collection type, which is also a super type for <code>java.util.Arrays.ArrayList</code>.</p>
+<p><strong>#2. Check If an Array Contains a Value</strong></p>
+<p>Developers often do:</p>
+<pre><code class="language-java">Set&lt;String&gt; set = new HashSet&lt;String&gt;(Arrays.asList(arr));
+return set.contains(targetValue);</code></pre>
+<p>The code works, but there is no need to convert a list to set first. Converting a list to a set requires extra time. It can as simple as:</p>
+<pre><code class="language-java">Arrays.asList(arr).contains(targetValue);</code></pre>
+<p>or</p>
+<pre><code class="language-java">for(String s: arr){
+	if(s.equals(targetValue))
+		return true;
+}
+return false;</code></pre>
+<p>The first one is more readable than the second one.</p>
+<p><strong>#3.  Remove an Element from a List Inside a Loop</strong></p>
+<p>Consider the following code which removes elements during iteration:</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; list = new ArrayList&lt;String&gt;(Arrays.asList("a", "b", "c", "d"));
+for (int i = 0; i &lt; list.size(); i++) {
+	list.remove(i);
+}
+System.out.println(list);</code></pre>
+<p>The output is:</p>
+<pre><code class="language-plaintext">[b, d]</code></pre>
+<p>There is a serious problem in this method. When an element is removed, the size of the list shrinks and the index changes. So if you want to delete multiple elements inside a loop by using the index, that will not work properly.</p>
+<p>You may know that using iterator is the right way to delete elements inside loops, and you know foreach loop in Java works like an iterator, but actually it is not. Consider the following code:</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; list = new ArrayList&lt;String&gt;(Arrays.asList("a", "b", "c", "d"));
+
+for (String s : list) {
+	if (s.equals("a"))
+		list.remove(s);
+}</code></pre>
+<p>It will throw out <a href="java-util-concurrentmodificationexception.html">ConcurrentModificationException</a>.</p>
+<p>Instead the following is OK:</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; list = new ArrayList&lt;String&gt;(Arrays.asList("a", "b", "c", "d"));
+Iterator&lt;String&gt; iter = list.iterator();
+while (iter.hasNext()) {
+	String s = iter.next();
+
+	if (s.equals("a")) {
+		iter.remove();
+	}
+}</code></pre>
+<p><code>.next()</code> must be called before <code>.remove()</code>. In the foreach loop, compiler will make the <code>.next()</code> called after the operation of  removing element, which caused the <code>ConcurrentModificationException</code>. You may want to take a look at the source code of <a href="deep-understanding-of-arraylist-iterator.html">ArrayList.iterator()</a>.</p>
+<p><strong>#4. Hashtable vs HashMap</strong></p>
+<p>By conventions in algorithm, Hashtable is the name of the data structure. But in Java, the data structure's name is <code>HashMap</code>. One of the key differences between <code>Hashtable</code> and <code>HashMap</code> is that <code>Hashtable</code> is synchronized. So very often you don't need <code>Hashtable</code>, instead <code>HashMap</code> should be used.</p>
+<p><a href="hashmap-vs-treemap-vs-hashtable-vs-linkedhashmap.html">HashMap vs. TreeMap vs. Hashtable vs. LinkedHashMap</a><br>
+<a href="top-9-questions-for-java-map.html">Top 10 questions about Map</a></p>
+<p><strong>#5. Use Raw Type of Collection</strong></p>
+<p>In Java, <em>raw type</em> and <em>unbounded wildcard type</em> are easy to mixed together. Take Set for example, <code>Set</code> is raw type, while <code>Set&lt;?&gt;</code> is unbounded wildcard type.</p>
+<p>Consider the following code which uses a raw type <code>List</code> as a parameter:</p>
+<pre><code class="language-java">public static void add(List list, Object o){
+	list.add(o);
+}
+public static void main(String[] args){
+	List&lt;String&gt; list = new ArrayList&lt;String&gt;();
+	add(list, 10);
+	String s = list.get(0);
+}</code></pre>
+<p>This code will throw an exception:</p>
+<pre><code class="language-plaintext">Exception in thread "main" java.lang.ClassCastException: java.lang.Integer cannot be cast to java.lang.String
+	at ...</code></pre>
+<p>Using raw type collection is dangerous as the raw type collections skip the generic type checking and not safe. There are huge differences between <code>Set</code>, <code>Set&lt;?&gt;</code>, and <code>Set&lt;Object&gt;</code>. Check out <br>
+<a href="raw-type-set-vs-unbounded-wildcard-set.html">Raw type vs. Unbounded wildcard</a> and <a href="java-type-erasure-mechanism-example.html">Type Erasure</a>.</p>
+<p><strong>#6. Access Level</strong></p>
+<p>Very often developers use public for class field. It is easy to get the field value by directly referencing, but this is a very bad design. The rule of thumb is giving access level for members as low as possible.</p>
+<p><a href="java-access-level-public-protected-private.html">public, default, protected, and private</a></p>
+<p><strong>#7. ArrayList vs. LinkedList </strong></p>
+<p>When developers do not know the difference between <code>ArrayList</code> and <code>LinkedList</code>, they often use <code>ArrayList</code>, because it looks familiar. However, there is a huge  performance difference between them. In brief, <code>LinkedList</code> should be preferred if there are a large number of add/remove operations and there are not a lot of random access operations. Check out <a href="arraylist-vs-linkedlist-vs-vector.html"><code>ArrayList</code> vs. <code>LinkedList</code></a> to get more information about their performance if this is new to you.</p>
+<p><strong>#8. Mutable vs. Immutable</strong></p>
+<p>Immutable objects have many advantages such simplicity, safety, etc. But it requires a separate object for each distinct value, and too many objects might cause high cost of garbage collection. There should be a balance when choosing between mutable and immutable.</p>
+<p>In general, mutable objects are used to avoid producing too many intermediate objects. One classic example is concatenating a large number of strings. If you use an immutable string, you would produce a lot of objects that are eligible for garbage collection immediately. This wastes time and energy on the CPU, using a mutable object the right solution (e.g. <code>StringBuilder</code>).</p>
+<pre><code class="language-java">String result="";
+for(String s: arr){
+	result = result + s;
+}</code></pre>
+<p>There are other situations when mutable objects are desirable. For example passing mutable objects into methods lets you collect multiple results without jumping through too many syntactic hoops. Another example is sorting and filtering: of course, you could make a method that takes the original collection, and returns a sorted one, but that would become extremely wasteful for larger collections. (From <a href="http://stackoverflow.com/questions/23616211/why-we-need-mutable-classes">dasblinkenlight's answer</a> on Stack Overflow)</p>
+<p><a href="why-string-is-immutable-in-java.html">Why String is Immutable?</a></p>
+<p><strong>#9. Constructor of Super and Sub</strong></p>
+<p><img src="../img/2013/04/Implicit-super-constructor-is-undefined-for-default-constructor.png" alt="" loading="lazy" onerror="lost(this)"></p>
+<p>This compilation error occurs because the default super constructor is undefined. In Java, if a class does not define a constructor, compiler will insert a default no-argument constructor for the class by default. If a constructor is defined in Super class, in this case Super(String s), compiler will not insert the default no-argument constructor. This is the situation for the Super class above.</p>
+<p>The constructors of the Sub class, either with-argument or no-argument, will call the no-argument Super constructor. Since compiler tries to insert super() to the 2 constructors in the Sub class, but the Super's default constructor is not defined, compiler reports the error message.</p>
+<p>To fix this problem, simply 1) add a Super() constructor to the Super class like</p>
+<pre><code class="language-java">public Super(){
+    System.out.println("Super");
+}</code></pre>
+<p>, or 2) remove the self-defined Super constructor,  or 3) add <code>super(value)</code> to sub constructors.</p>
+<p><a href="what-are-the-frequently-asked-questions-about-constructors-in-java.html">Constructor of Super and Sub</a></p>
+<p><strong>#10. "" or Constructor?</strong></p>
+<p>String can be created by two ways:</p>
+<pre><code class="language-java">//1. use double quotes
+String x = "abc";
+//2. use constructor
+String y = new String("abc");</code></pre>
+<p>What is the difference?</p>
+<p>The following examples can provide a quick answer:</p>
+<pre><code class="language-java">String a = "abcd";
+String b = "abcd";
+System.out.println(a == b);  // True
+System.out.println(a.equals(b)); // True
+
+String c = new String("abcd");
+String d = new String("abcd");
+System.out.println(c == d);  // False
+System.out.println(c.equals(d)); // True</code></pre>
+<p>For more details about how they are allocated in memory, check out <a href="create-java-string-by-double-quotes-vs-by-constructor.html">Create Java String Using " " or Constructor?</a>.</p>
+<p><strong>Future Work</strong></p>
+<p>The list is based on my analysis of a large number of open source projects on GitHub, Stack Overflow questions, and popular Google queries. There is no evaluation to prove that they are precisely the top 10, but definitely they are very common. Please leave your comment, if you don't agree with any part. I would really appreciate it if you could point out some other mistakes that are more common.</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="leetcode-palindrome-pairs-java.html"><span>← Previous in Java, Simply</span>LeetCode - Palindrome Pairs (Java)</a><a class="next" href="return-a-stream-vs-return-a-collection.html"><span>Next in Java, Simply →</span>Return a Stream vs. Return a Collection</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

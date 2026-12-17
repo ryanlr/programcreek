@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 10 API Related Questions from Stack Overflow · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0623 from the Program Creek coding blog (Dec 2015).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0623</b><span>Dec 2015</span><span>Others</span></div>
+<h1>Top 10 API Related Questions from Stack Overflow</h1>
+<p class="note">Originally published on programcreek.com in December 2015.</p>
+<div class="body">
+<p>Stack Overflow is a large repository of valuable programming knowledge. Millions of questions have been answered on Stack Overflow and many answers have very high quality. This is the reason that Stack Overflow answers are often located on the top of the search result from Google.</p>
+<p>&lt;style><br>
+img {<br>
+border-radius: 5px;<br>
+   padding:6px 3px 6px 3px;<br>
+   border:1px solid #DAE7ED;<br>
+}</p>
+<p>&lt;/style></p>
+<p>Even though Stack Overflow has answered a large number of questions, there are still questions being posted every day and many of them remain unanswered or do not get good answers. So the question is how to find answers when Stack Overflow is not enough.</p>
+<p>As thousands of programmers use Java APIs and share their projects on Github, those projects should be able to provide good examples for showing how to use Java APIs. Java API Example (<b><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php">jExample</a></b>: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php">http://www.programcreek.com/java-api-examples/index.php</a>) is a search portal which provide code examples for popular Java APIs.</p>
+<p>In this post, I will explore whether using open source code alone (jExample) can answer the top voted API related question or not. "API related questions" refers to the questions that are about how to use APIs to solve a task. The top voted questions from Stack Overflow are analyzed (link: <a href="http://stackoverflow.com/questions/tagged/java">http://stackoverflow.com/questions/tagged/java</a>).</p>
+<p>For each question, the best answers are shown first and then the solution from Java API examples (jExample) are illustrated.</p>
+<p><strong>1. Iterate through a HashMap</strong></p>
+<p>The accepted answer provides this solution:</p>
+<pre><code class="language-java">Map&lt;String, Object&gt; map = ...; 
+for (String key : map.keySet()) { 
+     // ... 
+}</code></pre>
+<p>If we search "HashMap" on <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php">jExample</a> and go to the example page of java.util.HashMap. And then click one of the most common method - entrySet(), we can quickly get an example like the following:</p>
+<p><img src="../img/2015/12/hashmap-entryset.png" alt="hashmap-entryset" loading="lazy" onerror="lost(this)"></p>
+<p>This example shows how to iterate through an HashMap by using <code>HashMap.entrySet()</code>,<code>Entry.getKey()</code>, and <code>Entry.getValue()</code>.</p>
+<p>Links: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=java.util.HashMap&method=entrySet">HashMap.entrySet()</a></p>
+<p><strong>2. Create ArrayList from array</strong></p>
+<p>For this question, multiple ways are provided from several answers. Here are the top 3 methods:</p>
+<pre><code class="language-java">// Method 1
+new ArrayList&lt;Element&gt;(Arrays.asList(array))</code></pre>
+<pre><code class="language-java">// Method 2
+ImmutableList.of("string", "elements");</code></pre>
+<pre><code class="language-java">// Method 3
+List&lt;String&gt; l1 = Lists.newArrayList(anotherListOrCollection);</code></pre>
+<p>The above 3 methods can be found by using jExample.</p>
+<p>Method 1:<br>
+<img src="../img/2015/12/arrays-aslist.png" alt="arrays-aslist" loading="lazy" onerror="lost(this)"></p>
+<p>Method 2:<br>
+<img src="../img/2015/12/immutiblelist-of-730x29.png" alt="immutiblelist-of" loading="lazy" onerror="lost(this)"></p>
+<p>Method 3:<br>
+<img src="../img/2015/12/lists-newarraylist.png" alt="lists-newarraylist" loading="lazy" onerror="lost(this)"></p>
+<p>It may not easy to find the second solution if we don't know the class <code>ImmutableList</code>. However, if we go to the example page of <code>ImmutableList</code>, we learn other popular methods of this class.</p>
+<p>Links: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=java.util.Arrays&method=asList">Arrays.asList()</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=com.google.common.collect.ImmutableList">ImmutableList.of()</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=com.google.common.collect.Lists">Lists.newArrayList()</a></p>
+<p><strong>3. How to generate random integers in a range? </strong></p>
+<p>The solution from the accepted answer is:</p>
+<pre><code class="language-java">int randomNum = rand.nextInt((max - min) + 1) + min;</code></pre>
+<p>If we go to the <code>java.util.Random</code> class page, we can also get a similar one:</p>
+<p><img src="../img/2015/12/random-next.png" alt="random-next" loading="lazy" onerror="lost(this)"></p>
+<p>Link: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=java.util.Random&method=nextInt">Random.nextInt()</a></p>
+<p><strong>4. How to convert String to Int?</strong></p>
+<p>Best answer:</p>
+<pre><code class="language-java">int foo = Integer.parseInt("1234");</code></pre>
+<p>jExample:<br>
+<img src="../img/2015/12/integer-parseInt.png" alt="integer-parseInt" loading="lazy" onerror="lost(this)"></p>
+<p>Link: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=java.lang.Integer&method=parseInt">Integer.parseInt()</a></p>
+<p><strong>5. How to convert InputStream to byte array?</strong></p>
+<p>Accepted answer:</p>
+<pre><code class="language-java">InputStream is; 
+byte[] bytes = IOUtils.toByteArray(is);</code></pre>
+<p>jExample solution: <br>
+<img src="../img/2015/12/IOUtils.png" alt="IOUtils" loading="lazy" onerror="lost(this)"></p>
+<p>Links: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.ByteArrayOutputStream">ByteArrayOutputStream</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.io.IOUtils&method=toByteArray">IOUtils.toByteArray()</a></p>
+<p><strong>6. How to generate an MD5 hash?</strong></p>
+<p>The answer mentions <code>MessageDigest</code>.</p>
+<p>The jExample can find this example: <br>
+<img src="../img/2015/12/messagedigest.png" alt="messagedigest" loading="lazy" onerror="lost(this)"></p>
+<p>Link: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.security.MessageDigest">MessageDigest</a></p>
+<p><strong>7. How to create a file and write to a file in Java?</strong></p>
+<p>Create a text file - method 1</p>
+<pre><code class="language-java">PrintWriter writer = new PrintWriter("the-file-name.txt", "UTF-8"); writer.println("The first line"); 
+writer.println("The second line"); 
+writer.close();</code></pre>
+<p>Create a text file - method 2</p>
+<pre><code class="language-java">List&lt;String&gt; lines = Arrays.asList("The first line", "The second line"); 
+Path file = Paths.get("the-file-name.txt"); 
+Files.write(file, lines, Charset.forName("UTF-8"));</code></pre>
+<p>Examples found on jExample:<br>
+Method 1. <br>
+<img src="../img/2015/12/filewriter.png" alt="filewriter" loading="lazy" onerror="lost(this)"></p>
+<p>Method 2. <br>
+<img src="../img/2015/12/fileoutputstream.png" alt="fileoutputstream" loading="lazy" onerror="lost(this)"></p>
+<p>Method 3. <br>
+<img src="../img/2015/12/files.png" alt="files" loading="lazy" onerror="lost(this)"></p>
+<p>Links: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileWriter">FileWriter</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileOutputStream">FileOutputStream</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=java.nio.file.Files&method=write">Files.write()</a></p>
+<p><strong>8. Best way to read a text file in Java?</strong></p>
+<pre><code class="language-java">BufferedReader br = new BufferedReader(new FileReader("file.txt")); 
+try {
+   StringBuilder sb = new StringBuilder();
+   String line = br.readLine();
+   while (line != null) {
+      sb.append(line);
+      sb.append(System.lineSeparator());
+      line = br.readLine(); 
+   } 
+   String everything = sb.toString(); 
+} finally { 
+   br.close(); 
+}</code></pre>
+<p>Example from jExample:</p>
+<p><img src="../img/2015/12/inputstreamreader.png" alt="inputstreamreader" loading="lazy" onerror="lost(this)"></p>
+<p>Links: <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileInputStream">FileInputStream</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.io.FileReader">FileReader</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?api=java.nio.file.Files">Files</a></p>
+<p><strong>9. How to convert java.util.Date to XMLGregorianCalendar?</strong></p>
+<p>Accepted answer:</p>
+<pre><code class="language-java">GregorianCalendar c = new GregorianCalendar(); 
+c.setTime(yourDate); XMLGregorianCalendar date2 = DatatypeFactory.newInstance().newXMLGregorianCalendar(c);</code></pre>
+<p>From jExample:<br>
+<img src="../img/2015/12/xmlgregoriancalendar.png" alt="xmlgregoriancalendar" loading="lazy" onerror="lost(this)"></p>
+<p><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=javax.xml.datatype.DatatypeFactory&method=newXMLGregorianCalendar">DatatypeFactory.newXMLGregorianCalendar()</a></p>
+<p><strong>10. How to check if a String is numeric?</strong></p>
+<p>The accepted answer suggests using <code>StringUtils.isNumeric</code> from Apache Commons Lang.</p>
+<p>A code example may not necessary for this answer, since the code is just one line. However, if we go to the page of <code>StringUtils</code>, we can see the list of the most common methods of <code>StringUtils</code>. The list is sorted by the popularity. Here is a snapshot of the lsit:<br>
+<img src="../img/2015/12/StringUtils.png" alt="StringUtils" loading="lazy" onerror="lost(this)"></p>
+<p><a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-api-examples/index.php?class=org.apache.commons.lang.StringUtils&method=isNumeric">StringUtils</a></p>
+<p><strong>Conclusion</strong></p>
+<p>I did find code examples for all the top 10 most voted questions from Stack Overflow. However, jExample requires the user to have some level of knowledge and guess the API class. Some answers may not be obvious, but the jExample still provides supplemental information for using a target API class. The related classes and common methods sidebars are very useful to see the related API classes and the popular methods of the target API class.</p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="java-dependency-injection-example.html"><span>← Previous in Java, Simply</span>Java Dependency Injection Example</a><a class="next" href="top-10-java-utility-classes.html"><span>Next in Java, Simply →</span>Top 16 Java Utility Classes</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

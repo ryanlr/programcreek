@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring MVC HelloWorld Using Maven in Eclipse · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0406 from the Program Creek coding blog (Feb 2014).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-web">The Web Frameworks Room</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0406</b><span>Feb 2014</span><span>Spring</span></div>
+<h1>Spring MVC HelloWorld Using Maven in Eclipse</h1>
+<p class="note">Originally published on programcreek.com in February 2014. It drew 53 reader comments, which are not kept here.</p>
+<div class="body">
+<p>Java developers often rely on examples to learn Spring framework. Simple examples are often a key learning resource. There are many Spring MVC HelloWorld applications. However, most of them are outdated (do not integrate Maven, use old version of Spring, etc) or not complete (missing key steps or file hierarchy view). Therefore can not lead to a perfectly working Hello World. In this article, I will show steps for creating a Spring MVC HelloWorld application using Maven in Eclipse. All files's content and locations are illustrated.</p>
+<p><strong>Prerequisite</strong></p>
+<ul>
+<li>Windows 7, Java 7, Eclipse Kepler Java EE</li>
+<li>Tomcat 7 (<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/01/install-tomcat-7-for-eclipse/">How to install Tomcat 7 on Eclipse</a>)</li>
+</ul>
+<p><strong>Step 1: Create a Maven Project</strong></p>
+<p>Create a Maven project by following the following steps:</p>
+<p><img src="../img/2014/02/spring-helloworld-maven-1.jpg" alt="spring-helloworld-maven-1" loading="lazy" onerror="lost(this)"></p>
+<p><img src="../img/2014/02/spring-helloworld-maven-2.jpg" alt="spring-helloworld-maven-2" loading="lazy" onerror="lost(this)"></p>
+<p>Select "webapp".</p>
+<p><img src="../img/2014/02/spring-helloworld-maven-3.jpg" alt="spring-helloworld-maven-3" loading="lazy" onerror="lost(this)"></p>
+<p><img src="../img/2014/02/spring-helloworld-maven-4.jpg" alt="spring-helloworld-maven-4" loading="lazy" onerror="lost(this)"></p>
+<p>GroupId identifies the project uniquely across all projects, so we need to enforce a naming schema. ArtifactId is the name of the jar without version. For more information about each field, check out the <a href="http://maven.apache.org/guides/mini/guide-naming-conventions.html">official page</a> about maven naming convention. (You can do this later. It makes more sense, when you complete the project first.)</p>
+<p>After the Maven project is created, the project in the Navigator view should look like the following:</p>
+<p><img src="../img/2014/02/spring-mvc-helloworld-navigator-view1.jpg" alt="spring-mvc-helloworld-navigator-view1" loading="lazy" onerror="lost(this)"></p>
+<p>As shown above, there is an error marked with red. If you open index.jsp file, you can see the error message:<br>
+<img src="../img/2014/02/spring-mvc-helloworld-navigator-view2.jpg" alt="spring-mvc-helloworld-navigator-view2" loading="lazy" onerror="lost(this)"></p>
+<pre><code class="language-plaintext">The superclass "javax.servlet.http.HttpServlet" was not found on the Java Build Path</code></pre>
+<p>To fix the problem, right click on project -> Properties -> Java Build Path -> Add Library...-> Server Runtime -> Apache Tomcat -> Finish.</p>
+<p><strong>Step 2: Configure Spring </strong></p>
+<p>To make a Spring web application, we need to configure several xml files. First of all, we need to add Spring dependencies. Edit the automatically generated pom.xml file to be the following:</p>
+<p>pom.xml</p>
+<pre><code class="language-xml">&lt;project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd"&gt;
+	&lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+	&lt;groupId&gt;com.programcreek&lt;/groupId&gt;
+	&lt;artifactId&gt;HelloWorld&lt;/artifactId&gt;
+	&lt;packaging&gt;war&lt;/packaging&gt;
+	&lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+	&lt;name&gt;HelloWorld Maven Webapp&lt;/name&gt;
+	&lt;url&gt;http://maven.apache.org&lt;/url&gt;
+
+	&lt;properties&gt;
+		&lt;spring.version&gt;4.0.1.RELEASE&lt;/spring.version&gt;
+	&lt;/properties&gt;
+	&lt;dependencies&gt;
+		&lt;dependency&gt;
+			&lt;groupId&gt;junit&lt;/groupId&gt;
+			&lt;artifactId&gt;junit&lt;/artifactId&gt;
+			&lt;version&gt;3.8.1&lt;/version&gt;
+			&lt;scope&gt;test&lt;/scope&gt;
+		&lt;/dependency&gt;
+		
+		&lt;dependency&gt;
+			&lt;groupId&gt;org.springframework&lt;/groupId&gt;
+			&lt;artifactId&gt;spring-core&lt;/artifactId&gt;
+			&lt;version&gt;${spring.version}&lt;/version&gt;
+		&lt;/dependency&gt;
+
+		&lt;dependency&gt;
+			&lt;groupId&gt;org.springframework&lt;/groupId&gt;
+			&lt;artifactId&gt;spring-web&lt;/artifactId&gt;
+			&lt;version&gt;${spring.version}&lt;/version&gt;
+		&lt;/dependency&gt;
+
+		&lt;dependency&gt;
+			&lt;groupId&gt;org.springframework&lt;/groupId&gt;
+			&lt;artifactId&gt;spring-webmvc&lt;/artifactId&gt;
+			&lt;version&gt;${spring.version}&lt;/version&gt;
+		&lt;/dependency&gt;
+
+	&lt;/dependencies&gt;
+
+
+	&lt;build&gt;
+		&lt;finalName&gt;HelloWorld&lt;/finalName&gt;
+	&lt;/build&gt;
+&lt;/project&gt;</code></pre>
+<p>Edit the default web.xml.</p>
+<pre><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" id="WebApp_ID" version="3.0"&gt;
+  
+ 
+	&lt;display-name&gt;Archetype Created Web Application&lt;/display-name&gt;
+
+	&lt;servlet&gt;
+		&lt;servlet-name&gt;dispatcher&lt;/servlet-name&gt;
+		&lt;servlet-class&gt;
+			org.springframework.web.servlet.DispatcherServlet
+		&lt;/servlet-class&gt;
+		&lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+	&lt;/servlet&gt;
+
+	&lt;servlet-mapping&gt;
+		&lt;servlet-name&gt;dispatcher&lt;/servlet-name&gt;
+		&lt;url-pattern&gt;/&lt;/url-pattern&gt;
+	&lt;/servlet-mapping&gt;
+
+	&lt;context-param&gt;
+		&lt;param-name&gt;contextConfigLocation&lt;/param-name&gt;
+		&lt;param-value&gt;/WEB-INF/dispatcher-servlet.xml&lt;/param-value&gt;
+	&lt;/context-param&gt;
+
+	&lt;listener&gt;
+		&lt;listener-class&gt;
+			org.springframework.web.context.ContextLoaderListener
+		&lt;/listener-class&gt;
+	&lt;/listener&gt;
+&lt;/web-app&gt;</code></pre>
+<p>Create an xml file "dispatcher-servlet.xml" under the same directory of web.xml.</p>
+<pre><code class="language-xml">&lt;beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+http://www.springframework.org/schema/beans
+http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+http://www.springframework.org/schema/context
+http://www.springframework.org/schema/context/spring-context-3.0.xsd"&gt;
+
+	&lt;context:component-scan base-package="com.programcreek.helloworld.controller" /&gt;
+
+	&lt;bean
+		class="org.springframework.web.servlet.view.InternalResourceViewResolver"&gt;
+		&lt;property name="prefix"&gt;
+			&lt;value&gt;/WEB-INF/views/&lt;/value&gt;
+		&lt;/property&gt;
+		&lt;property name="suffix"&gt;
+			&lt;value&gt;.jsp&lt;/value&gt;
+		&lt;/property&gt;
+	&lt;/bean&gt;
+&lt;/beans&gt;</code></pre>
+<p>In the above xml file, <code>base-package</code> specifies the package of the controllers. <code>prefix</code> specifies the directory of views, and it is set to be <code>/WEB-INF/views/</code>, which means <code>views</code> directory should be created under <code>WEB-INF</code>. <code>suffix</code> specifies the file extension of views. For example, given a view "helloworld", the view will be located as /WEB-INF/views/helloworld.jsp. You can figure this out later in Step 3.</p>
+<p><strong>Step 3: Create Spring Controller and View</strong></p>
+<p>Create the <code>HelloWorldController</code> under src/main/java/ directory.</p>
+<p>HelloWorldController.java</p>
+<pre><code class="language-java">package com.programcreek.helloworld.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller
+public class HelloWorldController {
+	String message = "Welcome to Spring MVC!";
+
+	@RequestMapping("/hello")
+	public ModelAndView showMessage(
+			@RequestParam(value = "name", required = false, defaultValue = "World") String name) {
+		System.out.println("in controller");
+
+		ModelAndView mv = new ModelAndView("helloworld");
+		mv.addObject("message", message);
+		mv.addObject("name", name);
+		return mv;
+	}
+}</code></pre>
+<p>In the code above, <code>@RequestMapping</code> annotation maps web requests onto specific handler classes and/or handler methods, in this case, <code>showMessage()</code>. It provides a consistent style between Servlet and Portlet environments, with the semantics adapting to the concrete environment.</p>
+<p><code>RequestParam</code> indicates that a method parameter should be bound to a web request parameter. In this case, we also make it not required and give it a default value.</p>
+<p><code>new ModelAndView("helloworld")</code> determines that <code>helloworld</code> is the target view.</p>
+<p>index.jsp</p>
+<pre><code class="language-xml">&lt;%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+
+pageEncoding="ISO-8859-1"%&gt;
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"&gt;
+&lt;title&gt;Spring 4 MVC - HelloWorld Index Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+	&lt;center&gt;
+		&lt;h2&gt;Hello World&lt;/h2&gt;
+		&lt;h3&gt;
+			&lt;a href="hello?name=Eric"&gt;Click Here&lt;/a&gt;
+		&lt;/h3&gt;
+	&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Create the helloworld.jsp file under /WEB-INF/views/ directory.</p>
+<p>helloworld.jsp</p>
+<pre><code class="language-xml">&lt;%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%&gt;
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"&gt;
+&lt;title&gt;Spring 4 MVC -HelloWorld&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+	&lt;center&gt;
+		&lt;h2&gt;Hello World&lt;/h2&gt;
+		&lt;h2&gt;
+			${message} ${name}
+		&lt;/h2&gt;
+	&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><code>${variable}</code> will be converted to the value of the variable.</p>
+<p>Final Navigator view of the project:<br>
+<img src="../img/2014/02/spring-helloworld-final-view.jpg" alt="spring-helloworld-final-view" loading="lazy" onerror="lost(this)"></p>
+<p><strong>Step 4: Run on Server </strong></p>
+<p>Right click the project and select Run As --> Run on Server.</p>
+<p><img src="../img/2014/02/hello-world-spring-730x97.jpg" alt="hello-world-spring" loading="lazy" onerror="lost(this)"></p>
+<p><img src="../img/2014/02/hello-world-spring-2-730x92.jpg" alt="hello-world-spring-2" loading="lazy" onerror="lost(this)"></p>
+<p><a href="https://web.archive.org/web/2017/https://www.programcreek.com/wp-content/uploads/2014/02/SpringHelloWorld.zip">Project zip file for download.</a></p>
+<p><a href="spring-mvc-tutorial-setter-dependency-injection.html">Next: Dependency Injection and XML Configuration</a></p>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="how-to-deploy-spring-project-to-live-server.html"><span>← Previous in The Web Frameworks Room</span>How to Deploy Spring Project to Live Server</a><a class="next" href="spring-mvc-tutorial-setter-dependency-injection.html"><span>Next in The Web Frameworks Room →</span>Spring MVC Tutorial - Setter Dependency Injection</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

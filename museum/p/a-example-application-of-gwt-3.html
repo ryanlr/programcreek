@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GWT Tutorial: Example Application (3) · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0072 from the Program Creek coding blog (Feb 2011).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0072</b><span>Feb 2011</span><span>Google Web Toolkit</span></div>
+<h1>GWT Tutorial: Example Application (3)</h1>
+<p class="note">Originally published on programcreek.com in February 2011. It drew 12 reader comments, which are not kept here.</p>
+<div class="body">
+<p>Once you get here, that means you know how to create a basic GWT application with RPC and Datastore. Now you may want to add access control for your application. What we need here is to build another service. The similar process applied here.</p>
+<p>Finally, Class Diagram under client directory. <br>
+<img src="../img/2011/01/client-dir-gwt.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
+<p>NoteWatcher.java is the entrypoint. It is listed below, just for general ideas. The complete source code is exported to a zip file. You can download from <a href="http://hotfile.com/dl/101385897/0cc8202/NoteWatcher.zip.html">http://hotfile.com/dl/101385897/0cc8202/NoteWatcher.zip.html</a>. It doesn't inherit previous work in 1 and 2, it is another application.<br>
+(The link is dead. Unfortunately I don't have a copy of the code because it was developed very long time ago, before Git became popular. Sorry for the inconvenience, but I don't have time to do it again.)</p>
+<pre><code class="language-java">package com.google.gwt.sample.notewatcher.client;
+
+import java.util.ArrayList;
+
+import com.google.gwt.core.client.EntryPoint;
+import com.google.gwt.core.client.GWT;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
+import com.google.gwt.event.dom.client.KeyCodes;
+import com.google.gwt.event.dom.client.KeyPressEvent;
+import com.google.gwt.event.dom.client.KeyPressHandler;
+import com.google.gwt.user.client.rpc.AsyncCallback;
+import com.google.gwt.user.client.ui.Anchor;
+import com.google.gwt.user.client.ui.Button;
+import com.google.gwt.user.client.ui.FlexTable;
+import com.google.gwt.user.client.ui.HorizontalPanel;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.RootPanel;
+import com.google.gwt.user.client.ui.TextArea;
+import com.google.gwt.user.client.ui.VerticalPanel;
+
+public class NoteWatcher implements EntryPoint {
+
+	private VerticalPanel mainPanel = new VerticalPanel();
+	private FlexTable notesFlexTable = new FlexTable();
+	private HorizontalPanel addPanel = new HorizontalPanel();
+	private TextArea newSymbolTextBox = new TextArea();
+	
+	private Button addNoteButton = new Button("Add");
+	private Label lastUpdatedLabel = new Label();
+	private ArrayList&lt;String&gt; NotesNames = new ArrayList&lt;String&gt;();
+
+	private LoginInfo loginInfo = null;
+	private VerticalPanel loginPanel = new VerticalPanel();
+	private Label loginLabel = new Label(
+			"Please sign in to your Google Account to access the NoteWatcher application.");
+	private Anchor signInLink = new Anchor("Sign In");
+	private Anchor signOutLink = new Anchor("Sign Out");
+
+	// (1) Create the client proxy. Note that although you are creating the
+	// service interface properly, you cast the result to the asynchronous
+	// version of the interface. The cast is always safe because the
+	// generated proxy implements the asynchronous interface automatically.
+	private final NoteServiceAsync NoteService = GWT.create(NoteService.class);
+
+	/**
+	 * Entry point method.
+	 */
+	public void onModuleLoad() {
+		// (1) Check login status using login service.
+		LoginServiceAsync loginService = GWT.create(LoginService.class);
+		// (2) Create an asynchronous callback to handle the result.
+		AsyncCallback acb = new AsyncCallback&lt;LoginInfo&gt;() {
+			public void onFailure(Throwable error) {
+			}
+
+			public void onSuccess(LoginInfo result) {
+				loginInfo = result;
+				if (loginInfo.isLoggedIn()) {
+					loadNoteWatcher();
+				} else {
+					loadLogin();
+				}
+			}
+		};
+		// (3) Make the call. Control flow will continue immediately and later
+		// 'callback' will be invoked when the RPC completes.
+		loginService.login(GWT.getHostPageBaseURL(), acb);
+	}
+
+	private void loadLogin() {
+		// Assemble login panel.
+		signInLink.setHref(loginInfo.getLoginUrl());
+		loginPanel.add(loginLabel);
+		loginPanel.add(signInLink);
+		RootPanel.get("noteList").add(loginPanel);
+	}
+
+	private void loadNoteWatcher() {
+		// Set up sign out hyperlink.
+		signOutLink.setHref(loginInfo.getLogoutUrl());
+
+		// Create table for Note data.
+		notesFlexTable.setText(0, 0, "User");
+		notesFlexTable.setCellSpacing(20);
+		
+		notesFlexTable.setText(0, 1, "Note");
+		
+		if(loginInfo.getNickname() == "xiaoranlr"){
+			notesFlexTable.setText(0, 2, "Remove");
+		}
+		
+		// set button's style
+		addNoteButton.addStyleName("addButton");
+		
+		// Assemble Add Note panel.
+		addPanel.add(newSymbolTextBox);
+		addPanel.add(addNoteButton);
+		
+
+		// Assemble Main panel.
+		mainPanel.add(signOutLink);
+		mainPanel.add(notesFlexTable);
+		mainPanel.add(addPanel);
+		mainPanel.add(lastUpdatedLabel);
+
+		// Associate the Main panel with the HTML host page.
+		RootPanel.get("noteList").add(mainPanel);
+
+		// Move cursor focus to the input box.
+		newSymbolTextBox.setWidth("300px");
+		newSymbolTextBox.setFocus(true);
+
+
+		// Listen for mouse events on the Add button.
+		addNoteButton.addClickHandler(new ClickHandler() {
+			public void onClick(ClickEvent event) {
+				addNote();
+			}
+		});
+
+		// Listen for keyboard events in the input box.
+		newSymbolTextBox.addKeyPressHandler(new KeyPressHandler() {
+			public void onKeyPress(KeyPressEvent event) {
+				if (event.getCharCode() == KeyCodes.KEY_ENTER) {
+					addNote();
+				}
+			}
+		});
+
+		loadNotes();
+
+	}
+
+	/**
+	 * Add Note to FlexTable. Executed when the user clicks the addNoteButton or
+	 * presses enter in the newSymbolTextBox.
+	 */
+	private void addNote() {
+		final String symbol = newSymbolTextBox.getText().trim();
+		newSymbolTextBox.setFocus(true);
+		newSymbolTextBox.setText("");
+
+		// Don't add the Note if it's already in the table.
+		if (NotesNames.contains(symbol))
+			return;
+
+		// displayNote(symbol);
+		addNote(loginInfo.getNickname(), symbol);
+	}
+
+	private void addNote(final String user, final String symbol) {
+		// (2) Create an asynchronous callback to handle the result.
+		 AsyncCallback callback  = new AsyncCallback&lt;Void&gt;() {
+			public void onFailure(Throwable error) {
+				//do something, when fail
+			}
+
+			public void onSuccess(Void ignore) {
+				//when successful, do something, about UI
+				displayNote(user, symbol);
+			}
+		};
+		 
+		// (3) Make the call. Control flow will continue immediately and later
+		// 'callback' will be invoked when the RPC completes.
+		NoteService.addNote(user, symbol, callback);
+		
+	}
+
+	private void displayNote(final String user, final String symbol) {
+		// Add the Note to the table.
+		int row = notesFlexTable.getRowCount();
+		NotesNames.add(symbol);
+
+		notesFlexTable.setText(row, 0, user);
+		notesFlexTable.setText(row, 1, symbol);
+
+		// Add a button to remove this Note from the table.
+		if (loginInfo.getNickname() == "xiaoranlr") {
+
+			Button removeNoteButton = new Button("x");
+			removeNoteButton.addStyleDependentName("remove");
+			removeNoteButton.addClickHandler(new ClickHandler() {
+				public void onClick(ClickEvent event) {
+					removeNote(symbol);
+				}
+			});
+			notesFlexTable.setWidget(row, 2, removeNoteButton);
+		}
+	}
+
+	private void removeNote(final String symbol) {
+		NoteService.removeNote(symbol, new AsyncCallback&lt;Void&gt;() {
+			public void onFailure(Throwable error) {
+			}
+
+			public void onSuccess(Void ignore) {
+				undisplayNote(symbol);
+			}
+		});
+	}
+
+	private void undisplayNote(String symbol) {
+		int removedIndex = NotesNames.indexOf(symbol);
+		NotesNames.remove(removedIndex);
+		notesFlexTable.removeRow(removedIndex + 1);
+
+	}
+
+	private void loadNotes() {
+		NoteService.getNotes(new AsyncCallback&lt;String[]&gt;() {
+			public void onFailure(Throwable error) {
+			}
+
+			public void onSuccess(String[] symbols) {
+				displayNotes("anonymous", symbols);
+			}
+		});
+
+	}
+
+	private void displayNotes(String user, String[] symbols) {
+		for (String symbol : symbols) {
+			displayNote(user, symbol);
+		}
+	}
+
+}</code></pre>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="a-example-application-of-gwt-2.html"><span>← Previous in Java, Simply</span>GWT Tutorial: Example Application (2)</a><a class="next" href="java-code-given-range-return-an-array-of-n-random-numbers.html"><span>Next in Java, Simply →</span>Java: get a set of random numbers from a specified range</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>

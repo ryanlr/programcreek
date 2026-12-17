@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 10 questions about Java Collections · Program Creek Museum</title>
+<meta name="description" content="Exhibit 0322 from the Program Creek coding blog (Sep 2013).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2420;--muted:#66706b;--accent:#1f6f5c;--accent-soft:#e6f0ec;--amber:#b7791f;--line:#e4e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .in{max-width:68rem;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top .sep{color:var(--line)}
+.top .crumb{color:var(--muted);font-weight:500}
+.logo{width:1.5rem;height:1.5rem;display:block}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer.site .in{max-width:68rem;margin:0 auto;padding:1.5rem}
+
+article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+.placard{display:inline-flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.placard b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
+.body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
+.body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
+.body img{max-width:100%;height:auto;display:block;margin:1.25rem 0;border-radius:.4rem;float:none!important}
+.body .lost{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);background:#f3f1ea;border:1px dashed var(--line);border-radius:.4rem;padding:.6rem .8rem;margin:1rem 0}
+.body pre{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:0;overflow-x:auto;margin:1.25rem 0}
+.body pre code{display:block;padding:1rem 1.1rem;font:.86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:transparent}
+.body code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1efe8;padding:.1em .3em;border-radius:.25rem}
+.body pre code.hljs{background:transparent}
+.body blockquote{margin:1.25rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent-soft);color:#3b4540}
+.body table{border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;margin:1.25rem 0}
+.body td,.body th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.body iframe{max-width:100%}
+.body figure.redrawn{margin:1.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.75rem}
+.body figure.redrawn>img{margin:0;border-radius:.3rem}
+.body figure.redrawn figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin-top:.5rem}
+.body figure.redrawn figcaption span{color:var(--accent);font-weight:600}
+.body figure.redrawn details{flex:1 1 100%}
+.body figure.redrawn summary{cursor:pointer;color:var(--muted)}
+.body figure.redrawn details img{opacity:.92;filter:sepia(.25);border:1px dashed var(--line)}
+nav.pn{max-width:44rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+nav.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;background:var(--paper);color:var(--ink);font-size:.92rem;line-height:1.35}
+nav.pn a span{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+nav.pn a.next{text-align:right}
+@media(max-width:560px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+<link rel="stylesheet" href="../assets/github.min.css">
+<script defer src="../assets/highlight.min.js"></script>
+<script defer src="../assets/lisp.min.js"></script>
+<script>
+function lost(img){var d=document.createElement('div');d.className='lost';d.textContent='This image did not survive'+(img.alt?' ('+img.alt+')':'')+'.';img.replaceWith(d)}
+document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}});
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f6f5c"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 21c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="../">Program Creek Museum</a><span class="sep">/</span><a class="crumb" href="../#wing-java">Java, Simply</a></div></header>
+<article>
+<div class="placard"><b>Exhibit 0322</b><span>Sep 2013</span><span>Top 10, Basics, Classes &amp; Interfaces, Collections</span></div>
+<h1>Top 10 questions about Java Collections</h1>
+<p class="note">Originally published on programcreek.com in September 2013. It drew 21 reader comments, which are not kept here.</p>
+<div class="body">
+<p>The following are the most popular questions of Java collections asked and discussed on Stackoverflow. Before you look at those questions, it's a good idea to see the <a href="the-interface-and-class-hierarchy-for-collections.html" title="The interface and class hierarchy diagram for collections with an example program">class hierarchy diagram</a>.</p>
+<p><strong>1. When to use LinkedList over ArrayList?</strong></p>
+<p><a href="http://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html">ArrayList</a> is essentially an array. Its elements can be accessed directly by index. But if the array is full, a new larger array is needed to allocate and moving all elements to the new array will take <em>O(n)</em> time. Also adding or removing an element needs to move existing elements in an array. This might be the most disadvantage to use ArrayList.</p>
+<p><a href="http://docs.oracle.com/javase/7/docs/api/java/util/LinkedList.html">LinkedList</a> is a double linked list. Therefore, to access an element in the middle, it has to search from the beginning of the list. On the other hand, adding and removing an element in LinkedList is quicklier, because it only changes the list locally.</p>
+<p>In summary, the <b>worst</b> case of time complexity comparison is as follows:</p>
+<pre><code class="language-plaintext">                   | Arraylist | LinkedList
+ ------------------------------------------
+ get(index)        |    O(1)   |   O(n)
+ add(E)            |    O(n)   |   O(1)
+ add(E, index)     |    O(n)   |   O(n)
+ remove(index)     |    O(n)   |   O(n)
+ Iterator.remove() |    O(n)   |   O(1)
+ Iterator.add(E)   |    O(n)   |   O(1)</code></pre>
+<p>Despite the running time, memory usage should be considered too especially for large lists. In <b>LinkedList</b>, every node needs at least two extra pointers to link the previous and next nodes; while in <b>ArrayList</b>, only an array of elements is needed.</p>
+<p><a href="arraylist-vs-linkedlist-vs-vector.html" title="ArrayList vs. LinkedList vs. Vector">More comparisons between list</a>.</p>
+<p><strong>2. Efficient equivalent for removing elements while iterating the Collection</strong></p>
+<p>The only correct way to modify a collection while iterating is using <a href="http://docs.oracle.com/javase/7/docs/api/java/util/Iterator.html"><b>Iterator</b>.<em>remove()</em></a>. For example,</p>
+<pre><code class="language-java">Iterator&lt;Integer&gt; itr = list.iterator();
+while(itr.hasNext()) {
+   // do something
+   itr.remove();
+}</code></pre>
+<p>One most frequent <b>incorrect</b> code is</p>
+<pre><code class="language-java">for(Integer i: list) {
+  list.remove(i);
+}</code></pre>
+<p>You will get a <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/ConcurrentModificationException.html">ConcurrentModificationException</a></b> by running the above code. This is because an iterator has been generated (in <b>for</b> statement) to traverse over the list, but at the same time the list is changed by <b>Iterator</b>.<em>remove()</em>. In Java, "it is not generally permissible for one thread to modify a collection while another thread is iterating over it."</p>
+<p><strong>3. How to convert List to int[]?</strong></p>
+<p>The easiest way might be using <b><a href="http://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/ArrayUtils.html">ArrayUtils</a></b> in <a href="http://commons.apache.org/lang">Apache Commons Lang</a> library. </p>
+<pre><code class="language-java">int[] array = ArrayUtils.toPrimitive(list.toArray(new Integer[0]));</code></pre>
+<p>In JDK, there is no short-cut. Note that you can not use <b>List</b>.<em>toArray()</em>, because that will convert <b>List&lt;Integer></b> to <b>Integer[]</b>. The correct way is following,</p>
+<pre><code class="language-java">int[] array = new int[list.size()];
+for(int i=0; i &lt; list.size(); i++) {
+  array[i] = list.get(i);
+}</code></pre>
+<p><strong>4. How to convert int[] into List?</strong></p>
+<p>The easiest way might <b>still</b> be using <b><a href="http://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/ArrayUtils.html">ArrayUtils</a></b> in <a href="http://commons.apache.org/lang">Apache Commons Lang</a> library, like below.</p>
+<pre><code class="language-java">List list = Arrays.asList(ArrayUtils.toObject(array));</code></pre>
+<p>In JDK, there is no short-cut either.</p>
+<pre><code class="language-java">int[] array = {1,2,3,4,5};
+List&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();
+for(int i: array) {
+  list.add(i);
+}</code></pre>
+<p><strong>5. What is the best way to filter a Collection?</strong></p>
+<p>Again, you can use third-party package, like <a href="https://code.google.com/p/guava-libraries/">Guava</a> or <a href="http://commons.apache.org/lang">Apache Commons Lang</a> to fullfil this function. Both provide a <em>filter()</em> method (in <b><a href="http://google-collections.googlecode.com/svn/trunk/javadoc/com/google/common/collect/Collections2.html">Collections2</a></b> of Guava and in <b><a href="http://commons.apache.org/proper/commons-collections//javadocs/api-3.2.1/org/apache/commons/collections/CollectionUtils.html">CollectionUtils</a></b> of Apache). The <em>filter()</em> method will return elements that match a given <b>Predicate</b>. </p>
+<p>In JDK, things become harder. A good news is that in Java 8, <b><a href="http://download.java.net/jdk8/docs/api/java/util/function/Predicate.html">Predicate</a></b> will be added. But for now you have to use <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/Iterator.html">Iterator</a></b> to traverse the whole collection.</p>
+<pre><code class="language-java">Iterator&lt;Integer&gt; itr = list.iterator();
+while(itr.hasNext()) {
+   int i = itr.next();
+   if (i &gt; 5) { // filter all ints bigger than 5
+      itr.remove();
+   }
+}</code></pre>
+<p>Of course you can mimic the way of what Guava and Apache did, by introducing a new interface <b>Predicate</b>. That might also be what most advanced developers will do.</p>
+<pre><code class="language-java">public interface Predicate&lt;T&gt; {
+   boolean test(T o);
+}
+
+public static &lt;T&gt; void filter(Collection&lt;T&gt; collection, Predicate&lt;T&gt; predicate) {
+    if ((collection != null) &amp;&amp; (predicate != null)) {
+       Iterator&lt;T&gt; itr = collection.iterator();
+          while(itr.hasNext()) {
+            T obj = itr.next();
+            if (!predicate.test(obj)) {
+               itr.remove();
+            }
+        }
+    }
+}</code></pre>
+<p>Then we can use the following code to filter a collection:</p>
+<pre><code class="language-java">filter(list, new Predicate&lt;Integer&gt;() {
+    public boolean test(Integer i) { 
+       return i &lt;= 5; 
+    }
+});</code></pre>
+<p><strong>6. Easiest way to convert a List to a Set?</strong></p>
+<p>There are two ways to do so, depending on how you want <em>equal</em> defined. The first piece of code puts a list into a <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/HashSet.html">HashSet</a></b>. Duplication is then identified mostly by <em>hashCode()</em>. In most cases, it will work. But if you need to specify the way of comparison, it is better to use the second piece of code where you can define your own comparator.</p>
+<pre><code class="language-java">Set&lt;Integer&gt; set = new HashSet&lt;Integer&gt;(list);</code></pre>
+<pre><code class="language-java">Set&lt;Integer&gt; set = new TreeSet&lt;Integer&gt;(aComparator);
+set.addAll(list);</code></pre>
+<p><strong>7. How do I remove repeated elements from ArrayList?</strong></p>
+<p>This question is quite related to the above one. 
+If you don't care the ordering of the elements in the <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html">ArrayList</a></b>, a clever way is to put the list into a set to remove duplication, and then to move it back to the list. Here is the code</p>
+<pre><code class="language-java">ArrayList** list = ... // initial a list with duplicate elements
+Set&lt;Integer&gt; set = new HashSet&lt;Integer&gt;(list);
+list.clear();
+list.addAll(set);</code></pre>
+<p>If you DO care about the ordering, order can be preserved by putting a list into a LinkedHashSet which is in the standard JDK.</p>
+<p><strong>8. Sorted collection</strong></p>
+<p>There are a couple of ways to maintain a sorted collection in Java. All of them provide a collection in natural ordering or by the specified comparator. By <em>natural ordering</em>, you also need to implement the <b><a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html">Comparable</a></b> interface in the elements. </p>
+<ol>
+<li><a href="http://docs.oracle.com/javase/6/docs/api/java/util/Collections.html#sort(java.util.List)"><b>Collections</b>.<em>sort()</em></a> can sort a <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/List.html">List</a></b>. As specified in the javadoc, this sort is <em>stable</em>, and guarantee <em>n log(n)</em> performance.</li>
+<li><b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/PriorityQueue.html">PriorityQueue</a></b> provides an ordered queue. The difference between <b>PriorityQueue</b> and <b>Collections</b>.<em>sort()</em> is that, <b>PriorityQueue</b> maintain an order queue at all time, but you can only get the head element from the queue. You can not randomly access its element like <b>PriorityQueue</b>.<em>get(4)</em>.</li>
+<li>If there is no duplication in the collection, <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/TreeSet.html">TreeSet</a></b> is another choice. Same as <b>PriorityQueue</b>, it maintains the ordered set at all time. You can get the <em>lowest</em> and <em>highest</em> elements from the <b>TreeSet</b>. But you still cannot randomly access its element.</li>
+</ol>
+<p>In a short, <b>Collections</b>.<em>sort()</em> provides a one-time ordered list. <b>PriorityQueue</b> and <b>TreeSet</b> maintain ordered collections at all time, in the cost of no indexed access of elements.</p>
+<p><strong>9. Collections.<em>emptyList()</em> vs new instance</strong></p>
+<p>The same question applies to <em>emptyMap()</em> and <em>emptySet()</em>.</p>
+<p>Both methods return an empty list, but <b>Collections</b>.<em>emptyList()</em> returns a list that is immutable. This mean you cannot add new elements to the "<b>empty</b>" list. At the background, each call of <b>Collections</b>.<em>emptyList()</em> actually won't create a new instance of an empty list. Instead, it will reuse the existing empty instance. If you are familiar <em><a href="http://en.wikipedia.org/wiki/Singleton_pattern">Singleton</a></em> in the design pattern, you should know what I mean. So this will give you better performance if called frequently.</p>
+<p><strong>10 Collections.copy</strong></p>
+<p>There are two ways to copy a source list to a destination list. One way is to use <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html">ArrayList</a></b> constructor</p>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; dstList = new ArrayList&lt;Integer&gt;(srcList);</code></pre>
+<p>The other is to use <b>Collections</b>.<em>copy()</em> (as below). Note the first line, we allocate a list at least as long as the source list, because in the javadoc of <b>Collections</b>, it says <b><i>The destination list must be at least as long as the source list.</i></b></p>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; dstList = new ArrayList&lt;Integer&gt;(srcList.size());
+Collections.copy(dstList, srcList);</code></pre>
+<p>Both methods are <b>shallow</b> copy. So what is the <b>difference</b> between these two methods? </p>
+<ul>
+<li>
+<p>First, <b>Collections</b>.<em>copy()</em> won't reallocate the capacity of <b>dstList</b> even if <b>dstList</b> does not have enough space to contain all <b>srcList</b> elements. Instead, it will throw an <b><a href="http://docs.oracle.com/javase/7/docs/api/java/lang/IndexOutOfBoundsException.html">IndexOutOfBoundsException</a></b>. One may question if there is any benefit of it. One reason is that it guarantees the method runs in linear time. Also it makes suitable when you would like to reuse arrays rather than allocate new memory in the constructor of <b>ArrayList</b>.</p>
+</li>
+<li>
+<p><b>Collections</b>.<em>copy()</em> can only accept <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/List.html">List</a></b> as both source and destination, while <b>ArrayList</b> accepts <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/Collection.html">Collection</a></b> as the parameter, therefore more general.</p>
+</li>
+</ul>
+</div>
+</article>
+<nav class="pn"><a class="prev" href="top-8-diagrams-for-understanding-java.html"><span>← Previous in Java, Simply</span>Top 8 Diagrams for Understanding Java</a><a class="next" href="the-substring-method-in-jdk-6-and-jdk-7.html"><span>Next in Java, Simply →</span>The substring() Method in JDK 6 and JDK 7</a></nav>
+<footer class="site"><div class="in">Program Creek · <a href="../">Back to the museum</a></div></footer>
+</body>
+</html>
