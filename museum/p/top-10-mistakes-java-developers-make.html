@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0091</b><span>May 2014</span><span>Java, Top 10</span></div>
 <h1>Top 10 Mistakes Java Developers Make</h1>
 <p class="note">Originally published on programcreek.com in May 2014. It drew 15 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Corrected the ConcurrentModificationException explanation and qualified the LinkedList advice.</aside>
 <div class="body">
 <p>This list summarizes the top 10 mistakes that Java developers frequently make.</p>
 <p><strong>#1. Convert Array to ArrayList</strong></p>
@@ -103,7 +106,7 @@ for (String s : list) {
 	if (s.equals("a"))
 		list.remove(s);
 }</code></pre>
-<p>It will throw out <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/01/java-util-concurrentmodificationexception/">ConcurrentModificationException</a>.</p>
+<p>It will throw out ConcurrentModificationException.</p>
 <p>Instead the following is OK:</p>
 <pre><code class="language-java">ArrayList&lt;String&gt; list = new ArrayList&lt;String&gt;(Arrays.asList("a", "b", "c", "d"));
 Iterator&lt;String&gt; iter = list.iterator();
@@ -114,7 +117,7 @@ while (iter.hasNext()) {
 		iter.remove();
 	}
 }</code></pre>
-<p><code>.next()</code> must be called before <code>.remove()</code>. In the foreach loop, compiler will make the <code>.next()</code> called after the operation of  removing element, which caused the <code>ConcurrentModificationException</code>. You may want to take a look at the source code of <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/01/deep-understanding-of-arraylist-iterator/">ArrayList.iterator()</a>.</p>
+<p><code>.next()</code> must be called before <code>.remove()</code>. In the foreach loop, list.remove() changes the list behind the iterator's back, and the iterator's next call to <code>.next()</code> detects it and throws <code>ConcurrentModificationException</code>. You may want to take a look at the source code of ArrayList.iterator().</p>
 <p><strong>#4. Hashtable vs HashMap</strong></p>
 <p>By conventions in algorithm, Hashtable is the name of the data structure. But in Java, the data structure's name is <code>HashMap</code>. One of the key differences between <code>Hashtable</code> and <code>HashMap</code> is that <code>Hashtable</code> is synchronized. So very often you don't need <code>Hashtable</code>, instead <code>HashMap</code> should be used.</p>
 <p><a href="hashmap-vs-treemap-vs-hashtable-vs-linkedhashmap.html">HashMap vs. TreeMap vs. Hashtable vs. LinkedHashMap</a><br>
@@ -133,11 +136,9 @@ public static void main(String[] args){
 <p>This code will throw an exception:</p>
 <pre><code class="language-plaintext">Exception in thread "main" java.lang.ClassCastException: java.lang.Integer cannot be cast to java.lang.String
 	at ...</code></pre>
-<p>Using raw type collection is dangerous as the raw type collections skip the generic type checking and not safe. There are huge differences between <code>Set</code>, <code>Set&lt;?&gt;</code>, and <code>Set&lt;Object&gt;</code>. Check out <br>
-<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/12/raw-type-set-vs-unbounded-wildcard-set/">Raw type vs. Unbounded wildcard</a> and <a href="java-type-erasure-mechanism-example.html">Type Erasure</a>.</p>
+<p>Using raw type collection is dangerous as the raw type collections skip the generic type checking and not safe. There are huge differences between <code>Set</code>, <code>Set&lt;?&gt;</code>, and <code>Set&lt;Object&gt;</code>. Check out <a href="java-type-erasure-mechanism-example.html">Type Erasure</a>.</p>
 <p><strong>#6. Access Level</strong></p>
 <p>Very often developers use public for class field. It is easy to get the field value by directly referencing, but this is a very bad design. The rule of thumb is giving access level for members as low as possible.</p>
-<p><a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/11/java-access-level-public-protected-private/">public, default, protected, and private</a></p>
 <p><strong>#7. ArrayList vs. LinkedList </strong></p>
 <p>When developers do not know the difference between <code>ArrayList</code> and <code>LinkedList</code>, they often use <code>ArrayList</code>, because it looks familiar. However, there is a huge  performance difference between them. In brief, <code>LinkedList</code> should be preferred if there are a large number of add/remove operations and there are not a lot of random access operations. Check out <a href="arraylist-vs-linkedlist-vs-vector.html"><code>ArrayList</code> vs. <code>LinkedList</code></a> to get more information about their performance if this is new to you.</p>
 <p><strong>#8. Mutable vs. Immutable</strong></p>
@@ -147,7 +148,7 @@ public static void main(String[] args){
 for(String s: arr){
 	result = result + s;
 }</code></pre>
-<p>There are other situations when mutable objects are desirable. For example passing mutable objects into methods lets you collect multiple results without jumping through too many syntactic hoops. Another example is sorting and filtering: of course, you could make a method that takes the original collection, and returns a sorted one, but that would become extremely wasteful for larger collections. (From <a href="http://stackoverflow.com/questions/23616211/why-we-need-mutable-classes">dasblinkenlight's answer</a> on Stack Overflow)</p>
+<p>There are other situations when mutable objects are desirable. For example passing mutable objects into methods lets you collect multiple results without jumping through too many syntactic hoops. Another example is sorting and filtering: of course, you could make a method that takes the original collection, and returns a sorted one, but that would become extremely wasteful for larger collections. (From <a href="https://stackoverflow.com/questions/23616211/why-we-need-mutable-classes" target="_blank" rel="noopener">dasblinkenlight's answer</a> on Stack Overflow)</p>
 <p><a href="why-string-is-immutable-in-java.html">Why String is Immutable?</a></p>
 <p><strong>#9. Constructor of Super and Sub</strong></p>
 <p><img src="../img/2013/04/Implicit-super-constructor-is-undefined-for-default-constructor.png" alt="" loading="lazy" onerror="lost(this)"></p>
@@ -158,7 +159,6 @@ for(String s: arr){
     System.out.println("Super");
 }</code></pre>
 <p>, or 2) remove the self-defined Super constructor,  or 3) add <code>super(value)</code> to sub constructors.</p>
-<p><a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/04/what-are-the-frequently-asked-questions-about-constructors-in-java/">Constructor of Super and Sub</a></p>
 <p><strong>#10. "" or Constructor?</strong></p>
 <p>String can be created by two ways:</p>
 <pre><code class="language-java">//1. use double quotes

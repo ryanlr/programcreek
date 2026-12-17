@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0058</b><span>Apr 2013</span><span>JVM/Compiler</span></div>
 <h1>What can we learn from Java HelloWorld?</h1>
 <p class="note">Originally published on programcreek.com in April 2013. It drew 5 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Fixed a path typo. Since Java 9 the extension class loader has been replaced by the platform class loader, and there is no jre/lib directory any more.</aside>
 <div class="body">
 <p>This is the program every Java programmer knows. It is simple, but a simple start can lead to deep understanding of more complex concepts. In this post I will explore what can be learned from this simple program. Please leave your comments if hello world means more to you.</p>
 <p>HelloWorld.java</p>
@@ -106,7 +109,7 @@ public static void main(java.lang.String[]);
    8:	return
 }</code></pre>
 <p>The code above contains two methods: one is the default constructor, which is inferred by the compiler; the other is the main method.</p>
-<p>Below each method, there are a sequence of instructions, such as aload_0, invokespecial #1, etc. What each instruction does can be looked up in <a href="http://en.wikipedia.org/wiki/Java_bytecode_instruction_listings">Java bytecode instruction listings</a>. For instance, aload_0 loads a reference onto the stack from local variable 0, getstatic fetches a static field value of a class. Notice the "#2" after getstatic instruction points to the run-time constant pool. Constant pool is one of the <a href="jvm-run-time-data-areas.html" title="JVM Run-Time Data Areas">JVM run-time data areas</a>. This leads us to take a look at the constant pool, which can be done by using "javap -verbose" command.</p>
+<p>Below each method, there are a sequence of instructions, such as aload_0, invokespecial #1, etc. What each instruction does can be looked up in <a href="https://en.wikipedia.org/wiki/Java_bytecode_instruction_listings" target="_blank" rel="noopener">Java bytecode instruction listings</a>. For instance, aload_0 loads a reference onto the stack from local variable 0, getstatic fetches a static field value of a class. Notice the "#2" after getstatic instruction points to the run-time constant pool. Constant pool is one of the <a href="jvm-run-time-data-areas.html">JVM run-time data areas</a>. This leads us to take a look at the constant pool, which can be done by using "javap -verbose" command.</p>
 <p>In addition, each instruction starts with a number, such as 0, 1, 4, etc. In the .class file, each method has a corresponding bytecode array. These numbers correspond to the index of the array where each opcode and its parameters are stored. Each opcode is 1 byte long and instructions can have 0 or multiple parameters. That's why these numbers are not consecutive.</p>
 <p>Now we can use "javap -verbose" to take a further look of the class.</p>
 <pre><code class="language-plaintext">javap -classpath . -verbose HelloWorld</code></pre>
@@ -167,7 +170,7 @@ public static void main(java.lang.String[]);
    line 9: 0
    line 10: 8
 }</code></pre>
-<p>From <a href="http://docs.oracle.com/javase/specs/jvms/se7/html/jvms-2.html#jvms-2.5.5">JVM specification</a>: The run-time constant pool serves a function similar to that of a symbol table for a conventional programming language, although it contains a wider range of data than a typical symbol table.</p>
+<p>From <a href="https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-2.html#jvms-2.5.5" target="_blank" rel="noopener">JVM specification</a>: The run-time constant pool serves a function similar to that of a symbol table for a conventional programming language, although it contains a wider range of data than a typical symbol table.</p>
 <p>The "#1" in the "invokespecial	#1" instruction points to #1 constant in the constant pool. The constant is  "Method	#6.#15;". From the number, we can get the final constant recursively.</p>
 <p>LineNumberTable provides information to a debugger to indicate which line of Java source code corresponds to which byte code instruction. For example, line 9 in the Java source code corresponds to byte code 0 in the main method and line 10 corresponds to byte code 8.</p>
 <p>If you want to know more about bytecode, you can create and compile a more complicated class to take a look. HelloWorld is really a start point of doing this.</p>
@@ -178,15 +181,14 @@ public static void main(java.lang.String[]);
 <p>This loading job is done by Java Classloaders. When the JVM is started, three class loaders are used:</p>
 <ol>
 <li>Bootstrap class loader: loads the core Java libraries located in the &lt;JAVA_HOME>/jre/lib directory. It is a part of core JVM, and is written in native code.</li>
-<li>Extensions class loader: loads the code in the extension directories(e.g., &lt;JAVA_HOME>/jar/lib/ext). </li>
+<li>Extensions class loader: loads the code in the extension directories(e.g., &lt;JAVA_HOME>/jre/lib/ext). </li>
 <li>System class loader: loads code found on CLASSPATH. </li>
 </ol>
 <p>So HelloWorld class is loaded by system class loader. When the main method is executed, it will trigger <a href="when-and-how-a-java-class-is-loaded-and-initialized.html">loading, linking, and initialization of other dependent classes</a> if they exist.</p>
 <p>Finally, the main() frame is pushed into the JVM stack, and program counter(PC) is set accordingly. PC then indicates to push println() frame to the JVM stack. When the main() method completes, it will popped up from the stack and execution is done.</p>
 <p>References:<br>
-1. <a href="http://docs.oracle.com/javase/tutorial/ext/basics/load.html">Load</a><br>
-2. <a href="http://www2.sys-con.com/itsg/virtualcd/java/archives/0808/chaudhri/index.html">Class Loading Mechanism</a><br>
-3. <a href="http://en.wikipedia.org/wiki/Java_Classloader">Classloader</a></p>
+1. <a href="https://docs.oracle.com/javase/tutorial/ext/basics/load.html" target="_blank" rel="noopener">Load</a><br>
+3. <a href="https://en.wikipedia.org/wiki/Java_Classloader" target="_blank" rel="noopener">Classloader</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="what-does-a-java-array-look-like-in-memory.html"><span>← Previous in Java, Simply</span>What does a Java array look like in memory?</a><a class="next" href="jvm-run-time-data-areas.html"><span>Next in Java, Simply →</span>JVM Run-Time Data Areas</a></nav>

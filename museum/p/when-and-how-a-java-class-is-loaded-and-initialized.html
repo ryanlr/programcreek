@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0043</b><span>Jan 2013</span><span>JVM/Compiler</span></div>
 <h1>When and how a Java class is loaded and initialized?</h1>
 <p class="note">Originally published on programcreek.com in January 2013. It drew 4 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Rewrote a garbled sentence about initialization order.</aside>
 <div class="body">
 <p>In Java, you first write a .java file which is then compiled to .class file during compile time. Java is capable of loading classes at run time. The confusion is what is the difference between "load" and "initialize". When and how is a Java class loaded and initialized? It can be clearly illustrated by using a simple example below.</p>
 <p><strong>What does it mean by saying "load a class"?</strong></p>
@@ -127,12 +130,9 @@ inside of A&lt;/font&gt;
 </ul>
 <p><strong>When and how is a Java class initialized?</strong></p>
 <p>A class is initialized when a symbol in the class is first used. When a class is loaded it is not initialized.</p>
-<p>JVM will initialize superclass and fields in textual order, initialize static, final fields first, and give every field a default value before initialization.</p>
-<p><a href="java-class-instance-initializers.html" title="Java Class Instance Initializers – When a Java class is initialized?">Java Class Instance Initialization</a>  is an example that shows the order of execution for field, static field and constructor.</p>
-<p>References:<br>
-1. <a href="http://www.javaworld.com/jw-10-1996/jw-10-indepth.html?page=1">Java class loader</a><br>
-2. <a href="http://www.ibm.com/developerworks/library/j-dyn0429/">Java class loading</a><br>
-3. <a href="http://www.javaworld.com/jw-11-2001/jw-1102-java101.html">Class and object initialization</a></p>
+<p>When a class is initialized, the JVM first initializes its superclass, then runs the static field initializers and static blocks in textual order. Every field already holds its default value before that, and compile-time constants (static final primitives and Strings) are inlined.</p>
+<p><a href="java-class-instance-initializers.html">Java Class Instance Initialization</a>  is an example that shows the order of execution for field, static field and constructor.</p>
+<p>References:</p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="how-to-make-a-web-crawler-using-java.html"><span>← Previous in Java, Simply</span>How to make a Web crawler using Java?</a><a class="next" href="hashset-vs-treeset-vs-linkedhashset.html"><span>Next in Java, Simply →</span>HashSet vs. TreeSet vs. LinkedHashSet</a></nav>

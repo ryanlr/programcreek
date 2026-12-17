@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,11 +67,12 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0066</b><span>Sep 2013</span><span>Top 10, Basics, Classes &amp; Interfaces, Collections</span></div>
 <h1>Top 10 questions about Java Collections</h1>
 <p class="note">Originally published on programcreek.com in September 2013. It drew 21 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Fixed the Collections.copy example (it threw IndexOutOfBoundsException, because a capacity is not a size), fixed the ConcurrentModificationException explanation, and added the Java 8 one-liners that replaced the old "no shortcut" answers.</aside>
 <div class="body">
-<p>The following are the most popular questions of Java collections asked and discussed on Stackoverflow. Before you look at those questions, it's a good idea to see the <a href="the-interface-and-class-hierarchy-for-collections.html" title="The interface and class hierarchy diagram for collections with an example program">class hierarchy diagram</a>.</p>
+<p>The following are the most popular questions of Java collections asked and discussed on Stackoverflow. Before you look at those questions, it's a good idea to see the <a href="the-interface-and-class-hierarchy-for-collections.html">class hierarchy diagram</a>.</p>
 <p><strong>1. When to use LinkedList over ArrayList?</strong></p>
-<p><a href="http://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html">ArrayList</a> is essentially an array. Its elements can be accessed directly by index. But if the array is full, a new larger array is needed to allocate and moving all elements to the new array will take <em>O(n)</em> time. Also adding or removing an element needs to move existing elements in an array. This might be the most disadvantage to use ArrayList.</p>
-<p><a href="http://docs.oracle.com/javase/7/docs/api/java/util/LinkedList.html">LinkedList</a> is a double linked list. Therefore, to access an element in the middle, it has to search from the beginning of the list. On the other hand, adding and removing an element in LinkedList is quicklier, because it only changes the list locally.</p>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html" target="_blank" rel="noopener">ArrayList</a> is essentially an array. Its elements can be accessed directly by index. But if the array is full, a new larger array is needed to allocate and moving all elements to the new array will take <em>O(n)</em> time. Also adding or removing an element needs to move existing elements in an array. This might be the most disadvantage to use ArrayList.</p>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/LinkedList.html" target="_blank" rel="noopener">LinkedList</a> is a double linked list. Therefore, to access an element in the middle, it has to search from the beginning of the list. On the other hand, adding and removing an element in LinkedList is quicklier, because it only changes the list locally.</p>
 <p>In summary, the <b>worst</b> case of time complexity comparison is as follows:</p>
 <pre><code class="language-plaintext">                   | Arraylist | LinkedList
  ------------------------------------------
@@ -80,9 +83,9 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
  Iterator.remove() |    O(n)   |   O(1)
  Iterator.add(E)   |    O(n)   |   O(1)</code></pre>
 <p>Despite the running time, memory usage should be considered too especially for large lists. In <b>LinkedList</b>, every node needs at least two extra pointers to link the previous and next nodes; while in <b>ArrayList</b>, only an array of elements is needed.</p>
-<p><a href="arraylist-vs-linkedlist-vs-vector.html" title="ArrayList vs. LinkedList vs. Vector">More comparisons between list</a>.</p>
+<p><a href="arraylist-vs-linkedlist-vs-vector.html">More comparisons between list</a>.</p>
 <p><strong>2. Efficient equivalent for removing elements while iterating the Collection</strong></p>
-<p>The only correct way to modify a collection while iterating is using <a href="http://docs.oracle.com/javase/7/docs/api/java/util/Iterator.html"><b>Iterator</b>.<em>remove()</em></a>. For example,</p>
+<p>The only correct way to modify a collection while iterating is using <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Iterator.html" target="_blank" rel="noopener"><b>Iterator</b>.<em>remove()</em></a>. For example,</p>
 <pre><code class="language-java">Iterator&lt;Integer&gt; itr = list.iterator();
 while(itr.hasNext()) {
    // do something
@@ -92,27 +95,27 @@ while(itr.hasNext()) {
 <pre><code class="language-java">for(Integer i: list) {
   list.remove(i);
 }</code></pre>
-<p>You will get a <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/ConcurrentModificationException.html">ConcurrentModificationException</a></b> by running the above code. This is because an iterator has been generated (in <b>for</b> statement) to traverse over the list, but at the same time the list is changed by <b>Iterator</b>.<em>remove()</em>. In Java, "it is not generally permissible for one thread to modify a collection while another thread is iterating over it."</p>
+<p>You will get a <b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/ConcurrentModificationException.html" target="_blank" rel="noopener">ConcurrentModificationException</a></b> by running the above code. This is because an iterator has been generated (in <b>for</b> statement) to traverse over the list, but at the same time the list is changed by <b>list</b>.<em>remove()</em>. The iterator notices this change on its next step and throws, even in a single thread.</p>
 <p><strong>3. How to convert List to int[]?</strong></p>
-<p>The easiest way might be using <b><a href="http://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/ArrayUtils.html">ArrayUtils</a></b> in <a href="http://commons.apache.org/lang">Apache Commons Lang</a> library. </p>
+<p>The easiest way might be using <b>ArrayUtils</b> in <a href="https://commons.apache.org/proper/commons-lang/" target="_blank" rel="noopener">Apache Commons Lang</a> library. </p>
 <pre><code class="language-java">int[] array = ArrayUtils.toPrimitive(list.toArray(new Integer[0]));</code></pre>
-<p>In JDK, there is no short-cut. Note that you can not use <b>List</b>.<em>toArray()</em>, because that will convert <b>List&lt;Integer></b> to <b>Integer[]</b>. The correct way is following,</p>
+<p>Since Java 8 there is a one-liner: <code>list.stream().mapToInt(Integer::intValue).toArray()</code>. Before that there was no short-cut. Note that you can not use <b>List</b>.<em>toArray()</em>, because that will convert <b>List&lt;Integer></b> to <b>Integer[]</b>. The correct way is following,</p>
 <pre><code class="language-java">int[] array = new int[list.size()];
 for(int i=0; i &lt; list.size(); i++) {
   array[i] = list.get(i);
 }</code></pre>
 <p><strong>4. How to convert int[] into List?</strong></p>
-<p>The easiest way might <b>still</b> be using <b><a href="http://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/ArrayUtils.html">ArrayUtils</a></b> in <a href="http://commons.apache.org/lang">Apache Commons Lang</a> library, like below.</p>
+<p>The easiest way might <b>still</b> be using <b>ArrayUtils</b> in <a href="https://commons.apache.org/proper/commons-lang/" target="_blank" rel="noopener">Apache Commons Lang</a> library, like below.</p>
 <pre><code class="language-java">List list = Arrays.asList(ArrayUtils.toObject(array));</code></pre>
-<p>In JDK, there is no short-cut either.</p>
+<p>Since Java 8: <code>Arrays.stream(array).boxed().collect(Collectors.toList())</code>. Before that, there was no short-cut either.</p>
 <pre><code class="language-java">int[] array = {1,2,3,4,5};
 List&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();
 for(int i: array) {
   list.add(i);
 }</code></pre>
 <p><strong>5. What is the best way to filter a Collection?</strong></p>
-<p>Again, you can use third-party package, like <a href="https://code.google.com/p/guava-libraries/">Guava</a> or <a href="http://commons.apache.org/lang">Apache Commons Lang</a> to fullfil this function. Both provide a <em>filter()</em> method (in <b><a href="http://google-collections.googlecode.com/svn/trunk/javadoc/com/google/common/collect/Collections2.html">Collections2</a></b> of Guava and in <b><a href="http://commons.apache.org/proper/commons-collections//javadocs/api-3.2.1/org/apache/commons/collections/CollectionUtils.html">CollectionUtils</a></b> of Apache). The <em>filter()</em> method will return elements that match a given <b>Predicate</b>. </p>
-<p>In JDK, things become harder. A good news is that in Java 8, <b><a href="http://download.java.net/jdk8/docs/api/java/util/function/Predicate.html">Predicate</a></b> will be added. But for now you have to use <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/Iterator.html">Iterator</a></b> to traverse the whole collection.</p>
+<p>Again, you can use third-party package, like Guava or <a href="https://commons.apache.org/proper/commons-lang/" target="_blank" rel="noopener">Apache Commons Lang</a> to fullfil this function. Both provide a <em>filter()</em> method (in <b>Collections2</b> of Guava and in <b>CollectionUtils</b> of Apache). The <em>filter()</em> method will return elements that match a given <b>Predicate</b>. </p>
+<p>In JDK, things become harder. Since Java 8 this is easy: <code>list.removeIf(i -&gt; i &gt; 5)</code> or <code>list.stream().filter(...)</code>. Before Java 8 you had to use an Iterator to traverse the whole collection.</p>
 <pre><code class="language-java">Iterator&lt;Integer&gt; itr = list.iterator();
 while(itr.hasNext()) {
    int i = itr.next();
@@ -143,42 +146,42 @@ public static &lt;T&gt; void filter(Collection&lt;T&gt; collection, Predicate&lt
     }
 });</code></pre>
 <p><strong>6. Easiest way to convert a List to a Set?</strong></p>
-<p>There are two ways to do so, depending on how you want <em>equal</em> defined. The first piece of code puts a list into a <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/HashSet.html">HashSet</a></b>. Duplication is then identified mostly by <em>hashCode()</em>. In most cases, it will work. But if you need to specify the way of comparison, it is better to use the second piece of code where you can define your own comparator.</p>
+<p>There are two ways to do so, depending on how you want <em>equal</em> defined. The first piece of code puts a list into a <b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/HashSet.html" target="_blank" rel="noopener">HashSet</a></b>. Duplication is then identified by <em>hashCode()</em> and <em>equals()</em>. In most cases, it will work. But if you need to specify the way of comparison, it is better to use the second piece of code where you can define your own comparator.</p>
 <pre><code class="language-java">Set&lt;Integer&gt; set = new HashSet&lt;Integer&gt;(list);</code></pre>
 <pre><code class="language-java">Set&lt;Integer&gt; set = new TreeSet&lt;Integer&gt;(aComparator);
 set.addAll(list);</code></pre>
 <p><strong>7. How do I remove repeated elements from ArrayList?</strong></p>
 <p>This question is quite related to the above one. 
-If you don't care the ordering of the elements in the <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html">ArrayList</a></b>, a clever way is to put the list into a set to remove duplication, and then to move it back to the list. Here is the code</p>
-<pre><code class="language-java">ArrayList** list = ... // initial a list with duplicate elements
+If you don't care the ordering of the elements in the <b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html" target="_blank" rel="noopener">ArrayList</a></b>, a clever way is to put the list into a set to remove duplication, and then to move it back to the list. Here is the code</p>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; list = ... // initial a list with duplicate elements
 Set&lt;Integer&gt; set = new HashSet&lt;Integer&gt;(list);
 list.clear();
 list.addAll(set);</code></pre>
 <p>If you DO care about the ordering, order can be preserved by putting a list into a LinkedHashSet which is in the standard JDK.</p>
 <p><strong>8. Sorted collection</strong></p>
-<p>There are a couple of ways to maintain a sorted collection in Java. All of them provide a collection in natural ordering or by the specified comparator. By <em>natural ordering</em>, you also need to implement the <b><a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html">Comparable</a></b> interface in the elements. </p>
+<p>There are a couple of ways to maintain a sorted collection in Java. All of them provide a collection in natural ordering or by the specified comparator. By <em>natural ordering</em>, you also need to implement the <b><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html" target="_blank" rel="noopener">Comparable</a></b> interface in the elements. </p>
 <ol>
-<li><a href="http://docs.oracle.com/javase/6/docs/api/java/util/Collections.html#sort(java.util.List)"><b>Collections</b>.<em>sort()</em></a> can sort a <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/List.html">List</a></b>. As specified in the javadoc, this sort is <em>stable</em>, and guarantee <em>n log(n)</em> performance.</li>
-<li><b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/PriorityQueue.html">PriorityQueue</a></b> provides an ordered queue. The difference between <b>PriorityQueue</b> and <b>Collections</b>.<em>sort()</em> is that, <b>PriorityQueue</b> maintain an order queue at all time, but you can only get the head element from the queue. You can not randomly access its element like <b>PriorityQueue</b>.<em>get(4)</em>.</li>
-<li>If there is no duplication in the collection, <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/TreeSet.html">TreeSet</a></b> is another choice. Same as <b>PriorityQueue</b>, it maintains the ordered set at all time. You can get the <em>lowest</em> and <em>highest</em> elements from the <b>TreeSet</b>. But you still cannot randomly access its element.</li>
+<li><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html" target="_blank" rel="noopener"><b>Collections</b>.<em>sort()</em></a> can sort a <b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/List.html" target="_blank" rel="noopener">List</a></b>. As specified in the javadoc, this sort is <em>stable</em>, and guarantee <em>n log(n)</em> performance.</li>
+<li><b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/PriorityQueue.html" target="_blank" rel="noopener">PriorityQueue</a></b> provides an ordered queue. The difference between <b>PriorityQueue</b> and <b>Collections</b>.<em>sort()</em> is that, <b>PriorityQueue</b> maintain an order queue at all time, but you can only get the head element from the queue. You can not randomly access its element like <b>PriorityQueue</b>.<em>get(4)</em>.</li>
+<li>If there is no duplication in the collection, <b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/TreeSet.html" target="_blank" rel="noopener">TreeSet</a></b> is another choice. Same as <b>PriorityQueue</b>, it maintains the ordered set at all time. You can get the <em>lowest</em> and <em>highest</em> elements from the <b>TreeSet</b>. But you still cannot randomly access its element.</li>
 </ol>
 <p>In a short, <b>Collections</b>.<em>sort()</em> provides a one-time ordered list. <b>PriorityQueue</b> and <b>TreeSet</b> maintain ordered collections at all time, in the cost of no indexed access of elements.</p>
 <p><strong>9. Collections.<em>emptyList()</em> vs new instance</strong></p>
 <p>The same question applies to <em>emptyMap()</em> and <em>emptySet()</em>.</p>
-<p>Both methods return an empty list, but <b>Collections</b>.<em>emptyList()</em> returns a list that is immutable. This mean you cannot add new elements to the "<b>empty</b>" list. At the background, each call of <b>Collections</b>.<em>emptyList()</em> actually won't create a new instance of an empty list. Instead, it will reuse the existing empty instance. If you are familiar <em><a href="http://en.wikipedia.org/wiki/Singleton_pattern">Singleton</a></em> in the design pattern, you should know what I mean. So this will give you better performance if called frequently.</p>
+<p>Both methods return an empty list, but <b>Collections</b>.<em>emptyList()</em> returns a list that is immutable. This mean you cannot add new elements to the "<b>empty</b>" list. At the background, each call of <b>Collections</b>.<em>emptyList()</em> actually won't create a new instance of an empty list. Instead, it will reuse the existing empty instance. If you are familiar <em><a href="https://en.wikipedia.org/wiki/Singleton_pattern" target="_blank" rel="noopener">Singleton</a></em> in the design pattern, you should know what I mean. So this will give you better performance if called frequently.</p>
 <p><strong>10 Collections.copy</strong></p>
-<p>There are two ways to copy a source list to a destination list. One way is to use <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html">ArrayList</a></b> constructor</p>
+<p>There are two ways to copy a source list to a destination list. One way is to use <b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html" target="_blank" rel="noopener">ArrayList</a></b> constructor</p>
 <pre><code class="language-java">ArrayList&lt;Integer&gt; dstList = new ArrayList&lt;Integer&gt;(srcList);</code></pre>
 <p>The other is to use <b>Collections</b>.<em>copy()</em> (as below). Note the first line, we allocate a list at least as long as the source list, because in the javadoc of <b>Collections</b>, it says <b><i>The destination list must be at least as long as the source list.</i></b></p>
-<pre><code class="language-java">ArrayList&lt;Integer&gt; dstList = new ArrayList&lt;Integer&gt;(srcList.size());
+<pre><code class="language-java">ArrayList&lt;Integer&gt; dstList = new ArrayList&lt;Integer&gt;(Collections.nCopies(srcList.size(), (Integer) null));
 Collections.copy(dstList, srcList);</code></pre>
 <p>Both methods are <b>shallow</b> copy. So what is the <b>difference</b> between these two methods? </p>
 <ul>
 <li>
-<p>First, <b>Collections</b>.<em>copy()</em> won't reallocate the capacity of <b>dstList</b> even if <b>dstList</b> does not have enough space to contain all <b>srcList</b> elements. Instead, it will throw an <b><a href="http://docs.oracle.com/javase/7/docs/api/java/lang/IndexOutOfBoundsException.html">IndexOutOfBoundsException</a></b>. One may question if there is any benefit of it. One reason is that it guarantees the method runs in linear time. Also it makes suitable when you would like to reuse arrays rather than allocate new memory in the constructor of <b>ArrayList</b>.</p>
+<p>First, <b>Collections</b>.<em>copy()</em> won't reallocate the capacity of <b>dstList</b> even if <b>dstList</b> does not have enough space to contain all <b>srcList</b> elements. Instead, it will throw an <b><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/IndexOutOfBoundsException.html" target="_blank" rel="noopener">IndexOutOfBoundsException</a></b>. One may question if there is any benefit of it. One reason is that it guarantees the method runs in linear time. Also it makes suitable when you would like to reuse arrays rather than allocate new memory in the constructor of <b>ArrayList</b>.</p>
 </li>
 <li>
-<p><b>Collections</b>.<em>copy()</em> can only accept <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/List.html">List</a></b> as both source and destination, while <b>ArrayList</b> accepts <b><a href="http://docs.oracle.com/javase/7/docs/api/java/util/Collection.html">Collection</a></b> as the parameter, therefore more general.</p>
+<p><b>Collections</b>.<em>copy()</em> can only accept <b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/List.html" target="_blank" rel="noopener">List</a></b> as both source and destination, while <b>ArrayList</b> accepts <b><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Collection.html" target="_blank" rel="noopener">Collection</a></b> as the parameter, therefore more general.</p>
 </li>
 </ul>
 </div>

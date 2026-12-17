@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,9 +67,10 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0073</b><span>Oct 2013</span><span>Java, Collections</span></div>
 <h1>Efficient Counter in Java</h1>
 <p class="note">Originally published on programcreek.com in October 2013. It drew 14 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>HashMap.put() returns the previous value. Since Java 8, <code>map.merge(word, 1, Integer::sum)</code> is the idiomatic counter.</aside>
 <div class="body">
 <p>You may often need a counter to understand the frequency of something (e.g., words) from a database or text file. A counter can be easily implemented by using a HashMap in Java. This article compares different approaches to implement a counter. Finally, an efficient one will be concluded.</p>
-<p>UPDATE: Check out <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/01/java-8-counter/">Java 8 counter</a>, writing a counter is just 2 simple lines now.</p>
+<p>UPDATE:</p>
 <p><strong>1. The <em>Naive</em> Counter</strong></p>
 <p>Naively, it can be implemented as the following:</p>
 <pre><code class="language-java">String s = "one two three two three three";
@@ -125,7 +128,7 @@ for (String a : sArr) {
 }</code></pre>
 <p>This seems better because it does not require creating many Integer objects any longer. However, the search is still twice in each loop if a key exists.</p>
 <p><strong>3. The <em>Efficient</em> Counter</strong></p>
-<p>The HashMap.put(key, value) method returns the key's current value. This is useful, because we can use the reference of the old value to update the value without searching one more time!</p>
+<p>The HashMap.put(key, value) method returns the key's previous value. This is useful, because we can use the reference of the old value to update the value without searching one more time!</p>
 <pre><code class="language-java">HashMap&lt;String, MutableInteger&gt; efficientCounter = new HashMap&lt;String, MutableInteger&gt;();
 
 for (String a : sArr) {
@@ -203,7 +206,7 @@ for (int i = 0; i &lt; 1000000; i++)
 endTime = System.nanoTime();
 duration = endTime - startTime;
 System.out.println("Efficient Approach:  " + duration);</code></pre>
-<p>When you use a counter, you probably also need a function to sort the map by value. You can check out <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/04/frequently-used-methods-of-java-hashmap/" title="Frequently Used Methods of Java HashMap">the frequently used method of HashMap</a>.</p>
+<p>When you use a counter, you probably also need a function to sort the map by value.</p>
 <p><strong>5. Solutions from Keith</strong></p>
 <p>Added a couple tests:<br>
 1) Refactored "better approach" to just call get instead of containsKey. Usually, the elements you want are in the HashMap so that reduces from two searches to one.<br>
@@ -260,8 +263,7 @@ for (int i = 0; i &lt; NUM_ITERATIONS; i++) {
 <p><img src="../img/2013/10/efficient-counter.png" alt="efficient-counter" loading="lazy" onerror="lost(this)"></p>
 <p>The winner is the last one which uses int arrays.</p>
 <p>References:<br>
-1. <a href="http://blog.pengyifan.com/most-efficient-way-to-increment-a-map-value-in-java-only-search-the-key-once/">Most efficient way to increment a Map value in Java.</a><br>
-2. <a href="http://docs.oracle.com/javase/6/docs/api/java/util/HashMap.html#put(K, V)">HashMap.put()</a></p>
+2. <a href="https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html" target="_blank" rel="noopener">HashMap.put()</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="the-introduction-of-memory-leak-what-why-and-how.html"><span>← Previous in Java, Simply</span>The Introduction of Java Memory Leaks</a><a class="next" href="what-exactly-is-null-in-java.html"><span>Next in Java, Simply →</span>What exactly is null in Java?</a></nav>

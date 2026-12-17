@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0036</b><span>Dec 2012</span><span>Algorithms</span></div>
 <h1>LeetCode - Evaluate Reverse Polish Notation</h1>
 <p class="note">Originally published on programcreek.com in December 2012. It drew 37 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>The note about LeetCode rejecting switch on strings described 2012; LeetCode has long since moved to a modern JDK.</aside>
 <div class="body">
 <p>Evaluate the value of an arithmetic expression in Reverse Polish Notation. Valid operators are +, -, *, /. Each operand may be an integer or another expression. For example:</p>
 <pre><code class="language-plaintext">  ["2", "1", "+", "3", "*"] -&gt; ((2 + 1) * 3) -&gt; 9
@@ -114,7 +117,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 		return returnValue;
 	}
 }</code></pre>
-<p>The problem is that switch string statement is only available from JDK 1.7. Leetcode apparently use a JDK version below 1.7.</p>
+<p>The problem is that switch string statement is only available from JDK 1.7. Leetcode used a JDK version below 1.7 back then (2012); today both versions are accepted.</p>
 <p><strong>2. Accepted Solution</strong></p>
 <p>If you want to use switch statement, you can convert the above by using the following code which use the index of a string "+-*/".</p>
 <pre><code class="language-java">public class Solution {

@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,11 +67,12 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0071</b><span>Oct 2013</span><span>Java, Regular Expressions, Top 10</span></div>
 <h1>Top 10 Questions for Java Regular Expression</h1>
 <p class="note">Originally published on programcreek.com in October 2013. It drew 5 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Fixed the newline table (\n is Unix and macOS; \r alone was classic Mac OS) and the "2 or more spaces" regex.</aside>
 <div class="body">
 <p>This post summarizes the top questions asked about Java regular expressions. As they are most frequently asked, you may find that they are also very useful.</p>
 <p><strong id="1-how-to-extract-numbers-from-a-string">1. How to extract numbers from a string?</strong></p>
 <p>One common question of using regular expression is to extract all the numbers into an array of integers. </p>
-<p>In Java, <code>\d</code> means a range of digits (0-9). Using the predefined classes whenever possible will make your code easier to read and eliminate errors introduced by malformed character classes. Please refer to <a href="http://docs.oracle.com/javase/tutorial/essential/regex/pre_char_classes.html">Predefined character classes</a> for more details. Please note the first backslash <code>\</code> in <code>\d</code>. If you are using an escaped construct within a string literal, you must precede the backslash with another backslash for the string to compile. That's why we need to use <code>\\d</code>.</p>
+<p>In Java, <code>\d</code> means a range of digits (0-9). Using the predefined classes whenever possible will make your code easier to read and eliminate errors introduced by malformed character classes. Please refer to <a href="https://docs.oracle.com/javase/tutorial/essential/regex/pre_char_classes.html" target="_blank" rel="noopener">Predefined character classes</a> for more details. Please note the first backslash <code>\</code> in <code>\d</code>. If you are using an escaped construct within a string literal, you must precede the backslash with another backslash for the string to compile. That's why we need to use <code>\\d</code>.</p>
 <pre><code class="language-java">List&lt;Integer&gt; numbers = new LinkedList&lt;Integer&gt;();
 Pattern p = Pattern.compile("\\d+");
 Matcher m = p.matcher(str); 
@@ -78,21 +81,21 @@ while (m.find()) {
 }</code></pre>
 <p><strong id="2-how-to-split-java-string-by-newlines">2. How to split Java String by newlines?</strong></p>
 <p>There are at least three different ways to enter a new line character, dependent on the operating system you are working on. </p>
-<pre><code class="language-plaintext">\r represents CR (Carriage Return), which is used in Unix
-\n means LF (Line Feed), used in Mac OS
+<pre><code class="language-plaintext">\n means LF (Line Feed), used in Unix, Linux and macOS
+\r represents CR (Carriage Return), used alone in classic Mac OS (before OS X)
 \r\n means CR + LF, used in Windows</code></pre>
 <p>Therefore the most straightforward way to split string by new lines is</p>
-<pre><code class="language-java">String lines[] = String.split("\\r?\\n");</code></pre>
+<pre><code class="language-java">String lines[] = str.split("\\r?\\n");</code></pre>
 <p>But if you don't want empty lines, you can use, which is also my favourite way:</p>
-<pre><code class="language-java">String.split("[\\r\\n]+")</code></pre>
+<pre><code class="language-java">str.split("[\\r\\n]+")</code></pre>
 <p>A more robust way, which is really system independent, is as follows. But remember, you will still get empty lines if two newline characters are placed side by side.</p>
-<pre><code class="language-java">String.split(System.getProperty("line.separator"));</code></pre>
+<pre><code class="language-java">str.split(System.getProperty("line.separator"));</code></pre>
 <p><strong id="3-importance-of-patterncompile">3. Importance of Pattern.compile()</strong></p>
-<p>A regular expression, specified as a string, must first be compiled into an instance of <a href="http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html">Pattern</a> class. Pattern.<i>compile()</i> method is the only way to create a instance of object. A typical invocation sequence is thus</p>
+<p>A regular expression, specified as a string, must first be compiled into an instance of <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html" target="_blank" rel="noopener">Pattern</a> class. Pattern.<i>compile()</i> method is the only way to create a instance of object. A typical invocation sequence is thus</p>
 <pre><code class="language-java">Pattern p = Pattern.compile("a*b");
 Matcher matcher = p.matcher("aaaaab");
 assert matcher.matches() == true;</code></pre>
-<p>Essentially, <b>Pattern</b>.<i>compile()</i> is used to transform a regular expression into an Finite state machine (see <a href="http://www.amazon.com/Compilers-Principles-Techniques-Tools-Edition/dp/0321486811/ref=pd_sim_b_3">Compilers: Principles, Techniques, and Tools (2nd Edition)</a>). But all of the states involved in performing a match resides in the matcher. By this way, the <b>Pattern</b> <i>p</i> can be reused. And many matchers can share the same pattern.</p>
+<p>Essentially, <b>Pattern</b>.<i>compile()</i> But all of the states involved in performing a match resides in the matcher. By this way, the <b>Pattern</b> <i>p</i> can be reused. And many matchers can share the same pattern.</p>
 <pre><code class="language-java">Matcher anotherMatcher = p.matcher("aab");
 assert anotherMatcher.matches() == true;</code></pre>
 <p><b>Pattern</b>.<i>matches()</i> method is defined as a convenience for when a regular expression is used just once. This method still uses <i>compile()</i> to get the instance of a <b>Pattern</b> implicitly, and matches a string. Therefore,</p>
@@ -102,10 +105,10 @@ assert anotherMatcher.matches() == true;</code></pre>
 <p>In general, regular expression uses "\" to escape constructs, but it is painful to precede the backslash with another backslash for the Java string to compile. There is another way for users to pass string Literals to the <b>Pattern</b>, like "$5". Instead of writing <code>\\$5</code> or <code>[$]5</code>, we can type</p>
 <pre><code class="language-java">Pattern.quote("$5");</code></pre>
 <p><strong id="5-why-does-stringsplit-need-pipe-delimiter-to-be-escaped">5. Why does String.split() need pipe delimiter to be escaped?</strong></p>
-<p><b>String</b>.<i>split()</i> splits a string around matches of the given regular expression. Java expression supports special characters that affect the way a pattern is matched, which is called <a href="http://docs.oracle.com/javase/tutorial/essential/regex/literals.html"><i>metacharacter</i></a>. <code>|</code> is one metacharacter which is used to match a single regular expression out of several possible regular expressions. For example, <code>A|B</code> means either <code>A</code> or <code>B</code>. Please refer to <a href="http://www.regular-expressions.info/alternation.html">Alternation with The Vertical Bar or Pipe Symbol</a> for more details. Therefore, to use <code>|</code> as a literal, you need to escape it by adding <code>\</code> in front of it, like <code>\\|</code>.</p>
+<p><b>String</b>.<i>split()</i> splits a string around matches of the given regular expression. Java expression supports special characters that affect the way a pattern is matched, which is called <a href="https://docs.oracle.com/javase/tutorial/essential/regex/literals.html" target="_blank" rel="noopener"><i>metacharacter</i></a>. <code>|</code> is one metacharacter which is used to match a single regular expression out of several possible regular expressions. For example, <code>A|B</code> means either <code>A</code> or <code>B</code>. Please refer to <a href="https://www.regular-expressions.info/alternation.html" target="_blank" rel="noopener">Alternation with The Vertical Bar or Pipe Symbol</a> for more details. Therefore, to use <code>|</code> as a literal, you need to escape it by adding <code>\</code> in front of it, like <code>\\|</code>.</p>
 <p><strong id="6-how-can-we-match-awzxhzdk12nwzxhzdk13bwzxhzdk14nwzxhzdk15-with-java-regex">6. How can we match a<sup>n</sup>b<sup>n</sup> with Java regex?</strong></p>
 <p>This is the language of all non-empty strings consisting of some number of <code>a</code>'s followed by an equal number of <code>b</code>'s, like <code>ab</code>, <code>aabb</code>, and <code>aaabbb</code>. This language can be show to be context-free grammar S → aSb | ab, and therefore a non-regular language.</p>
-<p>However, Java regex implementations can recognize more than just regular languages. That is, they are not "regular" by formal language theory definition. Using <b>lookahead</b> and <b>self-reference matching</b> will achieve it. Here I will give the final regular expression first, then explain it a little bit. For a comprehensive explanation, I would refer you to read <a href="http://stackoverflow.com/questions/3644266/how-can-we-match-an-bn-with-java-regex">How can we match a^n b^n with Java regex</a>.</p>
+<p>However, Java regex implementations can recognize more than just regular languages. That is, they are not "regular" by formal language theory definition. Using <b>lookahead</b> and <b>self-reference matching</b> will achieve it. Here I will give the final regular expression first, then explain it a little bit. For a comprehensive explanation, I would refer you to read <a href="https://stackoverflow.com/questions/3644266/how-can-we-match-an-bn-with-java-regex" target="_blank" rel="noopener">How can we match a^n b^n with Java regex</a>.</p>
 <pre><code class="language-java">Pattern p = Pattern.compile("(?x)(?:a(?= a*(\\1?+b)))+\\1");
 // true
 System.out.println(p.matcher("aaabbb").matches());
@@ -123,7 +126,7 @@ System.out.println(p.matcher("caaabbb").matches());</code></pre>
 </ol>
 <p>By this way, the expression can count the number of <code>a</code>s and match if the number of <code>b</code>s followed by <code>a</code> is same.</p>
 <p><strong id="7-java-how-to-replace-2-or-more-spaces-with-single-space-in-string-and-delete-leading-spaces-only">7. How to replace 2 or more spaces with single space in string and delete leading spaces only?</strong></p>
-<p><b>String</b>.<i>replaceAll()</i> replaces each substring that matches the given regular expression with the given replacement. "2 or more spaces" can be expressed by regular expression <code>[ ]+</code>. Therefore, the following code will work. Note that, the solution won't ultimately remove all leading and trailing whitespaces. If you would like to have them deleted, you can use <b>String</b>.<i>trim()</i> in the pipeline.</p>
+<p><b>String</b>.<i>replaceAll()</i> replaces each substring that matches the given regular expression with the given replacement. "2 or more spaces" can be expressed by the regular expression <code>" {2,}"</code>; <code>[ ]+</code> or <code>\s+</code> matches one or more. Therefore, the following code will work. Note that, the solution won't ultimately remove all leading and trailing whitespaces. If you would like to have them deleted, you can use <b>String</b>.<i>trim()</i> in the pipeline.</p>
 <pre><code class="language-java">String line = "  aa bbbbb   ccc     d  ";
 // " aa bbbbb ccc d "
 System.out.println(line.replaceAll("[\\s]+", " "));</code></pre>
@@ -152,7 +155,7 @@ public static boolean prime(int n) {
 }</code></pre>
 <p>The function first generates <i>n</i> number of characters and tries to see if that string matches <code>.?|(..+?)\\1+</code>. If it is prime, the expression will return <i>false</i> and the <code>!</code> will reverse the result.</p>
 <p>The first part <code>.?</code> just tries to make sure 1 is not primer. The magic part is the second part where backreference is used. <code>(..+?)\\1+</code> first try to matches <i>n</i> length of characters, then repeat it several times by <code>\\1+</code>.</p>
-<p>By definition, <a href="http://en.wikipedia.org/wiki/Prime_number">a prime number</a> is a natural number greater than 1 that has no positive divisors other than 1 and itself. That means if <i>a=n*m</i> then <i>a</i> is not a prime. <i>n*m</i> can be further explained "repeat <i>n</i> <i>m</i> times", and that is exactly what the regular expression does: matches <i>n</i> length of characters by using <code>(..+?)</code>, then repeat it <i>m</i> times by using <code>\\1+</code>. Therefore, if the pattern matches, the number is not prime, otherwise it is. Remind that <code>!</code> will reverse the result.</p>
+<p>By definition, <a href="https://en.wikipedia.org/wiki/Prime_number" target="_blank" rel="noopener">a prime number</a> is a natural number greater than 1 that has no positive divisors other than 1 and itself. That means if <i>a=n*m</i> then <i>a</i> is not a prime. <i>n*m</i> can be further explained "repeat <i>n</i> <i>m</i> times", and that is exactly what the regular expression does: matches <i>n</i> length of characters by using <code>(..+?)</code>, then repeat it <i>m</i> times by using <code>\\1+</code>. Therefore, if the pattern matches, the number is not prime, otherwise it is. Remind that <code>!</code> will reverse the result.</p>
 <p><strong id="9-how-to-split-a-comma-separated-string-but-ignoring-commas-in-quotes">9. How to split a comma-separated string but ignoring commas in quotes?</strong></p>
 <p>You have reached the point where regular expressions break down. It is better and more neat to write a simple splitter, and handles special cases as you wish.</p>
 <p>Alternative, you can mimic the operation of finite state machine, by using a switch statement or if-else. Attached is a snippet of code.</p>
@@ -188,7 +191,7 @@ private static List&lt;String&gt; splitComma(String str) {
   return toks;
 }</code></pre>
 <p><strong>10. How to use <em>backreferences</em> in Java Regular Expressions</strong></p>
-<p><a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/08/backreferences-in-java-regular-expressions/" title="Backreferences in Java Regular Expressions">Backreferences</a> is another useful feature in Java regular expression.</p>
+<p>Backreferences is another useful feature in Java regular expression.</p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="top-10-questions-about-java-exceptions.html"><span>← Previous in Java, Simply</span>Top 10 Questions about Java Exceptions</a><a class="next" href="the-introduction-of-memory-leak-what-why-and-how.html"><span>Next in Java, Simply →</span>The Introduction of Java Memory Leaks</a></nav>

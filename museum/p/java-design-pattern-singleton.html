@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0011</b><span>Jul 2011</span><span>Design Patterns Stories</span></div>
 <h1>Java Design Pattern: Singleton</h1>
 <p class="note">Originally published on programcreek.com in July 2011. It drew 10 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>The lazy version was not thread-safe: two threads could both see null and create two presidents. The method is now synchronized. Also, the example pings a host rather than reading a webpage.</aside>
 <div class="body">
 <p>Singleton pattern is one of the most commonly used patterns in Java. It is used to control the number of objects created by preventing external instantiation and modification. This concept can be generalized to systems that operate more efficiently when only one object exists, or that restrict the instantiation to a certain number of objects, such as:</p>
 <ol>
@@ -93,7 +96,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 
 	private AmericaPresident() {}
 
-	public static AmericaPresident getPresident() {
+	public static synchronized AmericaPresident getPresident() {
 		if (thePresident == null) {
 			thePresident = new AmericaPresident();
 		}
@@ -113,7 +116,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 	
 	//... 
 }</code></pre>
-<p>Here is a simple example of using <code>getRunTime()</code>. It reads a webpage on a Windows system.</p>
+<p>Here is a simple example of using <code>getRunTime()</code>. It pings a host on a Windows system.</p>
 <pre><code class="language-java">Process p = Runtime.getRuntime().exec(
 		"C:/windows/system32/ping.exe programcreek.com");
 //get process input stream and put it to buffered reader
@@ -138,7 +141,7 @@ Ping statistics for 198.71.49.96:
 Approximate round trip times in milli-seconds:
     Minimum = 52ms, Maximum = 53ms, Average = 52ms</code></pre>
 <p><strong>Another Implementation of Singleton Pattern</strong></p>
-<p>As private constructor doesn't protect from instantiation via reflection, Joshua Bloch (Effective Java) proposes a better implementation of Singleton. If you are not familiar with Enum, <a href="http://docs.oracle.com/javase/tutorial/java/javaOO/enum.html">here</a> is a good example from Oracle.</p>
+<p>As private constructor doesn't protect from instantiation via reflection, Joshua Bloch (Effective Java) proposes a better implementation of Singleton. If you are not familiar with Enum, <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html" target="_blank" rel="noopener">here</a> is a good example from Oracle.</p>
 <pre><code class="language-java">public enum AmericaPresident{
 	INSTANCE;
 	

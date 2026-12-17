@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0081</b><span>Jan 2014</span><span>Machine Learning</span></div>
 <h1>Use K-Nearest Neighbors (KNN) Classifier in Java</h1>
 <p class="note">Originally published on programcreek.com in January 2014. It drew 7 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>KNN sorts the distances in ascending order (nearest first), not descending.</aside>
 <div class="body">
 <p><strong>Case Study</strong></p>
 <p>Image you have a blog which contains a lot of nice articles. You put ads at the top of each article and hope to gain some revenue. After a while and from your report, you see that some posts generate revenue and some do not. Assuming that whether an article generates revenue or not depends on how many pictures and text paragraphs in it.</p>
@@ -73,7 +76,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <p>we can plot them in the figure below.</p>
 <p><img src="../img/2014/01/knn.png" alt="knn" loading="lazy" onerror="lost(this)"></p>
 <p><strong>How K-Nearest Neighbors (KNN) algorithm works?</strong></p>
-<p>When a new article is written, we don't have its data from report. If we want to know whether the new article can generate revenue, we can 1) computer the distances between the new article and each of the 6 existing articles, 2) sort the distances in descending order, 3) take the majority vote of k. This is the basic idea of KNN.</p>
+<p>When a new article is written, we don't have its data from report. If we want to know whether the new article can generate revenue, we can 1) compute the distances between the new article and each of the 6 existing articles, 2) sort the distances in ascending order, 3) take the majority vote of k. This is the basic idea of KNN.</p>
 <p>Now let's guess a new article, which contains 13 pictures and 1 paragraph, can make revenue or not. By visualizing this point in the figure, we can guess it will make profit. But we will do it in Java.</p>
 <p><strong>Java Solution</strong></p>
 <p>kNN is also provided by Weka as a class "IBk". IBk implements kNN. It uses normalized distances for all attributes so that attributes on different scales have the same impact on the distance function. It may return more than k neighbors if there are ties in the distance. Neighbors are voted to form the final classification.</p>

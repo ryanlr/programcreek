@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,15 +67,14 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0100</b><span>Jul 2017</span><span>Deep Learning</span></div>
 <h1>Build an AI Programmer using Recurrent Neural Network (1)</h1>
 <p class="note">Originally published on programcreek.com in July 2017. It drew 5 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>np.bool was removed in NumPy 1.24, so it is now plain bool. With current versions, import Keras from tensorflow.keras.</aside>
 <div class="body">
 <p>Recurrent Neural Networks (RNNs) are gaining a lot of attention in recent years because it has shown great promise in many natural language processing tasks. Despite their popularity, there are a limited number of tutorials which explain how to implement a simple and interesting application using the state-of-art tools. In this series, we will use a recurrent neural network to train an AI programmer, which can write Java code like a real programmer (hopefully). The following will be covered:</p>
-<p>1. Building a simple AI programmer (this post) <br>
-2. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2017/07/build-an-ai-programmer-using-recurrent-neural-network-2/">Improving the AI programmer - Using tokens</a><br>
-3. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2017/07/build-an-ai-programmer-using-recurrent-neural-network-3/">Improving the AI programmer - Using different network structures</a></p>
-<p>This post shows the steps to construct an LSTM neural network and use it to generate Java code. If you follow the post, running the code is just one click away. (But as the first step, you will need to set up the development environment for deep learning. You can follow this post (<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2017/01/set-up-development-environment-for-deep-learning/">http://www.programcreek.com/2017/01/set-up-development-environment-for-deep-learning/</a>) which shows the best and simplest way to set up the working environment.</p>
+<p>1. Building a simple AI programmer (this post)</p>
+<p>This post shows the steps to construct an LSTM neural network and use it to generate Java code. If you follow the post, running the code is just one click away. (But as the first step, you will need to set up the development environment for deep learning. You can follow this post (http://www.programcreek.com/2017/01/set-up-development-environment-for-deep-learning/) which shows the best and simplest way to set up the working environment.</p>
 <p>The goal of this series is providing an entry point for deep learning. Building a deep learning model is like painting an oil painting. You can keep improving the model as soon as you start and get your first model working.</p>
 <p><strong>1. Getting the training raw data</strong></p>
-<p>I'm using the source code of JDK as the training data. It is available <a href="https://github.com/frohoff/jdk8u-jdk">here</a>. We are building a sequence-to-sequence prediction model and the input sequence is character sequence.  Each .java file is scanned and aggregated into one file called "jdk-chars.txt". In addition, comments are ignored, because we want the AI programmer to learn how to code. Comments make the data noisy. (check out <a href="https://stackoverflow.com/questions/24323383/remove-all-comments-in-java-files">this post</a> to see how to remove comments.) For your convenience, the aggregated file is included in the GitHub repository of this project. You can find the link at the end of this post.</p>
+<p>I'm using the source code of JDK as the training data. We are building a sequence-to-sequence prediction model and the input sequence is character sequence.  Each .java file is scanned and aggregated into one file called "jdk-chars.txt". In addition, comments are ignored, because we want the AI programmer to learn how to code. Comments make the data noisy. (check out <a href="https://stackoverflow.com/questions/24323383/remove-all-comments-in-java-files" target="_blank" rel="noopener">this post</a> to see how to remove comments.) For your convenience, the aggregated file is included in the GitHub repository of this project. You can find the link at the end of this post.</p>
 <p>The following code reads the jdk-chars.txt and slice it to fit the hardware capability of my desktop. In my case, I only used 20% of the code as shown in the code.</p>
 <pre><code class="language-python">path = "./jdk-chars.txt"
 text = open(path).read()
@@ -115,8 +116,8 @@ print('# of training samples:', len(sequences))</code></pre>
 <p><strong>4. Vectorizing training data </strong></p>
 <p>Once the training data is prepared, it needs to be converted to vectors. As we have prepared <i>char_indices</i> and <i>indices_char</i> in the second step, the following code can easily convert our training data to vectors with one-hot encoding. For example, the character with index 11 would be the vector of all 0's and a 1 at position 11.</p>
 <pre><code class="language-python">print('Vectorize training data')
-X = np.zeros((len(sequences), NUM_INPUT_CHARS, len(chars)), dtype=np.bool)
-y = np.zeros((len(sequences), len(chars)), dtype=np.bool)
+X = np.zeros((len(sequences), NUM_INPUT_CHARS, len(chars)), dtype=bool)
+y = np.zeros((len(sequences), len(chars)), dtype=bool)
 for i, sequence in enumerate(sequences):
     for t, char in enumerate(sequence):
         X[i, t, char_indices[char]] = 1
@@ -134,7 +135,7 @@ model.compile(loss='categorical_crossentropy', optimizer=optimizer)
 print(model.summary())</code></pre>
 <p>The final Dense() layer is meant to be an output layer with softmax activation, allowing for len(chars) -way classification of the input vectors. During training, back-propagation-through-time starts at the output layer, so it serves an important purpose with the chosen optimizer=rmsprop. LSTM is note meant to be an output layer in Keras.</p>
 <p>Optimizer is the optimization function. If you do not know this term, you may be familiar with the commonly used optimization function in logistic regression - stochastic gradient descent. It is a similar thing.</p>
-<p>The last line specifies the cost function. In this case, we use 'categorical_crossentropy'. You may check out <a href="https://jamesmccaffrey.wordpress.com/2013/11/05/why-you-should-use-cross-entropy-error-instead-of-classification-error-or-mean-squared-error-for-neural-network-classifier-training/">this nice post</a> to understand why crossentropy is better than mean squared error (MSE) in this case.</p>
+<p>The last line specifies the cost function. In this case, we use 'categorical_crossentropy'.</p>
 <p><strong>6. Training model and generating Java code</strong></p>
 <p>The sample function is used to sample an index from a probability array. For example, given preds=[0.5,0.2,0.3] and a default temperature, the function would return index 0 with probability 0.5, 1 with probability 0.2, or 2 with probability 0.3. It is used to avoid generating the same sequence over and over again. We want to see some different code sequences the AI Programmer can code.</p>
 <pre><code class="language-python">def sample(preds, temperature=1.0):
@@ -205,12 +206,11 @@ private byte[] is(-notren} fig ist[(i = 0)
 molInd);
 if (end &lt; = mame") inie = torindLotingenFiols.INFGNTR_FIELD_(ne</code></pre>
 <p>The code generated does not make much sense, not even compile. But we can still see that LSTM captures some words and syntax. For example, "void fam();". You can also take a look at the code generated in the earlier iterations. They make less sense.</p>
-<p>If you tune the parameters (such as NUM_INPUT_CHARS and STEP) and train longer, you may get better results. Feel free to try. I was running out of time and wanted to publish this post. More importantly, I know a better way to do this job which is shown in <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2017/07/build-an-ai-programmer-using-recurrent-neural-network-2/">the next post</a>.</p>
+<p>If you tune the parameters (such as NUM_INPUT_CHARS and STEP) and train longer, you may get better results. Feel free to try. I was running out of time and wanted to publish this post.</p>
 <p><strong>8. What's Next?</strong></p>
 <p>In this post, I used characters sequences as input to train the model and the model predicts a character sequence. Other than turning the parameters of the basic LSTM neural network, we can also use tokens instead of characters and use different network structures. We will explore those in the next posts.</p>
 <p><strong>Source Code</strong></p>
-<p>1) The source code of this post is lstm_ai_coder_chars.py which is located at <a href="https://github.com/ryanlr/RNN-AI-Programmer">https://github.com/ryanlr/RNN-AI-Programmer</a><br>
-2) The code is modified based on the Keras example lstm_text_generation.py which is available here <a href="https://github.com/fchollet/keras/tree/master/examples">https://github.com/fchollet/keras/tree/master/examples</a>.</p>
+<p>1) The source code of this post is lstm_ai_coder_chars.py which is located at <a href="https://github.com/ryanlr/RNN-AI-Programmer" target="_blank" rel="noopener">https://github.com/ryanlr/RNN-AI-Programmer</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="neural-network-backpropagation-derivation.html"><span>← Previous in The AI Programmer</span>Neural Network Backpropagation Derivation</a></nav>

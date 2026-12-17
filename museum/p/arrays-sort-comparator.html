@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0074</b><span>Nov 2013</span><span>Algorithms, Basics, Generics</span></div>
 <h1>Deep Understanding of Arrays.sort()</h1>
 <p class="note">Originally published on programcreek.com in November 2013. It drew 5 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Since Java 7, Arrays.sort for objects uses TimSort, a merge sort hybrid.</aside>
 <div class="body">
 <p>Arrays.sort(T[], Comparator &lt; ? super T > c) is a method for sorting user-defined object array. The official Java Doc briefly describe what it does, but not much for deep understanding. In this post, I will walk though the key information for deeper understanding of this method.</p>
 <p><strong>1. How to Use Arrays.sort(): A Simple Example</strong></p>
@@ -112,7 +115,7 @@ public class ArraySort {
 <pre><code class="language-plaintext">2 1 3
 1 2 3</code></pre>
 <p><strong>2. The Strategy Pattern Used in Arrays.sort()</strong></p>
-<p>As this is a perfect example of <a href="a-java-example-of-strategy-design-pattern.html" title="Java Design Pattern: Strategy">Strategy pattern</a>, it is worth to mention here why strategy pattern is good for this situation. In brief, Strategy pattern enables different algorithms get selected at run-time. In this case, by passing different Comparator, different algorithms can get selected. Based on the example above and now assuming you have another Comparator which compares Dogs by weight instead of by size, you can simply create a new Comparator like the following.</p>
+<p>As this is a perfect example of <a href="a-java-example-of-strategy-design-pattern.html">Strategy pattern</a>, it is worth to mention here why strategy pattern is good for this situation. In brief, Strategy pattern enables different algorithms get selected at run-time. In this case, by passing different Comparator, different algorithms can get selected. Based on the example above and now assuming you have another Comparator which compares Dogs by weight instead of by size, you can simply create a new Comparator like the following.</p>
 <pre><code class="language-java">class Dog{
 	int size;
 	int weight;
@@ -240,11 +243,11 @@ size=1 size=2 size=3 </code></pre>
 <ol>
 <li>generic - super</li>
 <li>strategy pattern</li>
-<li>merge sort - nlog(n) time complexity</li>
+<li>TimSort (a merge sort hybrid, since Java 7) - n log(n) time complexity</li>
 <li>Java.util.Collections#sort(List &lt; T > list, Comparator &lt; ? super T > c) has similar idea with Arrays.sort.</li>
 </ol>
 <p>References:<br>
-1. <a href="http://docs.oracle.com/javase/6/docs/api/java/util/Arrays.html#sort(T[], java.util.Comparator)">Arrays.sort(T[], java.util.Comparator)</a></p>
+1. <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Arrays.html" target="_blank" rel="noopener">Arrays.sort(T[], java.util.Comparator)</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="leetcode-lru-cache-java.html"><span>← Previous in The Interview Hall</span>LeetCode - LRU Cache (Java)</a><a class="next" href="leetcode-solution-of-longest-palindromic-substring-java.html"><span>Next in The Interview Hall →</span>Leetcode - Longest Palindromic Substring (Java)</a></nav>

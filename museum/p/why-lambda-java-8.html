@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,9 +67,10 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0079</b><span>Jan 2014</span><span>Java 8, Java</span></div>
 <h1>Why do we need Lambda in Java?</h1>
 <p class="note">Originally published on programcreek.com in January 2014. It drew 4 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>The code subtracted weights while the text described Integer.compare (subtraction can overflow); the code now matches the text.</aside>
 <div class="body">
 <p><img src="../img/2014/01/why-lambda2-730x320.png" alt="why lambda" loading="lazy" onerror="lost(this)"></p>
-<p>A lambda expression is a block of code that can be passed around to execute. It is a common feature for some programming languages, such as Lisp, Python, Scala, etc. But before Java 8, we can not do the same in Java. If we want a block of code to be executed, we need to create an object and pass the object around, such as using <a href="a-java-example-of-strategy-design-pattern.html" title="Java Design Pattern: Strategy">the strategy design pattern</a>. From Java 8, lambda expressions enable us to treat functionality as method argument and pass a block of code around. Lambda expressions in Java 8 are very powerful and therefore very compelling. In this post, I will use a simple example to introduce functional programming in Java 8. This is a part of <a href="https://web.archive.org/web/2017/https://www.programcreek.com/simple-java-8-lambdas/">the series of Java 8 lambdas</a>.</p>
+<p>A lambda expression is a block of code that can be passed around to execute. It is a common feature for some programming languages, such as Lisp, Python, Scala, etc. But before Java 8, we can not do the same in Java. If we want a block of code to be executed, we need to create an object and pass the object around, such as using <a href="a-java-example-of-strategy-design-pattern.html">the strategy design pattern</a>. From Java 8, lambda expressions enable us to treat functionality as method argument and pass a block of code around. Lambda expressions in Java 8 are very powerful and therefore very compelling. In this post, I will use a simple example to introduce functional programming in Java 8. This is a part of the series of Java 8 lambdas.</p>
 <p><strong>1. Sorting Before Java 8</strong></p>
 <p>The following example shows how to use a comparator to sort an array of self-defined objects.</p>
 <p>This is the dog class that need to be sorted.</p>
@@ -89,7 +92,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 
 	//setters and getters ... 
 }</code></pre>
-<p>To sort an array of dogs, we can use <code>Arrays.sort(...)</code>. The second parameter is a comparator. So we need to defined a comparator. This is a typical example of <a href="arrays-sort-comparator.html" target="_blank">strategy pattern</a>.</p>
+<p>To sort an array of dogs, we can use <code>Arrays.sort(...)</code>. The second parameter is a comparator. So we need to defined a comparator. This is a typical example of <a href="arrays-sort-comparator.html">strategy pattern</a>.</p>
 <pre><code class="language-java">import java.util.Arrays;
 import java.util.Comparator;
 import java.util.stream.Stream;
@@ -122,7 +125,7 @@ public class ArraysSort {
 }</code></pre>
 <p><strong>2. Sorting with Java 8 Lambdas Expression</strong></p>
 <p>In Java 8, we can do sorting in one simple line of code like this:</p>
-<pre><code class="language-java">Arrays.sort(dogArray, (Dog m, Dog n) -&gt; m.getWeight() - n.getWeight());
+<pre><code class="language-java">Arrays.sort(dogArray, (Dog m, Dog n) -&gt; Integer.compare(m.getWeight(), n.getWeight()));
 printDogs(dogArray);</code></pre>
 <p><code>(Dog m, Dog n) -&gt; Integer.compare(m.getWeight(), n.getWeight())</code> is a lambda expression. It is converted to an object of Comparator behind the scene. For now let's simply consider the lambda expression as a function. How lambda expressions are converted to objects of functional interfaces is a more complicated story.</p>
 <p><strong>3. Syntax of Lambda Expression</strong></p>
@@ -132,7 +135,7 @@ printDogs(dogArray);</code></pre>
 <li>The arrow token  <code>-&gt;</code> </li>
 <li>A body, which consists of a single expression or a statement block. In this case, it is one single expression - <code>Integer.compare(m.getWeight(), n.getWeight())</code></li>
 </ol>
-<p>We can also write the lambda expression in <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2014/01/5-different-syntax-of-lambda-expression/">other different ways</a>.</p>
+<p>We can also write the lambda expression in other different ways.</p>
 <p><strong>4. Stream API</strong></p>
 <p>When we motivate why functional programming is so powerful in Java 8, the Stream API should be emphasized. A stream in Java 8 is a sequence of elements supporting sequential and parallel aggregate operations. By using streams, we can simply pass a block of code to the stream and apply the function to each element in the stream.</p>
 <p>To sort the dog array above, we can also utilize the Stream API:</p>

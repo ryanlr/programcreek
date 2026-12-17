@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0042</b><span>Dec 2012</span><span>Java Projects</span></div>
 <h1>How to make a Web crawler using Java?</h1>
 <p class="note">Originally published on programcreek.com in December 2012. It drew 87 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Fixed three bugs. The crawler always downloaded the home page instead of the current URL, so it never crawled anything else. The lookup query was built by string concatenation (SQL injection, and it breaks on quotes). And finalize() used || where it needed &&.</aside>
 <div class="body">
 <p>There are a lot of useful information on the Internet. How can we automatically get those information? - Yes, Web Crawler.</p>
 <p>This post shows how to make a simple Web crawler prototype using Java. Making a Web crawler is not as difficult as it sounds. Just follow the guide and you will quickly get there in 1 hour or less, and then enjoy the huge amount of information that it can get for you. As this is only a prototype, you need spend more time to customize it for your needs.</p>
@@ -73,18 +76,18 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <li>Basic Java programming</li>
 <li>A little bit about SQL and MySQL Database. </li>
 </ul>
-<p>If you don't want to use a database, you can <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2009/11/how-to-write-a-java-crawler/" title="How to write a crawler by using Java?">use a file to track the crawling history</a>.</p>
+<p>If you don't want to use a database, you can use a file to track the crawling history.</p>
 <p><strong>1. The goal </strong></p>
 <p>In this tutorial, the goal is as the following:</p>
 <blockquote>Given a school root URL, e.g., "mit.edu", return all pages that contains a string "research" from this school</blockquote>
 <p>A typical crawler works in the following steps:</p>
 <ol>
-<li>Parse the root web page ("mit.edu"), and get all links from this page. To access each URL and parse HTML page, I will use <a href="http://jsoup.org/">JSoup</a> which is a convenient web page parser written in Java.</li>
+<li>Parse the root web page ("mit.edu"), and get all links from this page. To access each URL and parse HTML page, I will use <a href="https://jsoup.org/" target="_blank" rel="noopener">JSoup</a> which is a convenient web page parser written in Java.</li>
 <li>Using the URLs that retrieved from step 1, and parse those URLs</li>
 <li>When doing the above steps, we need to track which page has been processed before, so that each web page only get processed once. This is the reason why we need a database.</li>
 </ol>
 <p><strong>2. Set up MySQL database </strong></p>
-<p>If you are using Ubuntu, you can following <a href="https://help.ubuntu.com/community/ApacheMySQLPHP">this guide</a> to install Apache, MySQL, PHP, and phpMyAdmin.</p>
+<p>If you are using Ubuntu, you can following this guide to install Apache, MySQL, PHP, and phpMyAdmin.</p>
 <p>If you are using Windows, you can simply use WampServer. You can simple download it from wampserver.com and install it in a minute and good to go for next step.</p>
 <p>I will use phpMyAdmin to manipulate MySQL database. It is simply a GUI interface for using MySQL. It is totally fine if you any other tools or use no GUI tools.</p>
 <p><strong>3. Create a database and a table </strong></p>
@@ -135,7 +138,7 @@ public class DB {
  
 	@Override
 	protected void finalize() throws Throwable {
-		if (conn != null || !conn.isClosed()) {
+		if (conn != null &amp;&amp; !conn.isClosed()) {
 			conn.close();
 		}
 	}
@@ -162,8 +165,10 @@ public class Main {
  
 	public static void processPage(String URL) throws SQLException, IOException{
 		//check if the given URL is already in database
-		String sql = "select * from Record where URL = '"+URL+"'";
-		ResultSet rs = db.runSql(sql);
+		PreparedStatement check = db.conn.prepareStatement("select * from Record where URL = ?");
+		check.setString(1, URL);
+		ResultSet rs = check.executeQuery();
+		String sql;
 		if(rs.next()){
  
 		}else{
@@ -174,7 +179,7 @@ public class Main {
 			stmt.execute();
  
 			//get useful information
-			Document doc = Jsoup.connect("http://www.mit.edu/").get();
+			Document doc = Jsoup.connect(URL).get();
  
 			if(doc.text().contains("research")){
 				System.out.println(URL);
@@ -193,8 +198,7 @@ public class Main {
 <p>The output is the following when I run the code on May 26 2014.</p>
 <p><img src="../img/2012/12/web-crawler-java-result1.jpg" alt="web-crawler-java-result" loading="lazy" onerror="lost(this)"></p>
 <p>Links:<br>
-<a href="https://web.archive.org/web/2017/https://www.programcreek.com/wp-content/uploads/2012/12/JavaCrawler.zip">Java Crawler Source Code Download</a><br>
-<a href="https://github.com/ryanlr/JavaWebCrawler">Java Crawler on GitHub</a></p>
+<a href="https://github.com/ryanlr/JavaWebCrawler" target="_blank" rel="noopener">Java Crawler on GitHub</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="top-100-java-developers-blogs.html"><span>← Previous in Java, Simply</span>100 High-Quality Java Developers&#x27; Blogs</a><a class="next" href="when-and-how-a-java-class-is-loaded-and-initialized.html"><span>Next in Java, Simply →</span>When and how a Java class is loaded and initialized?</a></nav>

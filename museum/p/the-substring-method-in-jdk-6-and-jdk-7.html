@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0067</b><span>Sep 2013</span><span>Basics</span></div>
 <h1>The substring() Method in JDK 6 and JDK 7</h1>
 <p class="note">Originally published on programcreek.com in September 2013. It drew 26 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Fixed the workaround snippet, which passed the string itself as an index, and noted that the change landed in JDK 7 update 6.</aside>
 <div class="body">
 <p>The implementation of the <code>substring(int beginIndex, int endIndex)</code> method in JDK 6 is different from JDK 7. This post explains the differences. For simplicity reasons, the <code>substring()</code> method represents the <code>substring(int beginIndex, int endIndex)</code> method in this post.</p>
 <p><strong>1. What substring() does?</strong></p>
@@ -96,9 +99,9 @@ public String substring(int beginIndex, int endIndex) {
 }</code></pre>
 <p><strong>4. A problem caused by substring() in JDK 6</strong></p>
 <p>If you have a VERY long string, but you only need a small part each time by using substring(). This will cause a performance problem since you need only a small part, you keep the whole thing. For JDK 6, the solution is using the following, which will make it point to a real substring:</p>
-<pre><code class="language-java">x = x.substring(x, y) + ""</code></pre>
+<pre><code class="language-java">x = x.substring(begin, end) + ""</code></pre>
 <p><strong>5. substring() in JDK 7</strong></p>
-<p>This is improved in JDK 7. In JDK 7, the substring() method actually create a new array in the heap.</p>
+<p>This is improved in JDK 7 (from update 6). In JDK 7, the substring() method actually create a new array in the heap.</p>
 <p><img src="../img/2013/09/string-substring-jdk71-650x389.jpeg" alt="string-substring-jdk7" loading="lazy" onerror="lost(this)"></p>
 <pre><code class="language-java">//JDK 7
 public String(char value[], int offset, int count) {
@@ -112,9 +115,7 @@ public String substring(int beginIndex, int endIndex) {
 	return new String(value, beginIndex, subLen);
 }</code></pre>
 <p><a href="top-10-faqs-of-java-strings.html">Top 10 questions about Java String</a>.</p>
-<p>References: <br>
-1. <a href="http://www.javaadvent.com/2012/12/changes-to-stringsubstring-in-java-7.html">Changes to substring</a><br>
-2. <a href="http://nextmovesoftware.com/blog/2013/07/05/java-6-vs-java-7-when-implementation-matters/">Java 6 vs Java 7 when implementation matters</a></p>
+<p>References:</p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="top-10-questions-for-java-collections.html"><span>← Previous in Java, Simply</span>Top 10 questions about Java Collections</a><a class="next" href="top-9-questions-for-java-map.html"><span>Next in Java, Simply →</span>Top 9 questions about Java Maps</a></nav>

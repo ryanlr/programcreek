@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0006</b><span>Feb 2009</span><span>Basics</span></div>
 <h1>Overriding vs. Overloading in Java</h1>
 <p class="note">Originally published on programcreek.com in February 2009. It drew 24 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Typo fix.</aside>
 <div class="body">
 <p><img src="../img/2009/02/overloading-vs-overriding.png" alt="overloading-vs-overriding" loading="lazy" onerror="lost(this)"></p>
 <p>Overriding and Overloading are two very important concepts in Java. They are confusing for Java novice programmers. This post illustrates their differences by using two simple examples.</p>
@@ -101,7 +104,7 @@ public class OverridingTest{
 }</code></pre>
 <p>Output:</p>
 <pre><code class="language-plaintext">bowl</code></pre>
-<p>In the example above, the <code>dog</code> variable is declared to be a <code>Dog</code>. During compile time, the compiler checks if the <code>Dog</code> class has the <code>bark()</code> method. As long as the <code>Dog</code> class has the <code>bark()</code> method, the code compilers. At run-time, a <code>Hound</code> is created and assigned to <code>dog</code>. The JVM knows that <code>dog</code> is referring to the object of <code>Hound</code>, so it calls the <code>bark()</code> method of <code>Hound</code>. This is called Dynamic Polymorphism.</p>
+<p>In the example above, the <code>dog</code> variable is declared to be a <code>Dog</code>. During compile time, the compiler checks if the <code>Dog</code> class has the <code>bark()</code> method. As long as the <code>Dog</code> class has the <code>bark()</code> method, the code compiles. At run-time, a <code>Hound</code> is created and assigned to <code>dog</code>. The JVM knows that <code>dog</code> is referring to the object of <code>Hound</code>, so it calls the <code>bark()</code> method of <code>Hound</code>. This is called Dynamic Polymorphism.</p>
 <p><strong>4. An Example of Overloading</strong></p>
 <pre><code class="language-java">class Dog{
     public void bark(){
@@ -116,7 +119,7 @@ public class OverridingTest{
 }</code></pre>
 <p>In this overloading example, the two <code>bark</code> method can be invoked by using different parameters. Compiler know they are different because they have different method signature (method name and method parameter list).</p>
 <p>References:<br>
-1) <a href="http://docs.oracle.com/javase/tutorial/java/javaOO/methods.html">Defining Method</a>. This tutorial is from Oracle, it explains the components of a method and which of them are used by compiler to differentiate methods.</p>
+1) <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html" target="_blank" rel="noopener">Defining Method</a>. This tutorial is from Oracle, it explains the components of a method and which of them are used by compiler to differentiate methods.</p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="diagram-for-hierarchy-of-exception-classes.html"><span>← Previous in Java, Simply</span>Diagram of Exception Hierarchy</a><a class="next" href="java-equals-and-hashcode-contract.html"><span>Next in Java, Simply →</span>Java equals() and hashCode() Contract</a></nav>

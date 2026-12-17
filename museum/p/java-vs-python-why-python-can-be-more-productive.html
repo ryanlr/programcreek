@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,10 +67,10 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0026</b><span>Apr 2012</span><span>Python, Versus</span></div>
 <h1>Java vs. Python (1): Simple Code Examples</h1>
 <p class="note">Originally published on programcreek.com in April 2012. It drew 96 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>The Python examples were written in Python 2. The print statements are updated to Python 3.</aside>
 <div class="body">
 <p>Some developers have claimed that Python is more productive than Java. It is dangerous to make such a claim, because it may take several days to prove that thoroughly. From a high level view, Java is statically typed, which means all variable names have to be explicitly declared. In contrast, Python is dynamically typed, which means declaration is not required. There is a huge debate between dynamic typing and static typing in programming languages. This post does not talk about that. However, one point should be agreed - Python is an interpreted language with elegant syntax and that makes it a very good option for scripting and rapid application development in many areas.</p>
 <p>In this comparison, I will try to cover some basic language components, such as string, control flow, class, inheritance, file i/o, etc. All of them will be compared by using side-by-side examples. I hope this can provide java programmers a general idea of how Python and Java do the same thing differently. By a glance of the code below, we can easily realize that Python code is much shorter, even though some Java "class shell" (In Java everything starts with a class definition) is not listed. This might be one reason why Python can be more productive.</p>
-<p>You may also check out <a href="https://web.archive.org/web/2017/https://www.programcreek.com/python/index/module/list">the most popular python libraries and code examples</a>.</p>
 <p><strong>1. Hello World </strong><br>
 Start with the simplest program. Java needs a lot of words for printing just a string. This is the first example showing Python is more concise.</p>
 <table width=100%>
@@ -85,7 +87,7 @@ Start with the simplest program. Java needs a lot of words for printing just a s
 }</code></pre>
 </td>
 <td valign=top>
-<pre><code class="language-python">print "hello world";</code></pre>
+<pre><code class="language-python">print("hello world")</code></pre>
 </td>
 </tr>
 </table>
@@ -102,7 +104,7 @@ Start with the simplest program. Java needs a lot of words for printing just a s
 </td>
 <td width=50% valign=top>
 <pre><code class="language-python">a="compare Python with Java";
-print a.split();</code></pre>
+print(a.split())</code></pre>
 </td>
 </tr>
 </table>
@@ -145,15 +147,15 @@ for(int i=0; i&lt;10; i++){
 
 # if
 if condition &gt; 10:
-    print "&gt;10";
+    print("&gt;10")
 elif condition == 10:
-    print "=10";
+    print("=10")
 else:
-    print "&lt;10";        
+    print("&lt;10")
     
 #while
 while condition &gt; 1:
-    print condition;
+    print(condition)
     condition = condition-1;
     
 #switch
@@ -162,11 +164,11 @@ def f(x):
         1 : 1,
         2 : 2,
     }[x]
-print f(condition);
+print(f(condition))
 
 #for    
 for x in range(1,10):
-    print x;
+    print(x)
     
     </code></pre>
 </td>
@@ -210,12 +212,11 @@ public class Main {
             self.name = name
             
         def saySomething(self):
-            print "I am " + self.name    
+            print("I am " + self.name)
             
 class Dog(Animal):
         def saySomething(self):
-            print "I am "+ self.name \
-            + ", and I can bark"
+            print("I am " + self.name + ", and I can bark")
             
 dog = Dog("Chiwawa") 
 dog.saySomething()    
@@ -247,7 +248,7 @@ in.close();</code></pre>
 <td valign=top>
 <pre><code class="language-python">myFile = open("/home/path/test.txt")
 
-print myFile.read();</code></pre>
+print(myFile.read())</code></pre>
 </td>
 </tr>
 </table>
@@ -273,7 +274,7 @@ public class Main {
 aList.append("a");
 aList.append("b");
 aList.append("c");
-print aList;</code></pre>
+print(aList)</code></pre>
 </td>
 </tr>
 </table>

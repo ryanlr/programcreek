@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0069</b><span>Sep 2013</span><span>Top 10, C/C++</span></div>
 <h1>Top 5 Questions about C/C++ Pointers</h1>
 <p class="note">Originally published on programcreek.com in September 2013. It drew 10 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Q1 relies on non-standard tricks (void main(int) and arithmetic on function pointers), so treat it as a curiosity. Also fixed a typo in Q5.</aside>
 <div class="body">
 <p>This article summarizes top questions asked about C/C++ pointers on stackoverflow.com. Pointers are the most confusing part of C/C++, those questions use simple examples to explain key pointer concepts.</p>
 <p><strong>1. Count from 1 to 1000 without using loops</strong></p>
@@ -99,7 +102,7 @@ Bracket in this case does not change any default precedence, so it is the same a
 <p>For the caller of foo, value of ptr is copied into foo in both (1) and (2).</p>
 <p>(1) and (2) make a difference only for the implementer of foo, not the client of foo.</p>
 <p>In (2), implementer may accidentally change the value of ptr which may potentially introduce bugs.</p>
-<p>(1) is like implementer say to the compiler before writing the body of foo, "hey, I don't want to value of ptr, if it is changed in some obscure way, make the compilation fail, let me check on that"</p>
+<p>(1) is like implementer say to the compiler before writing the body of foo, "hey, I don't want to change the value of ptr, if it is changed in some obscure way, make the compilation fail, let me check on that"</p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="my-commonly-used-linux-commands-in-ubuntu.html"><span>← Previous in Computer Science &amp; Research</span>5-Minutes Guide for Commonly Used Linux Commands</a></nav>

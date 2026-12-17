@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,10 +67,11 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0061</b><span>Apr 2013</span><span>Basics, Java, Diagram</span></div>
 <h1>Why String is immutable in Java?</h1>
 <p class="note">Originally published on programcreek.com in April 2013. It drew 20 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Since Java 7 the string pool lives in the main heap, not the method area (PermGen). Fixed two typos.</aside>
 <div class="body">
 <p><code>String</code> is immutable in Java. An immutable class is simply a class whose instances cannot be modified. All information in an instance is initialized when the instance is created and the information can not be modified. There are many advantages of immutable classes. This article summarizes why <a href="diagram-to-show-java-strings-immutability.html"><code>String</code> is designed to be immutable</a>. This post illustrate the immutability concept in the perspective of memory, synchronization and data structures.</p>
 <p><strong>1. Requirement of String Pool</strong></p>
-<p>String pool (String intern pool) is a special storage area in <a href="jvm-run-time-data-areas.html" title="JVM Run-Time Data Areas">Method Area</a>. When a string is created and if the string already exists in the pool, the reference of the existing string will be returned, instead of creating a new object.</p>
+<p>String pool (String intern pool) is a special storage area in the heap (before Java 7 it lived in the <a href="jvm-run-time-data-areas.html">method area</a>). When a string is created and if the string already exists in the pool, the reference of the existing string will be returned, instead of creating a new object.</p>
 <p>The following code will create only one string object in the heap.</p>
 <pre><code class="language-java">String string1 = "abcd";
 String string2 = "abcd";</code></pre>
@@ -76,7 +79,7 @@ String string2 = "abcd";</code></pre>
 <img src="../img/2013/07/java-string-pool.jpeg" alt="java-string-pool" loading="lazy" onerror="lost(this)"></p>
 <p>If a string is mutable, changing the string with one reference will lead to the wrong value for the other references.</p>
 <p><strong>2. Caching Hashcode</strong></p>
-<p>The hashcode of a string is frequently used in Java. For example, in a HashMap or HashSet. Being immutable guarantees that hashcode will always be the same so that it can be cashed without worrying about the changes.That means, there is no need to calculate hashcode every time it is used. This is more efficient.</p>
+<p>The hashcode of a string is frequently used in Java. For example, in a HashMap or HashSet. Being immutable guarantees that hashcode will always be the same so that it can be cached without worrying about the changes.That means, there is no need to calculate hashcode every time it is used. This is more efficient.</p>
 <p>In String class, it has the following code:</p>
 <pre><code class="language-java">private int hash;//this is used to cache hash code. </code></pre>
 <p><strong>3. Facilitating the Use of Other Objects</strong></p>
@@ -88,7 +91,7 @@ set.add(new String("c"));
    
 for(String a: set)
 	a.value = "a"; </code></pre>
-<p>In this example, if String is mutable, its value can be changed which would violate the design of set (set contains unduplicated elements). Of curse, the example above is just for demonstration purpose and there is no <code>value</code> field in a real string class.</p>
+<p>In this example, if String is mutable, its value can be changed which would violate the design of set (set contains unduplicated elements). Of course, the example above is just for demonstration purpose and there is no <code>value</code> field in a real string class.</p>
 <p><strong>4. Security</strong></p>
 <p>String is widely used as a parameter for many java classes, e.g. network connection, opening files, etc. Were String not immutable, a connection or file would be changed and this can lead to a serious security threat. The method thought it was connecting to one machine, but was not. Mutable strings could cause a security problem in Reflection too, as the parameters are strings.</p>
 <p>Here is a code example:</p>

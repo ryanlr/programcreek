@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0078</b><span>Dec 2013</span><span>Basics, JVM/Compiler, Diagram</span></div>
 <h1>What exactly is null in Java?</h1>
 <p class="note">Originally published on programcreek.com in December 2013. It drew 5 reader comments, which are not kept here.</p>
+
 <div class="body">
 <p>Let's start from the following statement:</p>
 <pre><code class="language-java">String x = null;</code></pre>
@@ -78,16 +81,15 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <p><strong>2. What exactly is null in memory?</strong></p>
 <p>What exactly is null in memory? Or What is the null value in Java?</p>
 <p>First of all, null is not a valid object instance, so there is no memory allocated for it. It is simply a value that indicates that the object reference is not currently referring to an object.</p>
-<p>From <a href="http://docs.oracle.com/javase/specs/jvms/se7/html/jvms-2.html#jvms-2.4">JVM Specifications</a>:</p>
+<p>From <a href="https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-2.html#jvms-2.4" target="_blank" rel="noopener">JVM Specifications</a>:</p>
 <blockquote>The Java Virtual Machine specification does not mandate a concrete value encoding null.</blockquote>
 <p>I would assume it is all zeros of something similar like it is on other C like languages.</p>
 <p><strong>3. What exactly is x in memory?</strong></p>
 <p>Now we know what null is. And we know a variable is a storage location and an associated symbolic name (an identifier) which contains some value.  Where exactly x is in memory?</p>
 <p>From <a href="jvm-run-time-data-areas.html">the diagram of JVM run-time data areas</a>, we know that since each method has a private stack frame within the thread's stack, the local variable are located on that frame.</p>
 <p>References:</p>
-<p>1. <a href="http://www.cs.cmu.edu/~pattis/15-1XX/15-200/lectures/voe/lecture.html">Variables, Operators, and Expressions</a><br>
-2. <a href="http://en.wikipedia.org/wiki/Variable_(computer_science)">Variable</a><br>
-3. <a href="http://docs.oracle.com/javase/specs/jvms/se7/html/jvms-2.html#jvms-2.4">JVM Specifications</a></p>
+<p>2. <a href="https://en.wikipedia.org/wiki/Variable_(computer_science)" target="_blank" rel="noopener">Variable</a><br>
+3. <a href="https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-2.html#jvms-2.4" target="_blank" rel="noopener">JVM Specifications</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="efficient-counter-in-java.html"><span>← Previous in Java, Simply</span>Efficient Counter in Java</a><a class="next" href="why-lambda-java-8.html"><span>Next in Java, Simply →</span>Why do we need Lambda in Java?</a></nav>

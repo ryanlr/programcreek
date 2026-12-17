@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,8 +67,9 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0018</b><span>Sep 2011</span><span>Architecture &amp; Design</span></div>
 <h1>How Eclipse Plugin Works - Analysis of a Simple Menu</h1>
 <p class="note">Originally published on programcreek.com in September 2011.</p>
+
 <div class="body">
-<p>By using the Eclipse plugin wizard, it takes no time to get a working sample plugin. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/07/eclipse-plugin-development-add-a-menu/" title="Eclipse Plugin Development – Add a Menu">Here</a> is one I did for getting a menu. <br>
+<p>By using the Eclipse plugin wizard, it takes no time to get a working sample plugin. <br>
 <img src="../img/2011/09/plugin.png" alt="" loading="lazy" onerror="lost(this)"></p>
 <p>How an eclipse plugin works can be illustrated in this simple example.</p>
 <p><strong>Activator</strong> class is the start point of the plugin. Activator class is  loaded initially and if you look into the hierarchy of the Activator class, it extends the AbstractUIPlugin, which tells the Eclipse Run-time that this Plugin is someway related to the Eclipse Platform UI.</p>
@@ -167,7 +170,7 @@ public class Activator extends AbstractUIPlugin {
 <p>Here is the code implenting an action. It's hierarchy is as following:</p>
 <p><img src="../img/2011/09/eclipseplugincallback-600x392.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
 <p>IWorkbenchWindowActionDelegate is the one implemented here, but other kind of action may implement other interface, e.g. IObjectActionDelegate.</p>
-<p>Notice that run() is the callback method which will be called by its proxy. Callback is a concept in <strong><a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/01/an-java-example-of-observer-pattern/" title="Java Design Pattern: Observer">observer design pattern</a></strong>.</p>
+<p>Notice that run() is the callback method which will be called by its proxy. Callback is a concept in <strong>observer design pattern</strong>.</p>
 <pre><code class="language-java">package simplemenu.actions;
 
 import org.eclipse.jface.action.IAction;

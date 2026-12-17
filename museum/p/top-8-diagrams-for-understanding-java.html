@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,8 +67,9 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0065</b><span>Sep 2013</span><span>Top 10, Java, Basics</span></div>
 <h1>Top 8 Diagrams for Understanding Java</h1>
 <p class="note">Originally published on programcreek.com in September 2013. It drew 4 reader comments, which are not kept here.</p>
+
 <div class="body">
-<p>A diagram is sometimes worth 1000 words. The following diagrams are from <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-tutorials/">Java tutorials</a> on Program Creek, they have received the most votes so far.  Hopefully, they can help you review what you already know. If the problem is not clear by the diagram itself, you may want to go to each article to take a further took.</p>
+<p>A diagram is sometimes worth 1000 words. The following diagrams are from Java tutorials on Program Creek, they have received the most votes so far.  Hopefully, they can help you review what you already know. If the problem is not clear by the diagram itself, you may want to go to each article to take a further took.</p>
 <p><strong>1. <a href="diagram-to-show-java-strings-immutability.html">String Immutability</a></strong></p>
 <p>The following diagram shows what happens for the following code:</p>
 <pre><code class="language-java">String s = "abcd";
@@ -87,7 +90,6 @@ s = s.concat("ef");</code></pre>
 <p><strong>5. <a href="monitors-java-synchronization-mechanism.html">Java synchronization</a></strong></p>
 <p>Java synchronization mechanism can be illustrated by an analogy to a building.</p>
 <p><img src="../img/2011/12/Java-Monitor.jpg" alt="" loading="lazy" onerror="lost(this)"></p>
-<p><strong>6. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2012/12/how-does-java-handle-aliasing/">Aliasing</a></strong></p>
 <p>Aliasing means there are multiple aliases to a location that can be updated, and these aliases have different types.</p>
 <p><img src="../img/2012/12/JavaAliasing.jpeg" alt="Java Aliasing" loading="lazy" onerror="lost(this)"></p>
 <p><strong>7. <a href="what-does-a-java-array-look-like-in-memory.html">Stack and Heap</a></strong></p>

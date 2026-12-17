@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,15 +67,16 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0004</b><span>Feb 2009</span><span>Concurrency</span></div>
 <h1>Java Thread: notify() and wait() examples</h1>
 <p class="note">Originally published on programcreek.com in February 2009. It drew 48 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>notify() wakes an arbitrary waiting thread, not the first one. Also, example 1 has a race: if b finishes before main calls wait(), main waits forever. Real code should wait in a loop on a condition (or use Thread.join() or java.util.concurrent).</aside>
 <div class="body">
-<p>This article contains two code examples to demonstrate <a href="https://web.archive.org/web/2017/https://www.programcreek.com/java-threads/">Java concurrency</a>. They stand for very typical usage. By understanding them, you will have a better understanding about notify() and wait().</p>
+<p>This article contains two code examples to demonstrate Java concurrency. They stand for very typical usage. By understanding them, you will have a better understanding about notify() and wait().</p>
 <p><strong>1. Some background knowledge</strong></p>
 <ol>
 <li><code>synchronized</code> keyword is used for exclusive accessing. </li>
 <li> To make a method synchronized, simply add the synchronized keyword to its declaration. Then no two invocations of synchronized methods on the same object can interleave with each other.</li>
 <li> Synchronized statements must specify the object that provides the intrinsic lock. When synchronized(this) is used, you have to avoid to synchronizing invocations of other objects' methods.</li>
 <li> <code>wait()</code> tells the calling thread to give up the monitor and go to sleep until some other thread enters the same monitor and calls notify( ).</li>
-<li> <code>notify()</code> wakes up the first thread that called <code>wait()</code> on the same object.</li>
+<li> <code>notify()</code> wakes up one (arbitrary) thread that called <code>wait()</code> on the same object.</li>
 </ol>
 <p><strong>2. notify() and wait() - example 1</strong></p>
 <pre><code class="language-java">public class ThreadA {

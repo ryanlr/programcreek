@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0021</b><span>Dec 2011</span><span>Concurrency, Diagram</span></div>
 <h1>Monitors - The Basic Idea of Java Synchronization</h1>
 <p class="note">Originally published on programcreek.com in December 2011. It drew 8 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>wait() and notify() require holding the lock (otherwise IllegalMonitorStateException), because checking a condition and waiting must be atomic to avoid lost wake-ups.</aside>
 <div class="body">
 <p>If you took operating system course in college, you might remember that monitor is an important concept of synchronization in operating systems. It is also used in Java synchronization. This post uses an analogy to explain the basic idea of "monitor".</p>
 <p><strong>1. What is a Monitor?</strong></p>
@@ -84,12 +87,10 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 wait(long timeout) notified by other threads or notified by timeout. 
 notify(all)</code></pre>
 <p>Those methods can only be invoked within a synchronized statement or synchronized method. The reason is that if a method does not require mutual exclusion, there is no need to monitor or collaborate between threads, every thread can access that method freely.</p>
-<p><a href="notify-and-wait-example.html" title="Java Thread: notify() and wait() examples">Here </a>are some synchronization code examples.</p>
+<p><a href="notify-and-wait-example.html">Here </a>are some synchronization code examples.</p>
 <p>Reference:<br>
-1. <a href="http://docs.oracle.com/javase/1.3/docs/api/java/lang/Object.html">Java Doc for Object</a><br>
-2. <a href="http://www.artima.com/insidejvm/ed2/threadsynch.html">Thread synchronization</a><br>
-3. <a href="http://docs.oracle.com/javase/tutorial/essential/concurrency/locksync.html">Locks and Synchronization</a><br>
-4. <a href="http://stackoverflow.com/questions/3807715/java-notify-vs-notifyall-possible-deadlock">notify() vs notifyAll()</a></p>
+3. <a href="https://docs.oracle.com/javase/tutorial/essential/concurrency/locksync.html" target="_blank" rel="noopener">Locks and Synchronization</a><br>
+4. <a href="https://stackoverflow.com/questions/3807715/java-notify-vs-notifyall-possible-deadlock" target="_blank" rel="noopener">notify() vs notifyAll()</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="what-do-java-objects-look-like-in-memory.html"><span>← Previous in Java, Simply</span>What do Java objects look like in memory during run-time?</a><a class="next" href="examples-to-demonstrate-comparable-vs-comparator-in-java.html"><span>Next in Java, Simply →</span>Comparable vs. Comparator in Java</a></nav>

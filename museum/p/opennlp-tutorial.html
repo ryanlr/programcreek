@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0027</b><span>May 2012</span><span>Others</span></div>
 <h1>OpenNLP Tutorial</h1>
 <p class="note">Originally published on programcreek.com in May 2012. It drew 53 reader comments, which are not kept here.</p>
+
 <div class="body">
 <p>The Apache OpenNLP library is a machine learning based toolkit for processing of natural language text. It includes a sentence detector, a tokenizer, a name finder, a parts-of-speech (POS) tagger, a chunker, and a parser. It has very good APIs that can be easily integrated with a Java program. However, the documentation contains unupdated information.</p>
 <p>In this tutorial, I will show you how to use Apache OpenNLP through a set of simple examples.</p>
@@ -76,12 +79,12 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <li><a href="#chunker">5. Chunker</a></li>
 <li><a href="#parser">6. Parser</a></li>
 </ul>
-<p><strong><a>0. Download Jar Files and Set Up Environment</a></strong></p>
-<p>Before starting the examples, you need to download the jar files required and add to your project build path. The jar files required are loaced at "apache-opennlp-1.5.3-bin.zip" which can be download <a href="http://opennlp.apache.org/cgi-bin/download.cgi" target="_blank">here</a>.</p>
+<p><strong>0. Download Jar Files and Set Up Environment</strong></p>
+<p>Before starting the examples, you need to download the jar files required and add to your project build path. The jar files required are loaced at "apache-opennlp-1.5.3-bin.</p>
 <p>Accessed on March 2014, the download page looks like the following:</p>
 <p><img src="../img/2012/05/opennlp-download-jar-300x100.png" alt="opennlp-download-jar" loading="lazy" onerror="lost(this)"></p>
-<p>Unzip the .zip file and copy the 4 jar files in the "lib" directory to your project. In addition, you will need to download some model files later based on what you want to do (shown in examples below),  which can be downloaded <a href="http://opennlp.sourceforge.net/models-1.5/" target="_blank">here</a>.</p>
-<p><strong><a name="sentence detector">1. Sentence Detector</a> </strong></p>
+<p>Unzip the .zip file and copy the 4 jar files in the "lib" directory to your project.</p>
+<p><strong>1. Sentence Detector </strong></p>
 <p>Sentence detector is for detecting sentence boundaries. Given the following paragraph:</p>
 <pre><code class="language-plaintext">Hi. How are you? This is Mike.</code></pre>
 <p>sentence detector returns an array of strings. In this case, the array has two elements as below.</p>
@@ -103,7 +106,7 @@ This is Mike.</code></pre>
 	System.out.println(sentences[1]);
 	is.close();
 }</code></pre>
-<p><strong><a name="tokenizer">2. Tokenizer</a> </strong></p>
+<p><strong>2. Tokenizer </strong></p>
 <p>Tokens are usually words which are separated by space, but there are exceptions. For example, "isn't" gets split into "is" and "n't, since it is a a brief format of "is not". Our sentence is separated into the following tokens:</p>
 <pre><code class="language-plaintext">Hi
 .
@@ -130,7 +133,7 @@ Mike
 
 	is.close();
 }</code></pre>
-<p><strong><a name="name finder">3. Name Finder</a></strong></p>
+<p><strong>3. Name Finder</strong></p>
 <p>By its name, name finder just finds names in the context. Check out the following example to see what name finder can do. It accepts an array of strings, and find the names inside.</p>
 <p>Example Code:</p>
 <pre><code class="language-java">public static void findName() throws IOException {
@@ -155,7 +158,7 @@ Mike
 		for(Span s: nameSpans)
 			System.out.println(s.toString());			
 }</code></pre>
-<p><strong><a name="tagger">4. POS Tagger</a></strong></p>
+<p><strong>4. POS Tagger</strong></p>
 <pre><code class="language-plaintext">Hi._NNP How_WRB are_VBP you?_JJ This_DT is_VBZ Mike._NNP</code></pre>
 <p>Example Code:</p>
 <pre><code class="language-java">public static void POSTag() throws IOException {
@@ -183,7 +186,7 @@ Mike
 	}
 	perfMon.stopAndPrintFinalResult();
 }</code></pre>
-<p><strong><a name="chunker">5. Chunker</a></strong></p>
+<p><strong>5. Chunker</strong></p>
 <p>Chunker may not be a concern for some users, but it is worth to mention it here. What chunker does is to partition a sentence to a set of chunks by using the tokens generated by tokenizer. <br>
 I don't have a good example to show why chunker is very useful, but you can replace the sentence with your own sentences in the following example code, and try to generate something you like.</p>
 <p>Example Code:</p>
@@ -227,7 +230,7 @@ I don't have a good example to show why chunker is very useful, but you can repl
 	for (Span s : span)
 		System.out.println(s.toString());
 }</code></pre>
-<p><strong><a name="parser">6. Parser</a></strong></p>
+<p><strong>6. Parser</strong></p>
 <p>Given this sentence: "Programcreek is a very huge and useful website.", parser can return the following:<br>
 <img src="../img/2012/05/opennlp-parser-result.png" alt="" loading="lazy" onerror="lost(this)"></p>
 <p>Example Code:</p>

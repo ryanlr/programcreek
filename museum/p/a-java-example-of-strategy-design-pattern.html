@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0008</b><span>Jan 2011</span><span>Design Patterns Stories</span></div>
 <h1>Java Design Pattern: Strategy</h1>
 <p class="note">Originally published on programcreek.com in January 2011. It drew 7 reader comments, which are not kept here.</p>
+
 <div class="body">
 <p>Strategy pattern is also called policy pattern.</p>
 <p>Here is a story about Strategy pattern. Suppose Mike sometimes speeds when driving, but he doesn't always do that. He may be stopped by a police officer. It's possible that the police is very nice, who would let him go without any ticket or with a simple warning. (Let call this kind of police "NicePolice".) Also it's possible that he may be caught by a hard police and gets a ticket. (Let's call this kind of police "HardPolice".) He doesn't know what kind of police would stop him, until he actually gets caught, that is, run-time. This is the whole point of Strategy pattern.</p>
@@ -120,12 +123,12 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <p>Output is:</p>
 <pre><code class="language-plaintext">Your speed is 10, and should get a ticket!
 This is your first time, be sure don't do it again!</code></pre>
-<p>You can compare this pattern with<a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/07/java-design-pattern-state/" title="Java Design Pattern: State"> State pattern</a> which is very similar. The major difference is that State pattern involves changing the behavior of an object when the state of the object changes while Strategy pattern is mainly about using different algorithm at different situation.</p>
+<p>You can compare this pattern with State pattern which is very similar. The major difference is that State pattern involves changing the behavior of an object when the state of the object changes while Strategy pattern is mainly about using different algorithm at different situation.</p>
 <p><strong>Strategy Pattern in JDK</strong></p>
 <p>1). Java.util.Collections#sort(List&lt;T> list, Comparator &lt; ? super T > c)<br>
 2). java.util.Arrays#sort(T[], Comparator &lt; ? super T > c)</p>
-<p>The &lt;term>sort&lt;/term> method use different Comparator in different situations. To know more about this method, check out &lt;a href="arrays-sort-comparator.html" title="Deep Understanding of Arrays.sort(T[], Comparator &lt; ? super T > c)">Deep Understanding of Arrays.sort()</a>.</p>
-<p>You may also want to check out <a href="examples-to-demonstrate-comparable-vs-comparator-in-java.html" title="Examples to demonstrate Comparable vs Comparator in Java">The Difference between  Comparator and Comparable</a>.</p>
+<p>The &lt;term>sort&lt;/term> method use different Comparator in different situations. To know more about this method, check out &lt;a href="https://www.programcreek.com/2013/11/arrays-sort-comparator/" title="Deep Understanding of Arrays.sort(T[], Comparator &lt; ? super T > c)">Deep Understanding of Arrays.sort()</a>.</p>
+<p>You may also want to check out <a href="examples-to-demonstrate-comparable-vs-comparator-in-java.html">The Difference between  Comparator and Comparable</a>.</p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="the-steps-involved-in-building-a-swing-gui-application.html"><span>← Previous in Design Patterns in Stories</span>A simple Swing GUI example for Observer Design Pattern</a><a class="next" href="visitor-design-pattern-example.html"><span>Next in Design Patterns in Stories →</span>Java Design Pattern: Visitor</a></nav>

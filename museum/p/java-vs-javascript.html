@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,15 +67,16 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0083</b><span>Feb 2014</span><span>JavaScript</span></div>
 <h1>Java vs. JavaScript</h1>
 <p class="note">Originally published on programcreek.com in February 2014. It drew 7 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Updated the outdated claims: JavaScript also runs outside browsers (Node.js), modern engines compile it just-in-time, and it has had class syntax since ES6 (still prototype-based underneath).</aside>
 <div class="body">
 <p><img src="../img/2014/02/Java-vs-JavaScript--650x162.png" alt="Java vs JavaScript" loading="lazy" onerror="lost(this)"></p>
 <p>Assuming you know Java pretty well and know a little bit about JavaScript, how are you going to answer the interview question "What is the difference between Java and JavaScript"?</p>
 <p>You may have used JavaScript in different situations, but do not have deep understanding of the language. This question could be hard. The following lists some points you can talk about to show your knowledge of programming languages in general. It may also show that you can quickly pick up the language, even if you don't know much about it.</p>
 <p><strong>1. Key Differences in High Level</strong></p>
-<p>Java is an OOP <em>programming</em> language while JavaScript is an OOP <em>scripting</em> language. Java creates applications that run in a virtual machine or browser, while JavaScript code is run on a browser only. Java code needs to be compiled while JavaScript code does not. JavaScript does not create any stand-alone applications. In its most common form, it resides inside HTML and provide levels of interactivity to web pages that are not achievable with simple HTML.</p>
+<p>Java is an OOP <em>programming</em> language while JavaScript is an OOP <em>scripting</em> language. Java creates applications that run in a virtual machine. JavaScript started in the browser, but today it also runs on servers and desktops (Node.js). Java is compiled ahead of time to bytecode, while JavaScript is shipped as source and compiled just-in-time by the engine. In its most common form, it resides inside HTML and provide levels of interactivity to web pages that are not achievable with simple HTML.</p>
 <p><strong>2. Inheritance</strong></p>
 <p>In Java, there are classes, and instances, as separate concepts. In order to do inheritance, you have to use the base class to create a new class, which can then be used to produce derived instances.</p>
-<p>Like Java, JavaScript is also an object oriented language, but JavaScript does not use classes.<br>
+<p>Like Java, JavaScript is also an object oriented language, but it is prototype-based. (Since ES6 it has <code>class</code> syntax, which is sugar over prototypes.)<br>
 In JavaScript you don't define classes and create objects from these classes. JavaScript is prototype based, not class based. To do inheritance, you can use any object instance as a prototype. The following example gives a taste of JavaScript Inheritance.</p>
 <p>hello.html</p>
 <pre><code class="language-javascript"></code></pre>
@@ -84,9 +87,8 @@ In JavaScript you don't define classes and create objects from these classes. Ja
 <p><strong>4. What Else Is INTERESTING to Mention?</strong></p>
 <p>There are so many thing we can say, but saying something important and interesting would be the best.</p>
 <p>References:<br>
-1. <a href="http://stackoverflow.com/questions/816071/prototype-based-vs-class-based-inheritance">Prototype-based vs. Class-based Inheritance</a><br>
-2. <a href="http://stackoverflow.com/questions/tagged/javascript">Most Frequently Asked Questions about JavaScript</a><br>
-3. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript">Introduction to Object Oriented JavaScript</a></p>
+1. <a href="https://stackoverflow.com/questions/816071/prototype-based-vs-class-based-inheritance" target="_blank" rel="noopener">Prototype-based vs. Class-based Inheritance</a><br>
+2. <a href="https://stackoverflow.com/questions/tagged/javascript" target="_blank" rel="noopener">Most Frequently Asked Questions about JavaScript</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="spring-mvc-helloworld-using-maven-in-eclipse.html"><span>← Previous in The Web Frameworks Room</span>Spring MVC HelloWorld Using Maven in Eclipse</a></nav>

@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,11 +67,12 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0070</b><span>Oct 2013</span><span>Exceptions, Top 10</span></div>
 <h1>Top 10 Questions about Java Exceptions</h1>
 <p class="note">Originally published on programcreek.com in October 2013. It drew 8 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Added Java 7 multi-catch, fixed "final clause" (finally), and added a warning about return in finally.</aside>
 <div class="body">
 <p>This article summarizes the top 10 frequently asked questions about Java exceptions.</p>
 <p><strong>1. Checked vs. Unchecked</strong></p>
 <p>In brief, checked exceptions must be explicitly caught in a method or declared in the method's throws clause. Unchecked exceptions are caused by problems that can not be solved, such as dividing by zero, null pointer, etc. Checked exceptions are especially important because you expect other developers who use your API to know how to handle the exceptions.</p>
-<p>For example, IOException is a commonly used checked exception and RuntimeException is an unchecked exception. You can check out the <a href="diagram-for-hierarchy-of-exception-classes.html" title="Exception Hierarchy in Java – Diagram">Java Exception Hierarchy Diagram</a> before reading the rest.</p>
+<p>For example, IOException is a commonly used checked exception and RuntimeException is an unchecked exception. You can check out the <a href="diagram-for-hierarchy-of-exception-classes.html">Java Exception Hierarchy Diagram</a> before reading the rest.</p>
 <p><strong>2. Best practice for exception management </strong></p>
 <p>If an exception can be properly handled then it should be caught, otherwise, it should be thrown.</p>
 <p><strong>3. Why variables defined in try can not be used in catch or finally?</strong></p>
@@ -98,10 +101,10 @@ Double.parseDouble(null);
 <pre><code class="language-java">if (obj == null) {
    throw new IllegalArgumentException("obj can not be null");</code></pre>
 <p><strong>6. Can we catch multiple exceptions in the same catch clause?</strong></p>
-<p>The answer is YES. As long as those exception classes can trace back to the same super class in the class inheritance hierarchy, you can use that super class only.</p>
+<p>The answer is YES. Since Java 7 you can list them: <code>catch (IOException | SQLException e)</code>. Before that, you could catch a common super class.</p>
 <p><strong>7. Can constructor throw exceptions in java?</strong></p>
-<p>The answer is YES. Constructor is a special kind of method. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2013/01/constructor-can-throw-exceptions-in-java/">Here</a> is a code example.</p>
-<p><strong>8. Throw exception in final clause</strong></p>
+<p>The answer is YES. Constructor is a special kind of method.</p>
+<p><strong>8. Throw exception in finally clause</strong></p>
 <p>It is legal to do the following:</p>
 <pre><code class="language-java">public static void main(String[] args) {
 	File file1 = new File("path1");
@@ -133,7 +136,7 @@ Double.parseDouble(null);
 	}
 }</code></pre>
 <p><strong>9. Can return be used in finally block</strong></p>
-<p>Yes, it can.</p>
+<p>Yes, it can, but avoid it: a return in finally silently swallows any exception thrown in the try block.</p>
 <p><strong>10. Why developers consume exception silently?</strong></p>
 <p>There are so many time code segments like the following occur. If properly handling exceptions are so important, why developers keep doing that?</p>
 <pre><code class="language-java">try {
@@ -143,9 +146,9 @@ Double.parseDouble(null);
 }</code></pre>
 <p>Ignoring is just easy. Frequent occurrence does not mean correctness.</p>
 <p>References: <br>
-1. <a href="http://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html">Unchecked exceptions in Java</a><br>
-2. <a href="http://docs.oracle.com/javase/6/docs/api/java/lang/Throwable.html">The root of Java exception class hierarchy</a><br>
-3. <a href="http://stackoverflow.com/questions/tagged/java+exception">Java exceptions related questions in stackoverflow</a></p>
+1. <a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html" target="_blank" rel="noopener">Unchecked exceptions in Java</a><br>
+2. <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html" target="_blank" rel="noopener">The root of Java exception class hierarchy</a><br>
+3. <a href="https://stackoverflow.com/questions/tagged/java+exception" target="_blank" rel="noopener">Java exceptions related questions in stackoverflow</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="top-9-questions-for-java-map.html"><span>← Previous in Java, Simply</span>Top 9 questions about Java Maps</a><a class="next" href="top-10-questions-for-java-regular-expression.html"><span>Next in Java, Simply →</span>Top 10 Questions for Java Regular Expression</a></nav>

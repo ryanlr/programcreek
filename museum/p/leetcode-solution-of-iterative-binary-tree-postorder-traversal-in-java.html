@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,8 +67,9 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0033</b><span>Dec 2012</span><span>Algorithms</span></div>
 <h1>Leetcode - Binary Tree Postorder Traversal  (Java)</h1>
 <p class="note">Originally published on programcreek.com in December 2012. It drew 17 reader comments, which are not kept here.</p>
+
 <div class="body">
-<p>Among <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2012/12/leetcode-solution-for-binary-tree-preorder-traversal-in-java/" title="Leetcode Solution for Binary Tree Preorder Traversal in Java">preoder</a>, <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2012/12/leetcode-solution-of-binary-tree-inorder-traversal-in-java/" title="Leetcode Solution of Binary Tree Inorder Traversal in Java">inorder </a>and postorder binary tree traversal problems, postorder traversal is the most complicated one.</p>
+<p>Among preoder, inorder and postorder binary tree traversal problems, postorder traversal is the most complicated one.</p>
 <p>For example, for the following tree, the post order traversal returns {4, 6, 5, 2, 3, 1}.<br>
 <img src="../img/2012/12/binary-tree-postorder-traversal-309x400.jpg" alt="binary-tree-postorder-traversal" loading="lazy" onerror="lost(this)"></p>
 <p><strong>Java Solution 1</strong></p>

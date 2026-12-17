@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0023</b><span>Dec 2011</span><span>Generics</span></div>
 <h1>Java Type Erasure Mechanism</h1>
 <p class="note">Originally published on programcreek.com in December 2011. It drew 6 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Corrected the explanation. The compile error comes from generics being invariant (ArrayList&lt;String&gt; is not a subtype of ArrayList&lt;Object&gt;), which the compiler checks; type erasure only happens afterwards.</aside>
 <div class="body">
 <p>Java Generics is a feature introduced from JDK 5. It allows us to use type parameter when defining class and interface. It is extensively used in Java Collection framework. The type erasure concept is one of the most confusing part about Generics. This article illustrates what it is and how to use it.</p>
 <p><strong>1. A Common Mistake</strong></p>
@@ -87,7 +90,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <pre><code class="language-plaintext">The method accept(ArrayList &lt; Object &gt; ) in the type Main is not applicable for the arguments 
 (ArrayList &lt; String &gt; )</code></pre>
 <p><strong>2.  List &lt; Object &gt; vs. List &lt; String &gt; </strong></p>
-<p>The reason is type erasure. REMEMBER: Java generics is implemented on the compilation level. The byte code generated from compiler does not contain type information of generic type for the run-time execution.</p>
+<p>The reason is that generics are invariant: <code>ArrayList&lt;String&gt;</code> is not a subtype of <code>ArrayList&lt;Object&gt;</code>, and the compiler enforces this. (Type erasure is a separate step that happens after these checks.) REMEMBER: Java generics is implemented on the compilation level. The byte code generated from compiler does not contain type information of generic type for the run-time execution.</p>
 <p>After compilation, both List of Object and List of String become List, and the Object/String type is not visible for JVM. During compilation stage, compiler finds out that they are not the same, then gives a compilation error.</p>
 <p><strong> 3. Wildcards and Bounded Wildcards</strong></p>
 <p>List&lt; ? > - List can contain any type</p>
@@ -112,9 +115,7 @@ List&lt; ? super Number &gt; - List can contain Number or its supertypes.</code>
 <p>Now we know that <code>ArrayList &lt; String &gt;</code>  is NOT a subtype of <code>ArrayList &lt; Object &gt;</code> . As a comparison, you should know that if two generic types have the same parameter, their inheritance relation is true for the types. For example, ArrayList &lt; String > is subtype of Collection&lt; String>.</p>
 <p>Arrays are different. They know and enforce their element types at runtime. This is called <em>reification</em>. For example, <code>Object[] objArray</code> is a super type of <code>String[] strArr</code>. If you try to store a String into an array of integer, you will get an ArrayStoreException during run-time.</p>
 <p>References:</p>
-<p>1. <a href="http://docs.oracle.com/javase/tutorial/extra/generics/wildcards.html"> Wildcards </a><br>
-2. <a href="http://code.stephenmorley.org/articles/java-generics-type-erasure/">Java generics and type erasure</a><br>
-3. <a href="http://www.ibm.com/developerworks/java/library/j-jtp01255/index.html">Generics gotchas</a></p>
+<p>1. <a href="https://docs.oracle.com/javase/tutorial/extra/generics/wildcards.html" target="_blank" rel="noopener"> Wildcards </a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="examples-to-demonstrate-comparable-vs-comparator-in-java.html"><span>← Previous in Java, Simply</span>Comparable vs. Comparator in Java</a><a class="next" href="why-do-we-need-generic-types-in-java.html"><span>Next in Java, Simply →</span>Why do we need Generic Types in Java?</a></nav>

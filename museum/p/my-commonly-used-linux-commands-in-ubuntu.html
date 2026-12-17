@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,11 +67,12 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0056</b><span>Mar 2013</span><span>Linux</span></div>
 <h1>5-Minutes Guide for Commonly Used Linux Commands</h1>
 <p class="note">Originally published on programcreek.com in March 2013. It drew 6 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>You do not need root access to set environment variables permanently: put the export lines in ~/.bashrc or ~/.profile. Fixed typos.</aside>
 <div class="body">
 <p>I'm not a serious Linux user, but sometimes I need to use Linux. In a long time, I frequently searched a limited number of Linux commands. So I think it is a good idea to list those frequently-used ones and remember them finally. This definitely improved my work effectiveness.</p>
 <p>Here is my list.</p>
 <p><strong>1. cp/scp</strong></p>
-<p>cp all files with ".extention" as extension to the garget directory.</p>
+<p>cp all files with ".extension" as extension to the target directory.</p>
 <pre><code class="language-plaintext">cp *.extension /target/directory</code></pre>
 <p>scp a remote directory to local:</p>
 <pre><code class="language-plaintext">scp -r user@your.server.com:/path/to/foo /home/user/dir</code></pre>
@@ -109,7 +112,7 @@ grep  "keyword" file</code></pre>
 <pre><code class="language-plaintext">export PROJECT_PATH=/home/name/project/</code></pre>
 <p>If a variable already exists, you can connect it with the new value.</p>
 <pre><code class="language-plaintext">export PATH=$PATH:/home/name/project/</code></pre>
-<p>If you don't have root access to a machine, you can not change environment variable permanently. You can put all the variables you want to set in a file. And then run "source".</p>
+<p>To make variables permanent for your user, add the export lines to ~/.bashrc or ~/.profile (no root access needed). You can also put them in a file and run "source" on it.</p>
 <pre><code class="language-plaintext">source file</code></pre>
 <p><strong>6. LAMP Related</strong></p>
 <p>Start apache server</p>

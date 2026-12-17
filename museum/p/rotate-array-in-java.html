@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0097</b><span>Mar 2015</span><span>Interview, Java, Algorithms</span></div>
 <h1>Rotate Array in Java</h1>
 <p class="note">Originally published on programcreek.com in March 2015. It drew 71 reader comments, which are not kept here.</p>
+
 <div class="body">
 <p>Rotate an array of n elements to the right by k steps.</p>
 <p>For example, with n = 7 and k = 3, the array [1,2,3,4,5,6,7] is rotated to [5,6,7,1,2,3,4]. How many different ways do you know to solve this problem?</p>
@@ -88,7 +91,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 
     System.arraycopy( result, 0, nums, 0, nums.length );
 }</code></pre>
-<p>Space is O(n) and time is O(n). You can check out <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2015/03/system-arraycopy-vs-arrays-copyof-in-java/" title="System.arraycopy() vs. Arrays.copyOf() in Java">the difference between System.arraycopy() and Arrays.copyOf()</a>.</p>
+<p>Space is O(n) and time is O(n).</p>
 <p><strong>Solution 2 - Bubble Rotate</strong></p>
 <p>Can we do this in O(1) space?</p>
 <p>This solution is like a bubble sort.</p>
@@ -157,8 +160,7 @@ public static void reverse(int[] arr, int left, int right){
 		right--;
 	}	
 }</code></pre>
-<p>References:<br>
-1. <a href="http://www.cs.bell-labs.com/cm/cs/pearls/s02b.pdf" target="_blank">Programming Pearls</a></p>
+<p>References:</p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="leetcode-find-median-from-data-stream-java.html"><span>← Previous in The Interview Hall</span>LeetCode - Find Median from Data Stream (Java)</a><a class="next" href="leetcode-coin-change-java.html"><span>Next in The Interview Hall →</span>LeetCode - Coin Change (Java)</a></nav>

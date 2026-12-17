@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0053</b><span>Mar 2013</span><span>Collections, Versus, Diagram</span></div>
 <h1>ArrayList vs. LinkedList vs. Vector</h1>
 <p class="note">Originally published on programcreek.com in March 2013. It drew 22 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Clarified when LinkedList is faster. Only adding/removing at the ends or through an iterator is O(1); remove(int index) still has to walk the list. In practice ArrayList is the better default.</aside>
 <div class="body">
 <p><strong>1. List Overview</strong></p>
 <p>List, as its name indicates, is an ordered sequence of elements. When we talk about List, it is a good idea to compare it with Set which is a set of unique and unordered elements. The following is the class hierarchy diagram of Collection. From the hierarchy diagram you can get a general idea of Java Collections.</p>
@@ -72,9 +75,9 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <p><strong>2. ArrayList vs. LinkedList vs. Vector</strong></p>
 <p>From the hierarchy diagram, they all implement &lt;term>List&lt;/term> interface. They are very similar to use. Their main difference is their implementation which causes different performance for different operations.</p>
 <p>&lt;term>ArrayList&lt;/term> is implemented as a resizable array. As more elements are added to ArrayList, its size is increased dynamically. It's elements can be accessed directly by using the get and set methods, since ArrayList is essentially an array.</p>
-<p>&lt;term>LinkedList&lt;/term> is implemented as a double linked list. Its performance on add and remove is better than Arraylist, but worse on get and set methods.</p>
+<p>&lt;term>LinkedList&lt;/term> is implemented as a double linked list. It can add and remove at the ends (or through an iterator) in O(1), but get and set by index are O(n).</p>
 <p>&lt;term>Vector&lt;/term> is similar with ArrayList, but it is synchronized.</p>
-<p>ArrayList is a better choice if your program is thread-safe. Vector and ArrayList require more space as more elements are added. Vector each time doubles its array size, while ArrayList grow 50% of its size each time. LinkedList, however, also implements &lt;term>Queue&lt;/term> interface which adds more methods than ArrayList and Vector, such as offer(), peek(), poll(), etc.</p>
+<p>ArrayList is a better choice if you do not need thread safety. Vector and ArrayList require more space as more elements are added. Vector each time doubles its array size, while ArrayList grow 50% of its size each time. LinkedList, however, also implements &lt;term>Queue&lt;/term> interface which adds more methods than ArrayList and Vector, such as offer(), peek(), poll(), etc.</p>
 <p>Note: The default initial capacity of an ArrayList is pretty small. It is a good habit to construct the ArrayList with a higher initial capacity. This can avoid the resizing cost.</p>
 <p><strong>3. ArrayList example</strong></p>
 <pre><code class="language-java">ArrayList&lt;Integer&gt; al = new ArrayList&lt;Integer&gt;();

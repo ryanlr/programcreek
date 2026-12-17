@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0025</b><span>Apr 2012</span><span>Generics</span></div>
 <h1>Why do we need Generic Types in Java?</h1>
 <p class="note">Originally published on programcreek.com in April 2012. It drew 8 reader comments, which are not kept here.</p>
+
 <div class="body">
 <p>Generic types are extensively used in Java collections. Why do we need Generic types in Java? Understanding this question can  help us better understand a lot of related concepts. In this article, I will use a very short example to illustrate why Generic is useful.</p>
 <p><strong>1. Overview of Generics</strong></p>
@@ -131,9 +134,9 @@ public class Main {
 <li>Elimination of explicit cast.</li>
 <li>Enabling better code reusability such as implementation of generic algorithms</li>
 </ul>
-<p>Java Generic type is only a compile-time concept. During run-time, all types information is erased, and this is call Type Erasure. <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/12/java-type-erasure/" title="Java Type Erasure Mechanism">Here</a> is an interesting example to show how to avoid the common mistakes of Type Erasure.</p>
+<p>Java Generic type is only a compile-time concept. During run-time, all types information is erased, and this is call Type Erasure.</p>
 <p>References:<br>
-1. <a href="http://docs.oracle.com/javase/tutorial/java/generics/why.html">Why Use Generics?</a></p>
+1. <a href="https://docs.oracle.com/javase/tutorial/java/generics/why.html" target="_blank" rel="noopener">Why Use Generics?</a></p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="java-type-erasure-mechanism-example.html"><span>← Previous in Java, Simply</span>Java Type Erasure Mechanism</a><a class="next" href="opennlp-tutorial.html"><span>Next in Java, Simply →</span>OpenNLP Tutorial</a></nav>

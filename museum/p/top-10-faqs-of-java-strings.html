@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,15 +67,16 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0063</b><span>Sep 2013</span><span>Basics, Top 10</span></div>
 <h1>Top 10 questions of Java Strings</h1>
 <p class="note">Originally published on programcreek.com in September 2013. It drew 11 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Fixed the version for switch on strings (Java 7), and added Java 11's String.repeat().</aside>
 <div class="body">
 <p>The following are top 10 frequently asked questions about Java Strings.</p>
 <p><strong>1. How to compare strings? Use "==" or use equals()? </strong></p>
 <p>In brief, "==" tests if references are equal and equals() tests if values are equal. Unless you want to check if two strings are the same object, you should always use equals().</p>
 <p>It would be better if you know the concept of <a href="why-string-is-immutable-in-java.html">string interning</a>.</p>
 <p><strong>2. Why is char[] preferred over String for security sensitive information? </strong></p>
-<p><a href="diagram-to-show-java-strings-immutability.html" title="Diagram to show Java String's Immutability">Strings are immutable</a>, which means once they are created, they will stay unchanged until Garbage Collector kicks in. With an array, you can explicitly change its elements. In this way, security sensitive information(e.g. password) will not be present anywhere in the system.</p>
+<p><a href="diagram-to-show-java-strings-immutability.html">Strings are immutable</a>, which means once they are created, they will stay unchanged until Garbage Collector kicks in. With an array, you can explicitly change its elements. In this way, security sensitive information(e.g. password) will not be present anywhere in the system.</p>
 <p><strong>3. Can we use string for switch statement?</strong></p>
-<p>Yes to version 7. From <a href="http://openjdk.java.net/projects/jdk7/features/">JDK 7</a>, we can use string as switch condition. Before version 6, we can not use string as switch condition.</p>
+<p>Yes to version 7. From JDK 7, we can use string as switch condition. Before Java 7, we can not use string as switch condition.</p>
 <pre><code class="language-java">// java 7 only!
 switch (str.toLowerCase()) {
       case "a":
@@ -97,7 +100,7 @@ switch (str.toLowerCase()) {
 <p>String vs StringBuilder: StringBuilder is mutable, which means you can modify it after its creation. <br>
 StringBuilder vs StringBuffer: StringBuffer is synchronized, which means it is thread-safe but slower than StringBuilder.</p>
 <p><strong>8. How to repeat a string?</strong></p>
-<p>In Python, we can just multiply a number to repeat a string. In Java, we can use the repeat() method of StringUtils from Apache Commons Lang package.</p>
+<p>In Python, we can just multiply a number to repeat a string. Since Java 11 you can simply write <code>"abcd".repeat(3)</code>. Before that, we could use the repeat() method of StringUtils from Apache Commons Lang package.</p>
 <pre><code class="language-java">String str = "abcd";
 String repeated = StringUtils.repeat(str,3);
 //abcdabcdabcd</code></pre>
@@ -111,7 +114,7 @@ System.out.println(date);
 <pre><code class="language-java">int n = StringUtils.countMatches("11112222", "1");
 System.out.println(n);</code></pre>
 <p><strong>One more</strong><br>
-Do you know <a href="https://web.archive.org/web/2017/https://www.programcreek.com/2011/04/a-method-to-detect-if-string-contains-1-uppercase-letter-in-java/">How to detect if a string contains only uppercase letter</a>?</p>
+Do you know How to detect if a string contains only uppercase letter?</p>
 </div>
 </article>
 <nav class="pn"><a class="prev" href="what-is-servlet-container.html"><span>← Previous in Java, Simply</span>What is Servlet Container?</a><a class="next" href="java-reflection-tutorial.html"><span>Next in Java, Simply →</span>Java Reflection Tutorial</a></nav>

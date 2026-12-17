@@ -25,6 +25,8 @@ article{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
 .placard b{color:var(--accent);font-weight:600}
 h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.25rem}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:0 0 2rem}
+.curator{font-size:.9rem;line-height:1.55;background:#fff8e6;border:1px solid #f0dca8;border-radius:.6rem;padding:.8rem 1rem;margin:0 0 2rem;color:#4a3d1c}
+.curator b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#9a6a12;margin-bottom:.25rem}
 .body{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:1.12rem;line-height:1.7}
 .body h1,.body h2,.body h3,.body h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:2rem 0 .75rem}
 .body h1{font-size:1.5rem}.body h2{font-size:1.35rem}.body h3{font-size:1.15rem}
@@ -65,9 +67,10 @@ document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document
 <div class="placard"><b>Exhibit 0005</b><span>Feb 2009</span><span>Exceptions, Diagram</span></div>
 <h1>Diagram of Exception Hierarchy</h1>
 <p class="note">Originally published on programcreek.com in February 2009. It drew 28 reader comments, which are not kept here.</p>
+<aside class="curator"><b>Curator’s note (2026)</b>Only the compiler checks checked exceptions; the JVM does not.</aside>
 <div class="body">
 <p>In Java, exception can be checked or unchecked. They both fit into a class hierarchy. The following diagram shows Java Exception classes hierarchy.</p>
-<p>Red colored are <em>checked</em> exceptions. Any checked exceptions that may be thrown in a method must either be caught or declared in the method's throws clause. Checked exceptions must be caught at compile time. Checked exceptions are so called because both the Java compiler and the Java virtual machine check to make sure this rule is obeyed. Green colored are <em>uncheck</em> exceptions. They are exceptions that are not expected to be recovered, such as null pointer, divide by 0, etc.</p>
+<p>Red colored are <em>checked</em> exceptions. Any checked exceptions that may be thrown in a method must either be caught or declared in the method's throws clause. Checked exceptions must be caught at compile time. Checked exceptions are so called because the Java compiler checks that this rule is obeyed. Green colored are <em>unchecked</em> exceptions. They are exceptions that are not expected to be recovered, such as null pointer, divide by 0, etc.</p>
 <p><img src="../img/2009/02/Exception-Hierarchy-Diagram.jpeg" alt="Exception-Hierarchy-Diagram" loading="lazy" onerror="lost(this)"></p>
 <p>Check out <a href="top-10-questions-about-java-exceptions.html">top 10 questions about Java exceptions</a>.</p>
 </div>
